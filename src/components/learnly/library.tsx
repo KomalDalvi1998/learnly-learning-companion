@@ -29,7 +29,8 @@ const types = [
   "Revision pack",
 ];
 export function LibraryScreen() {
-  const { child, resources, saved, toggleSave, addResource, downloaded, markDownloaded } = useDemo();
+  const { child, resources, saved, toggleSave, addResource, downloaded, markDownloaded } =
+    useDemo();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const nav = useNavigate();
   const [tab, setTab] = useState("All");

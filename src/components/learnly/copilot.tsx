@@ -19,7 +19,8 @@ import { useDemo } from "@/lib/learnly/store";
 import { childActivities, type Recommendation } from "@/lib/learnly/data";
 import { PageHeading, Back } from "./shared";
 export function CoPilot() {
-  const { child, history, plan, recommendations, addRecommendation, apply, messages, setMessages } = useDemo();
+  const { child, history, plan, recommendations, addRecommendation, apply, messages, setMessages } =
+    useDemo();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const [input, setInput] = useState("");
   const [approval, setApproval] = useState<Recommendation | null>(null);

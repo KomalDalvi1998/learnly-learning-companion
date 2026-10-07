@@ -10,33 +10,908 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AddChildRouteImport } from './routes/add-child'
+import { Route as AiRouteImport } from './routes/ai'
+import { Route as AssessmentsRouteImport } from './routes/assessments'
+import { Route as CalendarRouteImport } from './routes/calendar'
+import { Route as ChildInterestsRouteImport } from './routes/child-interests'
+import { Route as ChildProfileRouteImport } from './routes/child-profile'
+import { Route as CompleteRouteImport } from './routes/complete'
+import { Route as CurriculumRecommendationRouteImport } from './routes/curriculum-recommendation'
+import { Route as FamilySetupRouteImport } from './routes/family-setup'
+import { Route as LanguagesRouteImport } from './routes/languages'
+import { Route as LearnRouteImport } from './routes/learn'
+import { Route as LearningPathRouteImport } from './routes/learning-path'
+import { Route as LearningPreferencesRouteImport } from './routes/learning-preferences'
+import { Route as LibraryRouteImport } from './routes/library'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as ParentGoalsRouteImport } from './routes/parent-goals'
+import { Route as PlanRouteImport } from './routes/plan'
+import { Route as ProgressRouteImport } from './routes/progress'
+import { Route as RecommendedLearningPathRouteImport } from './routes/recommended-learning-path'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TodayRouteImport } from './routes/today'
+import { Route as WelcomeRouteImport } from './routes/welcome'
+import { Route as ActivityIdRouteImport } from './routes/activity.$id'
+import { Route as AiIndexRouteImport } from './routes/ai.index'
+import { Route as AiAnalyseRouteImport } from './routes/ai.analyse'
+import { Route as AiCreateRouteImport } from './routes/ai.create'
+import { Route as AiTeachRouteImport } from './routes/ai.teach'
+import { Route as AssessmentsIndexRouteImport } from './routes/assessments.index'
+import { Route as AssessmentsIdRouteImport } from './routes/assessments.$id'
+import { Route as AssessmentsCreateRouteImport } from './routes/assessments.create'
+import { Route as LearnIndexRouteImport } from './routes/learn.index'
+import { Route as LearningPathIndexRouteImport } from './routes/learning-path.index'
+import { Route as LibraryIndexRouteImport } from './routes/library.index'
+import { Route as LibraryCreateRouteImport } from './routes/library.create'
+import { Route as LibraryDownloadsRouteImport } from './routes/library.downloads'
+import { Route as LibrarySavedRouteImport } from './routes/library.saved'
+import { Route as PlanIndexRouteImport } from './routes/plan.index'
+import { Route as PlanMonthRouteImport } from './routes/plan.month'
+import { Route as PlanSettingsRouteImport } from './routes/plan.settings'
+import { Route as PlanWeekRouteImport } from './routes/plan.week'
+import { Route as ProgressIndexRouteImport } from './routes/progress.index'
+import { Route as ProgressActivitiesRouteImport } from './routes/progress.activities'
+import { Route as ProgressGrowthRouteImport } from './routes/progress.growth'
+import { Route as ProgressHistoryRouteImport } from './routes/progress.history'
+import { Route as ProgressMilestonesRouteImport } from './routes/progress.milestones'
+import { Route as ProgressReportsRouteImport } from './routes/progress.reports'
+import { Route as ProgressSkillsRouteImport } from './routes/progress.skills'
+import { Route as ProgressSubjectsRouteImport } from './routes/progress.subjects'
+import { Route as ActivityIdIndexRouteImport } from './routes/activity.$id.index'
+import { Route as ActivityIdReflectionRouteImport } from './routes/activity.$id.reflection'
+import { Route as ActivityIdStartRouteImport } from './routes/activity.$id.start'
+import { Route as AiChatIdRouteImport } from './routes/ai.chat.$id'
+import { Route as AiRecommendationIdRouteImport } from './routes/ai.recommendation.$id'
+import { Route as AssessmentsIdIndexRouteImport } from './routes/assessments.$id.index'
+import { Route as AssessmentsIdAnalysisRouteImport } from './routes/assessments.$id.analysis'
+import { Route as AssessmentsIdReinforcementRouteImport } from './routes/assessments.$id.reinforcement'
+import { Route as AssessmentsIdResultsRouteImport } from './routes/assessments.$id.results'
+import { Route as AssessmentsIdTakeRouteImport } from './routes/assessments.$id.take'
+import { Route as LearnCollectionCollectionIdRouteImport } from './routes/learn.collection.$collectionId'
+import { Route as LearnSkillSkillIdRouteImport } from './routes/learn.skill.$skillId'
+import { Route as LearnSubjectSubjectIdRouteImport } from './routes/learn.subject.$subjectId'
+import { Route as LearningPathSkillSkillIdRouteImport } from './routes/learning-path.skill.$skillId'
+import { Route as LearningPathStageStageIdRouteImport } from './routes/learning-path.stage.$stageId'
+import { Route as LibraryCollectionIdRouteImport } from './routes/library.collection.$id'
+import { Route as LibraryCreateIndexRouteImport } from './routes/library.create.index'
+import { Route as LibraryCreateEditRouteImport } from './routes/library.create.edit'
+import { Route as LibraryCreatePreviewRouteImport } from './routes/library.create.preview'
+import { Route as LibraryResourceIdRouteImport } from './routes/library.resource.$id'
+import { Route as PlanActivityIdRouteImport } from './routes/plan.activity.$id'
+import { Route as ProgressMilestonesIndexRouteImport } from './routes/progress.milestones.index'
+import { Route as ProgressMilestonesIdRouteImport } from './routes/progress.milestones.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AddChildRoute = AddChildRouteImport.update({
+  id: '/add-child',
+  path: '/add-child',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiRoute = AiRouteImport.update({
+  id: '/ai',
+  path: '/ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssessmentsRoute = AssessmentsRouteImport.update({
+  id: '/assessments',
+  path: '/assessments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalendarRoute = CalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChildInterestsRoute = ChildInterestsRouteImport.update({
+  id: '/child-interests',
+  path: '/child-interests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChildProfileRoute = ChildProfileRouteImport.update({
+  id: '/child-profile',
+  path: '/child-profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompleteRoute = CompleteRouteImport.update({
+  id: '/complete',
+  path: '/complete',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CurriculumRecommendationRoute =
+  CurriculumRecommendationRouteImport.update({
+    id: '/curriculum-recommendation',
+    path: '/curriculum-recommendation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FamilySetupRoute = FamilySetupRouteImport.update({
+  id: '/family-setup',
+  path: '/family-setup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LanguagesRoute = LanguagesRouteImport.update({
+  id: '/languages',
+  path: '/languages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnRoute = LearnRouteImport.update({
+  id: '/learn',
+  path: '/learn',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearningPathRoute = LearningPathRouteImport.update({
+  id: '/learning-path',
+  path: '/learning-path',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearningPreferencesRoute = LearningPreferencesRouteImport.update({
+  id: '/learning-preferences',
+  path: '/learning-preferences',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibraryRoute = LibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentGoalsRoute = ParentGoalsRouteImport.update({
+  id: '/parent-goals',
+  path: '/parent-goals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanRoute = PlanRouteImport.update({
+  id: '/plan',
+  path: '/plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgressRoute = ProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecommendedLearningPathRoute = RecommendedLearningPathRouteImport.update({
+  id: '/recommended-learning-path',
+  path: '/recommended-learning-path',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TodayRoute = TodayRouteImport.update({
+  id: '/today',
+  path: '/today',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActivityIdRoute = ActivityIdRouteImport.update({
+  id: '/activity/$id',
+  path: '/activity/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiIndexRoute = AiIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AiRoute,
+} as any)
+const AiAnalyseRoute = AiAnalyseRouteImport.update({
+  id: '/analyse',
+  path: '/analyse',
+  getParentRoute: () => AiRoute,
+} as any)
+const AiCreateRoute = AiCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => AiRoute,
+} as any)
+const AiTeachRoute = AiTeachRouteImport.update({
+  id: '/teach',
+  path: '/teach',
+  getParentRoute: () => AiRoute,
+} as any)
+const AssessmentsIndexRoute = AssessmentsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AssessmentsRoute,
+} as any)
+const AssessmentsIdRoute = AssessmentsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AssessmentsRoute,
+} as any)
+const AssessmentsCreateRoute = AssessmentsCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => AssessmentsRoute,
+} as any)
+const LearnIndexRoute = LearnIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LearnRoute,
+} as any)
+const LearningPathIndexRoute = LearningPathIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LearningPathRoute,
+} as any)
+const LibraryIndexRoute = LibraryIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibraryRoute,
+} as any)
+const LibraryCreateRoute = LibraryCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => LibraryRoute,
+} as any)
+const LibraryDownloadsRoute = LibraryDownloadsRouteImport.update({
+  id: '/downloads',
+  path: '/downloads',
+  getParentRoute: () => LibraryRoute,
+} as any)
+const LibrarySavedRoute = LibrarySavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => LibraryRoute,
+} as any)
+const PlanIndexRoute = PlanIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PlanRoute,
+} as any)
+const PlanMonthRoute = PlanMonthRouteImport.update({
+  id: '/month',
+  path: '/month',
+  getParentRoute: () => PlanRoute,
+} as any)
+const PlanSettingsRoute = PlanSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => PlanRoute,
+} as any)
+const PlanWeekRoute = PlanWeekRouteImport.update({
+  id: '/week',
+  path: '/week',
+  getParentRoute: () => PlanRoute,
+} as any)
+const ProgressIndexRoute = ProgressIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProgressRoute,
+} as any)
+const ProgressActivitiesRoute = ProgressActivitiesRouteImport.update({
+  id: '/activities',
+  path: '/activities',
+  getParentRoute: () => ProgressRoute,
+} as any)
+const ProgressGrowthRoute = ProgressGrowthRouteImport.update({
+  id: '/growth',
+  path: '/growth',
+  getParentRoute: () => ProgressRoute,
+} as any)
+const ProgressHistoryRoute = ProgressHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => ProgressRoute,
+} as any)
+const ProgressMilestonesRoute = ProgressMilestonesRouteImport.update({
+  id: '/milestones',
+  path: '/milestones',
+  getParentRoute: () => ProgressRoute,
+} as any)
+const ProgressReportsRoute = ProgressReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => ProgressRoute,
+} as any)
+const ProgressSkillsRoute = ProgressSkillsRouteImport.update({
+  id: '/skills',
+  path: '/skills',
+  getParentRoute: () => ProgressRoute,
+} as any)
+const ProgressSubjectsRoute = ProgressSubjectsRouteImport.update({
+  id: '/subjects',
+  path: '/subjects',
+  getParentRoute: () => ProgressRoute,
+} as any)
+const ActivityIdIndexRoute = ActivityIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ActivityIdRoute,
+} as any)
+const ActivityIdReflectionRoute = ActivityIdReflectionRouteImport.update({
+  id: '/reflection',
+  path: '/reflection',
+  getParentRoute: () => ActivityIdRoute,
+} as any)
+const ActivityIdStartRoute = ActivityIdStartRouteImport.update({
+  id: '/start',
+  path: '/start',
+  getParentRoute: () => ActivityIdRoute,
+} as any)
+const AiChatIdRoute = AiChatIdRouteImport.update({
+  id: '/chat/$id',
+  path: '/chat/$id',
+  getParentRoute: () => AiRoute,
+} as any)
+const AiRecommendationIdRoute = AiRecommendationIdRouteImport.update({
+  id: '/recommendation/$id',
+  path: '/recommendation/$id',
+  getParentRoute: () => AiRoute,
+} as any)
+const AssessmentsIdIndexRoute = AssessmentsIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AssessmentsIdRoute,
+} as any)
+const AssessmentsIdAnalysisRoute = AssessmentsIdAnalysisRouteImport.update({
+  id: '/analysis',
+  path: '/analysis',
+  getParentRoute: () => AssessmentsIdRoute,
+} as any)
+const AssessmentsIdReinforcementRoute =
+  AssessmentsIdReinforcementRouteImport.update({
+    id: '/reinforcement',
+    path: '/reinforcement',
+    getParentRoute: () => AssessmentsIdRoute,
+  } as any)
+const AssessmentsIdResultsRoute = AssessmentsIdResultsRouteImport.update({
+  id: '/results',
+  path: '/results',
+  getParentRoute: () => AssessmentsIdRoute,
+} as any)
+const AssessmentsIdTakeRoute = AssessmentsIdTakeRouteImport.update({
+  id: '/take',
+  path: '/take',
+  getParentRoute: () => AssessmentsIdRoute,
+} as any)
+const LearnCollectionCollectionIdRoute =
+  LearnCollectionCollectionIdRouteImport.update({
+    id: '/collection/$collectionId',
+    path: '/collection/$collectionId',
+    getParentRoute: () => LearnRoute,
+  } as any)
+const LearnSkillSkillIdRoute = LearnSkillSkillIdRouteImport.update({
+  id: '/skill/$skillId',
+  path: '/skill/$skillId',
+  getParentRoute: () => LearnRoute,
+} as any)
+const LearnSubjectSubjectIdRoute = LearnSubjectSubjectIdRouteImport.update({
+  id: '/subject/$subjectId',
+  path: '/subject/$subjectId',
+  getParentRoute: () => LearnRoute,
+} as any)
+const LearningPathSkillSkillIdRoute =
+  LearningPathSkillSkillIdRouteImport.update({
+    id: '/skill/$skillId',
+    path: '/skill/$skillId',
+    getParentRoute: () => LearningPathRoute,
+  } as any)
+const LearningPathStageStageIdRoute =
+  LearningPathStageStageIdRouteImport.update({
+    id: '/stage/$stageId',
+    path: '/stage/$stageId',
+    getParentRoute: () => LearningPathRoute,
+  } as any)
+const LibraryCollectionIdRoute = LibraryCollectionIdRouteImport.update({
+  id: '/collection/$id',
+  path: '/collection/$id',
+  getParentRoute: () => LibraryRoute,
+} as any)
+const LibraryCreateIndexRoute = LibraryCreateIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibraryCreateRoute,
+} as any)
+const LibraryCreateEditRoute = LibraryCreateEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => LibraryCreateRoute,
+} as any)
+const LibraryCreatePreviewRoute = LibraryCreatePreviewRouteImport.update({
+  id: '/preview',
+  path: '/preview',
+  getParentRoute: () => LibraryCreateRoute,
+} as any)
+const LibraryResourceIdRoute = LibraryResourceIdRouteImport.update({
+  id: '/resource/$id',
+  path: '/resource/$id',
+  getParentRoute: () => LibraryRoute,
+} as any)
+const PlanActivityIdRoute = PlanActivityIdRouteImport.update({
+  id: '/activity/$id',
+  path: '/activity/$id',
+  getParentRoute: () => PlanRoute,
+} as any)
+const ProgressMilestonesIndexRoute = ProgressMilestonesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProgressMilestonesRoute,
+} as any)
+const ProgressMilestonesIdRoute = ProgressMilestonesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ProgressMilestonesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/add-child': typeof AddChildRoute
+  '/ai': typeof AiRouteWithChildren
+  '/assessments': typeof AssessmentsRouteWithChildren
+  '/calendar': typeof CalendarRoute
+  '/child-interests': typeof ChildInterestsRoute
+  '/child-profile': typeof ChildProfileRoute
+  '/complete': typeof CompleteRoute
+  '/curriculum-recommendation': typeof CurriculumRecommendationRoute
+  '/family-setup': typeof FamilySetupRoute
+  '/languages': typeof LanguagesRoute
+  '/learn': typeof LearnRouteWithChildren
+  '/learning-path': typeof LearningPathRouteWithChildren
+  '/learning-preferences': typeof LearningPreferencesRoute
+  '/library': typeof LibraryRouteWithChildren
+  '/notifications': typeof NotificationsRoute
+  '/parent-goals': typeof ParentGoalsRoute
+  '/plan': typeof PlanRouteWithChildren
+  '/progress': typeof ProgressRouteWithChildren
+  '/recommended-learning-path': typeof RecommendedLearningPathRoute
+  '/search': typeof SearchRoute
+  '/settings': typeof SettingsRoute
+  '/today': typeof TodayRoute
+  '/welcome': typeof WelcomeRoute
+  '/activity/$id': typeof ActivityIdRouteWithChildren
+  '/ai/analyse': typeof AiAnalyseRoute
+  '/ai/create': typeof AiCreateRoute
+  '/ai/teach': typeof AiTeachRoute
+  '/assessments/$id': typeof AssessmentsIdRouteWithChildren
+  '/assessments/create': typeof AssessmentsCreateRoute
+  '/library/create': typeof LibraryCreateRouteWithChildren
+  '/library/downloads': typeof LibraryDownloadsRoute
+  '/library/saved': typeof LibrarySavedRoute
+  '/plan/month': typeof PlanMonthRoute
+  '/plan/settings': typeof PlanSettingsRoute
+  '/plan/week': typeof PlanWeekRoute
+  '/progress/activities': typeof ProgressActivitiesRoute
+  '/progress/growth': typeof ProgressGrowthRoute
+  '/progress/history': typeof ProgressHistoryRoute
+  '/progress/milestones': typeof ProgressMilestonesRouteWithChildren
+  '/progress/reports': typeof ProgressReportsRoute
+  '/progress/skills': typeof ProgressSkillsRoute
+  '/progress/subjects': typeof ProgressSubjectsRoute
+  '/ai/': typeof AiIndexRoute
+  '/assessments/': typeof AssessmentsIndexRoute
+  '/learn/': typeof LearnIndexRoute
+  '/learning-path/': typeof LearningPathIndexRoute
+  '/library/': typeof LibraryIndexRoute
+  '/plan/': typeof PlanIndexRoute
+  '/progress/': typeof ProgressIndexRoute
+  '/activity/$id/reflection': typeof ActivityIdReflectionRoute
+  '/activity/$id/start': typeof ActivityIdStartRoute
+  '/ai/chat/$id': typeof AiChatIdRoute
+  '/ai/recommendation/$id': typeof AiRecommendationIdRoute
+  '/assessments/$id/analysis': typeof AssessmentsIdAnalysisRoute
+  '/assessments/$id/reinforcement': typeof AssessmentsIdReinforcementRoute
+  '/assessments/$id/results': typeof AssessmentsIdResultsRoute
+  '/assessments/$id/take': typeof AssessmentsIdTakeRoute
+  '/learn/collection/$collectionId': typeof LearnCollectionCollectionIdRoute
+  '/learn/skill/$skillId': typeof LearnSkillSkillIdRoute
+  '/learn/subject/$subjectId': typeof LearnSubjectSubjectIdRoute
+  '/learning-path/skill/$skillId': typeof LearningPathSkillSkillIdRoute
+  '/learning-path/stage/$stageId': typeof LearningPathStageStageIdRoute
+  '/library/collection/$id': typeof LibraryCollectionIdRoute
+  '/library/create/edit': typeof LibraryCreateEditRoute
+  '/library/create/preview': typeof LibraryCreatePreviewRoute
+  '/library/resource/$id': typeof LibraryResourceIdRoute
+  '/plan/activity/$id': typeof PlanActivityIdRoute
+  '/progress/milestones/$id': typeof ProgressMilestonesIdRoute
+  '/activity/$id/': typeof ActivityIdIndexRoute
+  '/assessments/$id/': typeof AssessmentsIdIndexRoute
+  '/library/create/': typeof LibraryCreateIndexRoute
+  '/progress/milestones/': typeof ProgressMilestonesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/add-child': typeof AddChildRoute
+  '/calendar': typeof CalendarRoute
+  '/child-interests': typeof ChildInterestsRoute
+  '/child-profile': typeof ChildProfileRoute
+  '/complete': typeof CompleteRoute
+  '/curriculum-recommendation': typeof CurriculumRecommendationRoute
+  '/family-setup': typeof FamilySetupRoute
+  '/languages': typeof LanguagesRoute
+  '/learning-preferences': typeof LearningPreferencesRoute
+  '/notifications': typeof NotificationsRoute
+  '/parent-goals': typeof ParentGoalsRoute
+  '/recommended-learning-path': typeof RecommendedLearningPathRoute
+  '/search': typeof SearchRoute
+  '/settings': typeof SettingsRoute
+  '/today': typeof TodayRoute
+  '/welcome': typeof WelcomeRoute
+  '/ai/analyse': typeof AiAnalyseRoute
+  '/ai/create': typeof AiCreateRoute
+  '/ai/teach': typeof AiTeachRoute
+  '/assessments/create': typeof AssessmentsCreateRoute
+  '/library/downloads': typeof LibraryDownloadsRoute
+  '/library/saved': typeof LibrarySavedRoute
+  '/plan/month': typeof PlanMonthRoute
+  '/plan/settings': typeof PlanSettingsRoute
+  '/plan/week': typeof PlanWeekRoute
+  '/progress/activities': typeof ProgressActivitiesRoute
+  '/progress/growth': typeof ProgressGrowthRoute
+  '/progress/history': typeof ProgressHistoryRoute
+  '/progress/reports': typeof ProgressReportsRoute
+  '/progress/skills': typeof ProgressSkillsRoute
+  '/progress/subjects': typeof ProgressSubjectsRoute
+  '/ai': typeof AiIndexRoute
+  '/assessments': typeof AssessmentsIndexRoute
+  '/learn': typeof LearnIndexRoute
+  '/learning-path': typeof LearningPathIndexRoute
+  '/library': typeof LibraryIndexRoute
+  '/plan': typeof PlanIndexRoute
+  '/progress': typeof ProgressIndexRoute
+  '/activity/$id/reflection': typeof ActivityIdReflectionRoute
+  '/activity/$id/start': typeof ActivityIdStartRoute
+  '/ai/chat/$id': typeof AiChatIdRoute
+  '/ai/recommendation/$id': typeof AiRecommendationIdRoute
+  '/assessments/$id/analysis': typeof AssessmentsIdAnalysisRoute
+  '/assessments/$id/reinforcement': typeof AssessmentsIdReinforcementRoute
+  '/assessments/$id/results': typeof AssessmentsIdResultsRoute
+  '/assessments/$id/take': typeof AssessmentsIdTakeRoute
+  '/learn/collection/$collectionId': typeof LearnCollectionCollectionIdRoute
+  '/learn/skill/$skillId': typeof LearnSkillSkillIdRoute
+  '/learn/subject/$subjectId': typeof LearnSubjectSubjectIdRoute
+  '/learning-path/skill/$skillId': typeof LearningPathSkillSkillIdRoute
+  '/learning-path/stage/$stageId': typeof LearningPathStageStageIdRoute
+  '/library/collection/$id': typeof LibraryCollectionIdRoute
+  '/library/create/edit': typeof LibraryCreateEditRoute
+  '/library/create/preview': typeof LibraryCreatePreviewRoute
+  '/library/resource/$id': typeof LibraryResourceIdRoute
+  '/plan/activity/$id': typeof PlanActivityIdRoute
+  '/progress/milestones/$id': typeof ProgressMilestonesIdRoute
+  '/activity/$id': typeof ActivityIdIndexRoute
+  '/assessments/$id': typeof AssessmentsIdIndexRoute
+  '/library/create': typeof LibraryCreateIndexRoute
+  '/progress/milestones': typeof ProgressMilestonesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/add-child': typeof AddChildRoute
+  '/ai': typeof AiRouteWithChildren
+  '/assessments': typeof AssessmentsRouteWithChildren
+  '/calendar': typeof CalendarRoute
+  '/child-interests': typeof ChildInterestsRoute
+  '/child-profile': typeof ChildProfileRoute
+  '/complete': typeof CompleteRoute
+  '/curriculum-recommendation': typeof CurriculumRecommendationRoute
+  '/family-setup': typeof FamilySetupRoute
+  '/languages': typeof LanguagesRoute
+  '/learn': typeof LearnRouteWithChildren
+  '/learning-path': typeof LearningPathRouteWithChildren
+  '/learning-preferences': typeof LearningPreferencesRoute
+  '/library': typeof LibraryRouteWithChildren
+  '/notifications': typeof NotificationsRoute
+  '/parent-goals': typeof ParentGoalsRoute
+  '/plan': typeof PlanRouteWithChildren
+  '/progress': typeof ProgressRouteWithChildren
+  '/recommended-learning-path': typeof RecommendedLearningPathRoute
+  '/search': typeof SearchRoute
+  '/settings': typeof SettingsRoute
+  '/today': typeof TodayRoute
+  '/welcome': typeof WelcomeRoute
+  '/activity/$id': typeof ActivityIdRouteWithChildren
+  '/ai/analyse': typeof AiAnalyseRoute
+  '/ai/create': typeof AiCreateRoute
+  '/ai/teach': typeof AiTeachRoute
+  '/assessments/$id': typeof AssessmentsIdRouteWithChildren
+  '/assessments/create': typeof AssessmentsCreateRoute
+  '/library/create': typeof LibraryCreateRouteWithChildren
+  '/library/downloads': typeof LibraryDownloadsRoute
+  '/library/saved': typeof LibrarySavedRoute
+  '/plan/month': typeof PlanMonthRoute
+  '/plan/settings': typeof PlanSettingsRoute
+  '/plan/week': typeof PlanWeekRoute
+  '/progress/activities': typeof ProgressActivitiesRoute
+  '/progress/growth': typeof ProgressGrowthRoute
+  '/progress/history': typeof ProgressHistoryRoute
+  '/progress/milestones': typeof ProgressMilestonesRouteWithChildren
+  '/progress/reports': typeof ProgressReportsRoute
+  '/progress/skills': typeof ProgressSkillsRoute
+  '/progress/subjects': typeof ProgressSubjectsRoute
+  '/ai/': typeof AiIndexRoute
+  '/assessments/': typeof AssessmentsIndexRoute
+  '/learn/': typeof LearnIndexRoute
+  '/learning-path/': typeof LearningPathIndexRoute
+  '/library/': typeof LibraryIndexRoute
+  '/plan/': typeof PlanIndexRoute
+  '/progress/': typeof ProgressIndexRoute
+  '/activity/$id/reflection': typeof ActivityIdReflectionRoute
+  '/activity/$id/start': typeof ActivityIdStartRoute
+  '/ai/chat/$id': typeof AiChatIdRoute
+  '/ai/recommendation/$id': typeof AiRecommendationIdRoute
+  '/assessments/$id/analysis': typeof AssessmentsIdAnalysisRoute
+  '/assessments/$id/reinforcement': typeof AssessmentsIdReinforcementRoute
+  '/assessments/$id/results': typeof AssessmentsIdResultsRoute
+  '/assessments/$id/take': typeof AssessmentsIdTakeRoute
+  '/learn/collection/$collectionId': typeof LearnCollectionCollectionIdRoute
+  '/learn/skill/$skillId': typeof LearnSkillSkillIdRoute
+  '/learn/subject/$subjectId': typeof LearnSubjectSubjectIdRoute
+  '/learning-path/skill/$skillId': typeof LearningPathSkillSkillIdRoute
+  '/learning-path/stage/$stageId': typeof LearningPathStageStageIdRoute
+  '/library/collection/$id': typeof LibraryCollectionIdRoute
+  '/library/create/edit': typeof LibraryCreateEditRoute
+  '/library/create/preview': typeof LibraryCreatePreviewRoute
+  '/library/resource/$id': typeof LibraryResourceIdRoute
+  '/plan/activity/$id': typeof PlanActivityIdRoute
+  '/progress/milestones/$id': typeof ProgressMilestonesIdRoute
+  '/activity/$id/': typeof ActivityIdIndexRoute
+  '/assessments/$id/': typeof AssessmentsIdIndexRoute
+  '/library/create/': typeof LibraryCreateIndexRoute
+  '/progress/milestones/': typeof ProgressMilestonesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/add-child'
+    | '/ai'
+    | '/assessments'
+    | '/calendar'
+    | '/child-interests'
+    | '/child-profile'
+    | '/complete'
+    | '/curriculum-recommendation'
+    | '/family-setup'
+    | '/languages'
+    | '/learn'
+    | '/learning-path'
+    | '/learning-preferences'
+    | '/library'
+    | '/notifications'
+    | '/parent-goals'
+    | '/plan'
+    | '/progress'
+    | '/recommended-learning-path'
+    | '/search'
+    | '/settings'
+    | '/today'
+    | '/welcome'
+    | '/activity/$id'
+    | '/ai/analyse'
+    | '/ai/create'
+    | '/ai/teach'
+    | '/assessments/$id'
+    | '/assessments/create'
+    | '/library/create'
+    | '/library/downloads'
+    | '/library/saved'
+    | '/plan/month'
+    | '/plan/settings'
+    | '/plan/week'
+    | '/progress/activities'
+    | '/progress/growth'
+    | '/progress/history'
+    | '/progress/milestones'
+    | '/progress/reports'
+    | '/progress/skills'
+    | '/progress/subjects'
+    | '/ai/'
+    | '/assessments/'
+    | '/learn/'
+    | '/learning-path/'
+    | '/library/'
+    | '/plan/'
+    | '/progress/'
+    | '/activity/$id/reflection'
+    | '/activity/$id/start'
+    | '/ai/chat/$id'
+    | '/ai/recommendation/$id'
+    | '/assessments/$id/analysis'
+    | '/assessments/$id/reinforcement'
+    | '/assessments/$id/results'
+    | '/assessments/$id/take'
+    | '/learn/collection/$collectionId'
+    | '/learn/skill/$skillId'
+    | '/learn/subject/$subjectId'
+    | '/learning-path/skill/$skillId'
+    | '/learning-path/stage/$stageId'
+    | '/library/collection/$id'
+    | '/library/create/edit'
+    | '/library/create/preview'
+    | '/library/resource/$id'
+    | '/plan/activity/$id'
+    | '/progress/milestones/$id'
+    | '/activity/$id/'
+    | '/assessments/$id/'
+    | '/library/create/'
+    | '/progress/milestones/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/add-child'
+    | '/calendar'
+    | '/child-interests'
+    | '/child-profile'
+    | '/complete'
+    | '/curriculum-recommendation'
+    | '/family-setup'
+    | '/languages'
+    | '/learning-preferences'
+    | '/notifications'
+    | '/parent-goals'
+    | '/recommended-learning-path'
+    | '/search'
+    | '/settings'
+    | '/today'
+    | '/welcome'
+    | '/ai/analyse'
+    | '/ai/create'
+    | '/ai/teach'
+    | '/assessments/create'
+    | '/library/downloads'
+    | '/library/saved'
+    | '/plan/month'
+    | '/plan/settings'
+    | '/plan/week'
+    | '/progress/activities'
+    | '/progress/growth'
+    | '/progress/history'
+    | '/progress/reports'
+    | '/progress/skills'
+    | '/progress/subjects'
+    | '/ai'
+    | '/assessments'
+    | '/learn'
+    | '/learning-path'
+    | '/library'
+    | '/plan'
+    | '/progress'
+    | '/activity/$id/reflection'
+    | '/activity/$id/start'
+    | '/ai/chat/$id'
+    | '/ai/recommendation/$id'
+    | '/assessments/$id/analysis'
+    | '/assessments/$id/reinforcement'
+    | '/assessments/$id/results'
+    | '/assessments/$id/take'
+    | '/learn/collection/$collectionId'
+    | '/learn/skill/$skillId'
+    | '/learn/subject/$subjectId'
+    | '/learning-path/skill/$skillId'
+    | '/learning-path/stage/$stageId'
+    | '/library/collection/$id'
+    | '/library/create/edit'
+    | '/library/create/preview'
+    | '/library/resource/$id'
+    | '/plan/activity/$id'
+    | '/progress/milestones/$id'
+    | '/activity/$id'
+    | '/assessments/$id'
+    | '/library/create'
+    | '/progress/milestones'
+  id:
+    | '__root__'
+    | '/'
+    | '/add-child'
+    | '/ai'
+    | '/assessments'
+    | '/calendar'
+    | '/child-interests'
+    | '/child-profile'
+    | '/complete'
+    | '/curriculum-recommendation'
+    | '/family-setup'
+    | '/languages'
+    | '/learn'
+    | '/learning-path'
+    | '/learning-preferences'
+    | '/library'
+    | '/notifications'
+    | '/parent-goals'
+    | '/plan'
+    | '/progress'
+    | '/recommended-learning-path'
+    | '/search'
+    | '/settings'
+    | '/today'
+    | '/welcome'
+    | '/activity/$id'
+    | '/ai/analyse'
+    | '/ai/create'
+    | '/ai/teach'
+    | '/assessments/$id'
+    | '/assessments/create'
+    | '/library/create'
+    | '/library/downloads'
+    | '/library/saved'
+    | '/plan/month'
+    | '/plan/settings'
+    | '/plan/week'
+    | '/progress/activities'
+    | '/progress/growth'
+    | '/progress/history'
+    | '/progress/milestones'
+    | '/progress/reports'
+    | '/progress/skills'
+    | '/progress/subjects'
+    | '/ai/'
+    | '/assessments/'
+    | '/learn/'
+    | '/learning-path/'
+    | '/library/'
+    | '/plan/'
+    | '/progress/'
+    | '/activity/$id/reflection'
+    | '/activity/$id/start'
+    | '/ai/chat/$id'
+    | '/ai/recommendation/$id'
+    | '/assessments/$id/analysis'
+    | '/assessments/$id/reinforcement'
+    | '/assessments/$id/results'
+    | '/assessments/$id/take'
+    | '/learn/collection/$collectionId'
+    | '/learn/skill/$skillId'
+    | '/learn/subject/$subjectId'
+    | '/learning-path/skill/$skillId'
+    | '/learning-path/stage/$stageId'
+    | '/library/collection/$id'
+    | '/library/create/edit'
+    | '/library/create/preview'
+    | '/library/resource/$id'
+    | '/plan/activity/$id'
+    | '/progress/milestones/$id'
+    | '/activity/$id/'
+    | '/assessments/$id/'
+    | '/library/create/'
+    | '/progress/milestones/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AddChildRoute: typeof AddChildRoute
+  AiRoute: typeof AiRouteWithChildren
+  AssessmentsRoute: typeof AssessmentsRouteWithChildren
+  CalendarRoute: typeof CalendarRoute
+  ChildInterestsRoute: typeof ChildInterestsRoute
+  ChildProfileRoute: typeof ChildProfileRoute
+  CompleteRoute: typeof CompleteRoute
+  CurriculumRecommendationRoute: typeof CurriculumRecommendationRoute
+  FamilySetupRoute: typeof FamilySetupRoute
+  LanguagesRoute: typeof LanguagesRoute
+  LearnRoute: typeof LearnRouteWithChildren
+  LearningPathRoute: typeof LearningPathRouteWithChildren
+  LearningPreferencesRoute: typeof LearningPreferencesRoute
+  LibraryRoute: typeof LibraryRouteWithChildren
+  NotificationsRoute: typeof NotificationsRoute
+  ParentGoalsRoute: typeof ParentGoalsRoute
+  PlanRoute: typeof PlanRouteWithChildren
+  ProgressRoute: typeof ProgressRouteWithChildren
+  RecommendedLearningPathRoute: typeof RecommendedLearningPathRoute
+  SearchRoute: typeof SearchRoute
+  SettingsRoute: typeof SettingsRoute
+  TodayRoute: typeof TodayRoute
+  WelcomeRoute: typeof WelcomeRoute
+  ActivityIdRoute: typeof ActivityIdRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +923,737 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/add-child': {
+      id: '/add-child'
+      path: '/add-child'
+      fullPath: '/add-child'
+      preLoaderRoute: typeof AddChildRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai': {
+      id: '/ai'
+      path: '/ai'
+      fullPath: '/ai'
+      preLoaderRoute: typeof AiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assessments': {
+      id: '/assessments'
+      path: '/assessments'
+      fullPath: '/assessments'
+      preLoaderRoute: typeof AssessmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendar': {
+      id: '/calendar'
+      path: '/calendar'
+      fullPath: '/calendar'
+      preLoaderRoute: typeof CalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/child-interests': {
+      id: '/child-interests'
+      path: '/child-interests'
+      fullPath: '/child-interests'
+      preLoaderRoute: typeof ChildInterestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/child-profile': {
+      id: '/child-profile'
+      path: '/child-profile'
+      fullPath: '/child-profile'
+      preLoaderRoute: typeof ChildProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/complete': {
+      id: '/complete'
+      path: '/complete'
+      fullPath: '/complete'
+      preLoaderRoute: typeof CompleteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/curriculum-recommendation': {
+      id: '/curriculum-recommendation'
+      path: '/curriculum-recommendation'
+      fullPath: '/curriculum-recommendation'
+      preLoaderRoute: typeof CurriculumRecommendationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/family-setup': {
+      id: '/family-setup'
+      path: '/family-setup'
+      fullPath: '/family-setup'
+      preLoaderRoute: typeof FamilySetupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/languages': {
+      id: '/languages'
+      path: '/languages'
+      fullPath: '/languages'
+      preLoaderRoute: typeof LanguagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn': {
+      id: '/learn'
+      path: '/learn'
+      fullPath: '/learn'
+      preLoaderRoute: typeof LearnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learning-path': {
+      id: '/learning-path'
+      path: '/learning-path'
+      fullPath: '/learning-path'
+      preLoaderRoute: typeof LearningPathRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learning-preferences': {
+      id: '/learning-preferences'
+      path: '/learning-preferences'
+      fullPath: '/learning-preferences'
+      preLoaderRoute: typeof LearningPreferencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library': {
+      id: '/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof LibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent-goals': {
+      id: '/parent-goals'
+      path: '/parent-goals'
+      fullPath: '/parent-goals'
+      preLoaderRoute: typeof ParentGoalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plan': {
+      id: '/plan'
+      path: '/plan'
+      fullPath: '/plan'
+      preLoaderRoute: typeof PlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/progress': {
+      id: '/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof ProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recommended-learning-path': {
+      id: '/recommended-learning-path'
+      path: '/recommended-learning-path'
+      fullPath: '/recommended-learning-path'
+      preLoaderRoute: typeof RecommendedLearningPathRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/today': {
+      id: '/today'
+      path: '/today'
+      fullPath: '/today'
+      preLoaderRoute: typeof TodayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/activity/$id': {
+      id: '/activity/$id'
+      path: '/activity/$id'
+      fullPath: '/activity/$id'
+      preLoaderRoute: typeof ActivityIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai/': {
+      id: '/ai/'
+      path: '/'
+      fullPath: '/ai/'
+      preLoaderRoute: typeof AiIndexRouteImport
+      parentRoute: typeof AiRoute
+    }
+    '/ai/analyse': {
+      id: '/ai/analyse'
+      path: '/analyse'
+      fullPath: '/ai/analyse'
+      preLoaderRoute: typeof AiAnalyseRouteImport
+      parentRoute: typeof AiRoute
+    }
+    '/ai/create': {
+      id: '/ai/create'
+      path: '/create'
+      fullPath: '/ai/create'
+      preLoaderRoute: typeof AiCreateRouteImport
+      parentRoute: typeof AiRoute
+    }
+    '/ai/teach': {
+      id: '/ai/teach'
+      path: '/teach'
+      fullPath: '/ai/teach'
+      preLoaderRoute: typeof AiTeachRouteImport
+      parentRoute: typeof AiRoute
+    }
+    '/assessments/': {
+      id: '/assessments/'
+      path: '/'
+      fullPath: '/assessments/'
+      preLoaderRoute: typeof AssessmentsIndexRouteImport
+      parentRoute: typeof AssessmentsRoute
+    }
+    '/assessments/$id': {
+      id: '/assessments/$id'
+      path: '/$id'
+      fullPath: '/assessments/$id'
+      preLoaderRoute: typeof AssessmentsIdRouteImport
+      parentRoute: typeof AssessmentsRoute
+    }
+    '/assessments/create': {
+      id: '/assessments/create'
+      path: '/create'
+      fullPath: '/assessments/create'
+      preLoaderRoute: typeof AssessmentsCreateRouteImport
+      parentRoute: typeof AssessmentsRoute
+    }
+    '/learn/': {
+      id: '/learn/'
+      path: '/'
+      fullPath: '/learn/'
+      preLoaderRoute: typeof LearnIndexRouteImport
+      parentRoute: typeof LearnRoute
+    }
+    '/learning-path/': {
+      id: '/learning-path/'
+      path: '/'
+      fullPath: '/learning-path/'
+      preLoaderRoute: typeof LearningPathIndexRouteImport
+      parentRoute: typeof LearningPathRoute
+    }
+    '/library/': {
+      id: '/library/'
+      path: '/'
+      fullPath: '/library/'
+      preLoaderRoute: typeof LibraryIndexRouteImport
+      parentRoute: typeof LibraryRoute
+    }
+    '/library/create': {
+      id: '/library/create'
+      path: '/create'
+      fullPath: '/library/create'
+      preLoaderRoute: typeof LibraryCreateRouteImport
+      parentRoute: typeof LibraryRoute
+    }
+    '/library/downloads': {
+      id: '/library/downloads'
+      path: '/downloads'
+      fullPath: '/library/downloads'
+      preLoaderRoute: typeof LibraryDownloadsRouteImport
+      parentRoute: typeof LibraryRoute
+    }
+    '/library/saved': {
+      id: '/library/saved'
+      path: '/saved'
+      fullPath: '/library/saved'
+      preLoaderRoute: typeof LibrarySavedRouteImport
+      parentRoute: typeof LibraryRoute
+    }
+    '/plan/': {
+      id: '/plan/'
+      path: '/'
+      fullPath: '/plan/'
+      preLoaderRoute: typeof PlanIndexRouteImport
+      parentRoute: typeof PlanRoute
+    }
+    '/plan/month': {
+      id: '/plan/month'
+      path: '/month'
+      fullPath: '/plan/month'
+      preLoaderRoute: typeof PlanMonthRouteImport
+      parentRoute: typeof PlanRoute
+    }
+    '/plan/settings': {
+      id: '/plan/settings'
+      path: '/settings'
+      fullPath: '/plan/settings'
+      preLoaderRoute: typeof PlanSettingsRouteImport
+      parentRoute: typeof PlanRoute
+    }
+    '/plan/week': {
+      id: '/plan/week'
+      path: '/week'
+      fullPath: '/plan/week'
+      preLoaderRoute: typeof PlanWeekRouteImport
+      parentRoute: typeof PlanRoute
+    }
+    '/progress/': {
+      id: '/progress/'
+      path: '/'
+      fullPath: '/progress/'
+      preLoaderRoute: typeof ProgressIndexRouteImport
+      parentRoute: typeof ProgressRoute
+    }
+    '/progress/activities': {
+      id: '/progress/activities'
+      path: '/activities'
+      fullPath: '/progress/activities'
+      preLoaderRoute: typeof ProgressActivitiesRouteImport
+      parentRoute: typeof ProgressRoute
+    }
+    '/progress/growth': {
+      id: '/progress/growth'
+      path: '/growth'
+      fullPath: '/progress/growth'
+      preLoaderRoute: typeof ProgressGrowthRouteImport
+      parentRoute: typeof ProgressRoute
+    }
+    '/progress/history': {
+      id: '/progress/history'
+      path: '/history'
+      fullPath: '/progress/history'
+      preLoaderRoute: typeof ProgressHistoryRouteImport
+      parentRoute: typeof ProgressRoute
+    }
+    '/progress/milestones': {
+      id: '/progress/milestones'
+      path: '/milestones'
+      fullPath: '/progress/milestones'
+      preLoaderRoute: typeof ProgressMilestonesRouteImport
+      parentRoute: typeof ProgressRoute
+    }
+    '/progress/reports': {
+      id: '/progress/reports'
+      path: '/reports'
+      fullPath: '/progress/reports'
+      preLoaderRoute: typeof ProgressReportsRouteImport
+      parentRoute: typeof ProgressRoute
+    }
+    '/progress/skills': {
+      id: '/progress/skills'
+      path: '/skills'
+      fullPath: '/progress/skills'
+      preLoaderRoute: typeof ProgressSkillsRouteImport
+      parentRoute: typeof ProgressRoute
+    }
+    '/progress/subjects': {
+      id: '/progress/subjects'
+      path: '/subjects'
+      fullPath: '/progress/subjects'
+      preLoaderRoute: typeof ProgressSubjectsRouteImport
+      parentRoute: typeof ProgressRoute
+    }
+    '/activity/$id/': {
+      id: '/activity/$id/'
+      path: '/'
+      fullPath: '/activity/$id/'
+      preLoaderRoute: typeof ActivityIdIndexRouteImport
+      parentRoute: typeof ActivityIdRoute
+    }
+    '/activity/$id/reflection': {
+      id: '/activity/$id/reflection'
+      path: '/reflection'
+      fullPath: '/activity/$id/reflection'
+      preLoaderRoute: typeof ActivityIdReflectionRouteImport
+      parentRoute: typeof ActivityIdRoute
+    }
+    '/activity/$id/start': {
+      id: '/activity/$id/start'
+      path: '/start'
+      fullPath: '/activity/$id/start'
+      preLoaderRoute: typeof ActivityIdStartRouteImport
+      parentRoute: typeof ActivityIdRoute
+    }
+    '/ai/chat/$id': {
+      id: '/ai/chat/$id'
+      path: '/chat/$id'
+      fullPath: '/ai/chat/$id'
+      preLoaderRoute: typeof AiChatIdRouteImport
+      parentRoute: typeof AiRoute
+    }
+    '/ai/recommendation/$id': {
+      id: '/ai/recommendation/$id'
+      path: '/recommendation/$id'
+      fullPath: '/ai/recommendation/$id'
+      preLoaderRoute: typeof AiRecommendationIdRouteImport
+      parentRoute: typeof AiRoute
+    }
+    '/assessments/$id/': {
+      id: '/assessments/$id/'
+      path: '/'
+      fullPath: '/assessments/$id/'
+      preLoaderRoute: typeof AssessmentsIdIndexRouteImport
+      parentRoute: typeof AssessmentsIdRoute
+    }
+    '/assessments/$id/analysis': {
+      id: '/assessments/$id/analysis'
+      path: '/analysis'
+      fullPath: '/assessments/$id/analysis'
+      preLoaderRoute: typeof AssessmentsIdAnalysisRouteImport
+      parentRoute: typeof AssessmentsIdRoute
+    }
+    '/assessments/$id/reinforcement': {
+      id: '/assessments/$id/reinforcement'
+      path: '/reinforcement'
+      fullPath: '/assessments/$id/reinforcement'
+      preLoaderRoute: typeof AssessmentsIdReinforcementRouteImport
+      parentRoute: typeof AssessmentsIdRoute
+    }
+    '/assessments/$id/results': {
+      id: '/assessments/$id/results'
+      path: '/results'
+      fullPath: '/assessments/$id/results'
+      preLoaderRoute: typeof AssessmentsIdResultsRouteImport
+      parentRoute: typeof AssessmentsIdRoute
+    }
+    '/assessments/$id/take': {
+      id: '/assessments/$id/take'
+      path: '/take'
+      fullPath: '/assessments/$id/take'
+      preLoaderRoute: typeof AssessmentsIdTakeRouteImport
+      parentRoute: typeof AssessmentsIdRoute
+    }
+    '/learn/collection/$collectionId': {
+      id: '/learn/collection/$collectionId'
+      path: '/collection/$collectionId'
+      fullPath: '/learn/collection/$collectionId'
+      preLoaderRoute: typeof LearnCollectionCollectionIdRouteImport
+      parentRoute: typeof LearnRoute
+    }
+    '/learn/skill/$skillId': {
+      id: '/learn/skill/$skillId'
+      path: '/skill/$skillId'
+      fullPath: '/learn/skill/$skillId'
+      preLoaderRoute: typeof LearnSkillSkillIdRouteImport
+      parentRoute: typeof LearnRoute
+    }
+    '/learn/subject/$subjectId': {
+      id: '/learn/subject/$subjectId'
+      path: '/subject/$subjectId'
+      fullPath: '/learn/subject/$subjectId'
+      preLoaderRoute: typeof LearnSubjectSubjectIdRouteImport
+      parentRoute: typeof LearnRoute
+    }
+    '/learning-path/skill/$skillId': {
+      id: '/learning-path/skill/$skillId'
+      path: '/skill/$skillId'
+      fullPath: '/learning-path/skill/$skillId'
+      preLoaderRoute: typeof LearningPathSkillSkillIdRouteImport
+      parentRoute: typeof LearningPathRoute
+    }
+    '/learning-path/stage/$stageId': {
+      id: '/learning-path/stage/$stageId'
+      path: '/stage/$stageId'
+      fullPath: '/learning-path/stage/$stageId'
+      preLoaderRoute: typeof LearningPathStageStageIdRouteImport
+      parentRoute: typeof LearningPathRoute
+    }
+    '/library/collection/$id': {
+      id: '/library/collection/$id'
+      path: '/collection/$id'
+      fullPath: '/library/collection/$id'
+      preLoaderRoute: typeof LibraryCollectionIdRouteImport
+      parentRoute: typeof LibraryRoute
+    }
+    '/library/create/': {
+      id: '/library/create/'
+      path: '/'
+      fullPath: '/library/create/'
+      preLoaderRoute: typeof LibraryCreateIndexRouteImport
+      parentRoute: typeof LibraryCreateRoute
+    }
+    '/library/create/edit': {
+      id: '/library/create/edit'
+      path: '/edit'
+      fullPath: '/library/create/edit'
+      preLoaderRoute: typeof LibraryCreateEditRouteImport
+      parentRoute: typeof LibraryCreateRoute
+    }
+    '/library/create/preview': {
+      id: '/library/create/preview'
+      path: '/preview'
+      fullPath: '/library/create/preview'
+      preLoaderRoute: typeof LibraryCreatePreviewRouteImport
+      parentRoute: typeof LibraryCreateRoute
+    }
+    '/library/resource/$id': {
+      id: '/library/resource/$id'
+      path: '/resource/$id'
+      fullPath: '/library/resource/$id'
+      preLoaderRoute: typeof LibraryResourceIdRouteImport
+      parentRoute: typeof LibraryRoute
+    }
+    '/plan/activity/$id': {
+      id: '/plan/activity/$id'
+      path: '/activity/$id'
+      fullPath: '/plan/activity/$id'
+      preLoaderRoute: typeof PlanActivityIdRouteImport
+      parentRoute: typeof PlanRoute
+    }
+    '/progress/milestones/': {
+      id: '/progress/milestones/'
+      path: '/'
+      fullPath: '/progress/milestones/'
+      preLoaderRoute: typeof ProgressMilestonesIndexRouteImport
+      parentRoute: typeof ProgressMilestonesRoute
+    }
+    '/progress/milestones/$id': {
+      id: '/progress/milestones/$id'
+      path: '/$id'
+      fullPath: '/progress/milestones/$id'
+      preLoaderRoute: typeof ProgressMilestonesIdRouteImport
+      parentRoute: typeof ProgressMilestonesRoute
+    }
   }
 }
 
+interface AiRouteChildren {
+  AiAnalyseRoute: typeof AiAnalyseRoute
+  AiCreateRoute: typeof AiCreateRoute
+  AiTeachRoute: typeof AiTeachRoute
+  AiIndexRoute: typeof AiIndexRoute
+  AiChatIdRoute: typeof AiChatIdRoute
+  AiRecommendationIdRoute: typeof AiRecommendationIdRoute
+}
+
+const AiRouteChildren: AiRouteChildren = {
+  AiAnalyseRoute: AiAnalyseRoute,
+  AiCreateRoute: AiCreateRoute,
+  AiTeachRoute: AiTeachRoute,
+  AiIndexRoute: AiIndexRoute,
+  AiChatIdRoute: AiChatIdRoute,
+  AiRecommendationIdRoute: AiRecommendationIdRoute,
+}
+
+const AiRouteWithChildren = AiRoute._addFileChildren(AiRouteChildren)
+
+interface AssessmentsIdRouteChildren {
+  AssessmentsIdAnalysisRoute: typeof AssessmentsIdAnalysisRoute
+  AssessmentsIdReinforcementRoute: typeof AssessmentsIdReinforcementRoute
+  AssessmentsIdResultsRoute: typeof AssessmentsIdResultsRoute
+  AssessmentsIdTakeRoute: typeof AssessmentsIdTakeRoute
+  AssessmentsIdIndexRoute: typeof AssessmentsIdIndexRoute
+}
+
+const AssessmentsIdRouteChildren: AssessmentsIdRouteChildren = {
+  AssessmentsIdAnalysisRoute: AssessmentsIdAnalysisRoute,
+  AssessmentsIdReinforcementRoute: AssessmentsIdReinforcementRoute,
+  AssessmentsIdResultsRoute: AssessmentsIdResultsRoute,
+  AssessmentsIdTakeRoute: AssessmentsIdTakeRoute,
+  AssessmentsIdIndexRoute: AssessmentsIdIndexRoute,
+}
+
+const AssessmentsIdRouteWithChildren = AssessmentsIdRoute._addFileChildren(
+  AssessmentsIdRouteChildren,
+)
+
+interface AssessmentsRouteChildren {
+  AssessmentsIdRoute: typeof AssessmentsIdRouteWithChildren
+  AssessmentsCreateRoute: typeof AssessmentsCreateRoute
+  AssessmentsIndexRoute: typeof AssessmentsIndexRoute
+}
+
+const AssessmentsRouteChildren: AssessmentsRouteChildren = {
+  AssessmentsIdRoute: AssessmentsIdRouteWithChildren,
+  AssessmentsCreateRoute: AssessmentsCreateRoute,
+  AssessmentsIndexRoute: AssessmentsIndexRoute,
+}
+
+const AssessmentsRouteWithChildren = AssessmentsRoute._addFileChildren(
+  AssessmentsRouteChildren,
+)
+
+interface LearnRouteChildren {
+  LearnIndexRoute: typeof LearnIndexRoute
+  LearnCollectionCollectionIdRoute: typeof LearnCollectionCollectionIdRoute
+  LearnSkillSkillIdRoute: typeof LearnSkillSkillIdRoute
+  LearnSubjectSubjectIdRoute: typeof LearnSubjectSubjectIdRoute
+}
+
+const LearnRouteChildren: LearnRouteChildren = {
+  LearnIndexRoute: LearnIndexRoute,
+  LearnCollectionCollectionIdRoute: LearnCollectionCollectionIdRoute,
+  LearnSkillSkillIdRoute: LearnSkillSkillIdRoute,
+  LearnSubjectSubjectIdRoute: LearnSubjectSubjectIdRoute,
+}
+
+const LearnRouteWithChildren = LearnRoute._addFileChildren(LearnRouteChildren)
+
+interface LearningPathRouteChildren {
+  LearningPathIndexRoute: typeof LearningPathIndexRoute
+  LearningPathSkillSkillIdRoute: typeof LearningPathSkillSkillIdRoute
+  LearningPathStageStageIdRoute: typeof LearningPathStageStageIdRoute
+}
+
+const LearningPathRouteChildren: LearningPathRouteChildren = {
+  LearningPathIndexRoute: LearningPathIndexRoute,
+  LearningPathSkillSkillIdRoute: LearningPathSkillSkillIdRoute,
+  LearningPathStageStageIdRoute: LearningPathStageStageIdRoute,
+}
+
+const LearningPathRouteWithChildren = LearningPathRoute._addFileChildren(
+  LearningPathRouteChildren,
+)
+
+interface LibraryCreateRouteChildren {
+  LibraryCreateEditRoute: typeof LibraryCreateEditRoute
+  LibraryCreatePreviewRoute: typeof LibraryCreatePreviewRoute
+  LibraryCreateIndexRoute: typeof LibraryCreateIndexRoute
+}
+
+const LibraryCreateRouteChildren: LibraryCreateRouteChildren = {
+  LibraryCreateEditRoute: LibraryCreateEditRoute,
+  LibraryCreatePreviewRoute: LibraryCreatePreviewRoute,
+  LibraryCreateIndexRoute: LibraryCreateIndexRoute,
+}
+
+const LibraryCreateRouteWithChildren = LibraryCreateRoute._addFileChildren(
+  LibraryCreateRouteChildren,
+)
+
+interface LibraryRouteChildren {
+  LibraryCreateRoute: typeof LibraryCreateRouteWithChildren
+  LibraryDownloadsRoute: typeof LibraryDownloadsRoute
+  LibrarySavedRoute: typeof LibrarySavedRoute
+  LibraryIndexRoute: typeof LibraryIndexRoute
+  LibraryCollectionIdRoute: typeof LibraryCollectionIdRoute
+  LibraryResourceIdRoute: typeof LibraryResourceIdRoute
+}
+
+const LibraryRouteChildren: LibraryRouteChildren = {
+  LibraryCreateRoute: LibraryCreateRouteWithChildren,
+  LibraryDownloadsRoute: LibraryDownloadsRoute,
+  LibrarySavedRoute: LibrarySavedRoute,
+  LibraryIndexRoute: LibraryIndexRoute,
+  LibraryCollectionIdRoute: LibraryCollectionIdRoute,
+  LibraryResourceIdRoute: LibraryResourceIdRoute,
+}
+
+const LibraryRouteWithChildren =
+  LibraryRoute._addFileChildren(LibraryRouteChildren)
+
+interface PlanRouteChildren {
+  PlanMonthRoute: typeof PlanMonthRoute
+  PlanSettingsRoute: typeof PlanSettingsRoute
+  PlanWeekRoute: typeof PlanWeekRoute
+  PlanIndexRoute: typeof PlanIndexRoute
+  PlanActivityIdRoute: typeof PlanActivityIdRoute
+}
+
+const PlanRouteChildren: PlanRouteChildren = {
+  PlanMonthRoute: PlanMonthRoute,
+  PlanSettingsRoute: PlanSettingsRoute,
+  PlanWeekRoute: PlanWeekRoute,
+  PlanIndexRoute: PlanIndexRoute,
+  PlanActivityIdRoute: PlanActivityIdRoute,
+}
+
+const PlanRouteWithChildren = PlanRoute._addFileChildren(PlanRouteChildren)
+
+interface ProgressMilestonesRouteChildren {
+  ProgressMilestonesIdRoute: typeof ProgressMilestonesIdRoute
+  ProgressMilestonesIndexRoute: typeof ProgressMilestonesIndexRoute
+}
+
+const ProgressMilestonesRouteChildren: ProgressMilestonesRouteChildren = {
+  ProgressMilestonesIdRoute: ProgressMilestonesIdRoute,
+  ProgressMilestonesIndexRoute: ProgressMilestonesIndexRoute,
+}
+
+const ProgressMilestonesRouteWithChildren =
+  ProgressMilestonesRoute._addFileChildren(ProgressMilestonesRouteChildren)
+
+interface ProgressRouteChildren {
+  ProgressActivitiesRoute: typeof ProgressActivitiesRoute
+  ProgressGrowthRoute: typeof ProgressGrowthRoute
+  ProgressHistoryRoute: typeof ProgressHistoryRoute
+  ProgressMilestonesRoute: typeof ProgressMilestonesRouteWithChildren
+  ProgressReportsRoute: typeof ProgressReportsRoute
+  ProgressSkillsRoute: typeof ProgressSkillsRoute
+  ProgressSubjectsRoute: typeof ProgressSubjectsRoute
+  ProgressIndexRoute: typeof ProgressIndexRoute
+}
+
+const ProgressRouteChildren: ProgressRouteChildren = {
+  ProgressActivitiesRoute: ProgressActivitiesRoute,
+  ProgressGrowthRoute: ProgressGrowthRoute,
+  ProgressHistoryRoute: ProgressHistoryRoute,
+  ProgressMilestonesRoute: ProgressMilestonesRouteWithChildren,
+  ProgressReportsRoute: ProgressReportsRoute,
+  ProgressSkillsRoute: ProgressSkillsRoute,
+  ProgressSubjectsRoute: ProgressSubjectsRoute,
+  ProgressIndexRoute: ProgressIndexRoute,
+}
+
+const ProgressRouteWithChildren = ProgressRoute._addFileChildren(
+  ProgressRouteChildren,
+)
+
+interface ActivityIdRouteChildren {
+  ActivityIdReflectionRoute: typeof ActivityIdReflectionRoute
+  ActivityIdStartRoute: typeof ActivityIdStartRoute
+  ActivityIdIndexRoute: typeof ActivityIdIndexRoute
+}
+
+const ActivityIdRouteChildren: ActivityIdRouteChildren = {
+  ActivityIdReflectionRoute: ActivityIdReflectionRoute,
+  ActivityIdStartRoute: ActivityIdStartRoute,
+  ActivityIdIndexRoute: ActivityIdIndexRoute,
+}
+
+const ActivityIdRouteWithChildren = ActivityIdRoute._addFileChildren(
+  ActivityIdRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AddChildRoute: AddChildRoute,
+  AiRoute: AiRouteWithChildren,
+  AssessmentsRoute: AssessmentsRouteWithChildren,
+  CalendarRoute: CalendarRoute,
+  ChildInterestsRoute: ChildInterestsRoute,
+  ChildProfileRoute: ChildProfileRoute,
+  CompleteRoute: CompleteRoute,
+  CurriculumRecommendationRoute: CurriculumRecommendationRoute,
+  FamilySetupRoute: FamilySetupRoute,
+  LanguagesRoute: LanguagesRoute,
+  LearnRoute: LearnRouteWithChildren,
+  LearningPathRoute: LearningPathRouteWithChildren,
+  LearningPreferencesRoute: LearningPreferencesRoute,
+  LibraryRoute: LibraryRouteWithChildren,
+  NotificationsRoute: NotificationsRoute,
+  ParentGoalsRoute: ParentGoalsRoute,
+  PlanRoute: PlanRouteWithChildren,
+  ProgressRoute: ProgressRouteWithChildren,
+  RecommendedLearningPathRoute: RecommendedLearningPathRoute,
+  SearchRoute: SearchRoute,
+  SettingsRoute: SettingsRoute,
+  TodayRoute: TodayRoute,
+  WelcomeRoute: WelcomeRoute,
+  ActivityIdRoute: ActivityIdRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

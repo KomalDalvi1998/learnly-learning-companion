@@ -8,3 +8,10 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the replaceable brand and language configuration in a single browser-safe module so content and metadata stay consistent.
+- Use explicit TanStack leaf routes delegating to shared domain screens; every shareable page owns unique head metadata.
+- Keep the initial experience in an in-memory React demo provider with per-child records; no persistence or real AI is implied before Cloud is connected.
+- Model learning as stages, subjects, skills and goals with related activities, assessments and resources; keep child records separate and relationally shaped.
+- Evaluate recommendation application through a pure approval guard and scope every mutation to the selected child to protect parent control and child isolation.

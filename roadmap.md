@@ -6,4 +6,4 @@
 - [x] Library material creation, preview, edit and printable/downloadable demo materials
 - [x] Clearly labeled demo co-pilot recommendations with explicit parent approval
 - [x] Onboarding, profiles, preferences, search and notifications
-- [ ] Safety and isolation tests, route and browser verification
+- [x] Safety and isolation tests, route and browser verification

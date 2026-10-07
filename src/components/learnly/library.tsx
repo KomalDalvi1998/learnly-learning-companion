@@ -29,7 +29,7 @@ const types = [
   "Revision pack",
 ];
 export function LibraryScreen() {
-  const { child, resources, saved, toggleSave, addResource } = useDemo();
+  const { child, resources, saved, toggleSave, addResource, downloaded, markDownloaded } = useDemo();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const nav = useNavigate();
   const [tab, setTab] = useState("All");
@@ -47,7 +47,6 @@ export function LibraryScreen() {
   const [content, setContent] = useState("");
   const [preview, setPreview] = useState(path.includes("/preview") || path.includes("/edit"));
   const [editing, setEditing] = useState(path.includes("/edit"));
-  const [downloaded, setDownloaded] = useState<string[]>([]);
   const creation = path.includes("/create") || path === "/ai/create";
   const id = path.split("/").at(-1);
   const resource = resources.find((r) => r.id === id);
@@ -70,7 +69,7 @@ export function LibraryScreen() {
     link.download = `${r.title}.${word ? "doc" : "txt"}`;
     link.click();
     URL.revokeObjectURL(link.href);
-    setDownloaded((ds) => [...ds, r.id]);
+    markDownloaded(r.id);
     toast.success("Demo material downloaded");
   }
   const draft: Resource = {

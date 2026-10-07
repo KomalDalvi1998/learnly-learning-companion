@@ -74,6 +74,8 @@ function useDemoState() {
     "A new sensory-play collection to explore.",
   ]);
   const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
+  const [messages, setMessages] = useState<Record<string, { role: "user" | "assistant"; text: string }[]>>({});
+  const [downloads, setDownloads] = useState<Record<string, string[]>>({});
   const toggleSave = (id: string) => {
     setSaved((s) => ({
       ...s,
@@ -136,6 +138,10 @@ function useDemoState() {
     addHistory,
     resources: resources.filter((r) => !r.childId || r.childId === child.id),
     addResource: (r: Resource) => setResources((rs) => [r, ...rs]),
+    messages,
+    setMessages,
+    downloaded: downloads[child.id] ?? [],
+    markDownloaded: (id: string) => setDownloads((ds) => ({ ...ds, [child.id]: [...(ds[child.id] ?? []), id] })),
     notifications,
     setNotifications,
     recommendations: recommendations.filter((r) => r.childId === child.id),

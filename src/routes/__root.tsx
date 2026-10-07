@@ -84,15 +84,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: brand.name },
       { name: "description", content: "A calmer, parent-led learning journey for your family." },
-      
+
       { property: "og:title", content: brand.name },
-      { property: "og:description", content: "A calmer, parent-led learning journey for your family." },
+      {
+        property: "og:description",
+        content: "A calmer, parent-led learning journey for your family.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      
     ],
     links: [
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
@@ -126,7 +131,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <DemoProvider><AppShell><Outlet /></AppShell><Toaster position="bottom-right" /></DemoProvider> breaks all child routes. */}
-      <DemoProvider><AppShell><Outlet /></AppShell><Toaster position="bottom-right" /></DemoProvider>
+      <DemoProvider>
+        <AppShell>
+          <Outlet />
+        </AppShell>
+        <Toaster position="bottom-right" />
+      </DemoProvider>
     </QueryClientProvider>
   );
 }

@@ -4,7 +4,7 @@ export type PlanItem = { id: string; childId: string; activityId: string; day: n
 export type HistoryItem = { id: string; childId: string; title: string; subject: string; note: string; date: string; type: string };
 export type Resource = { id: string; title: string; type: string; subject: string; description: string; pages: number; language: string; childId?: string; content?: string };
 export type Recommendation = { id: string; childId: string; activityId: string; title: string; why: string; status: 'pending'|'approved'|'rejected'|'applied' };
-export const initialChildren: Child[] = [
+export const initialChildren: [Child, Child] = [
  { id:'anvi', name:'Anvi',dob:'2025-11-11',age:'10 months',stage:'Explore',interests:['Stories','Music','Exploring'],languages:['English','Hindi'],goals:'Build curiosity through everyday play, sounds, and movement.',notes:'Loves songs with actions and turning the pages of her board books.' },
  { id:'aarav',name:'Aarav',dob:'2018-05-18',age:'8 years',stage:'Grow',interests:['Space','Building','Stories'],languages:['English','Hindi','Sanskrit'],goals:'Grow confidence with number problems and independent reading.',notes:'Enjoys practical experiments and making things.' }
 ];
@@ -15,7 +15,7 @@ export const subjects = [
  {id:'creativity',name:'Creativity',description:'Imagine, make, and express in your own way.',progress:42,skills:12,icon:'Palette',next:'Exploring marks and textures'},
  {id:'movement',name:'Movement',description:'Build confidence through active exploration.',progress:56,skills:15,icon:'PersonStanding',next:'Reaching with purpose'},
  {id:'life-skills',name:'Life Skills',description:'Small everyday steps toward independence.',progress:28,skills:13,icon:'Sprout',next:'Exploring familiar objects'}
-];
+] as const;
 export const activities: Activity[] = [
  {id:'story-time',title:'Story Time',subject:'Language',description:'A little story. A big moment of connection.',minutes:10,skill:'Listening & attention',materials:['A sturdy picture or board book','A comfortable spot'],steps:['Settle together in a quiet, comfortable spot.','Let your child choose a page or look at a picture.','Read slowly, pointing to a familiar object and naming it.','Pause for a sound, a look, or a gesture. Follow their lead.'],observe:'Notice eye contact, reaching for pictures, or responding to familiar words.',minAge:0},
  {id:'sink-float',title:'Sink & Float',subject:'Science',description:'Discover little surprises in everyday objects.',minutes:15,skill:'Cause & effect',materials:['A shallow tray of water','Large, washable floating objects','A towel'],steps:['Stay within arm’s reach throughout; never leave your child near water.','Place a large floating object in a shallow tray. Avoid choking-size objects.','Describe what happens: “It’s floating!”','Let your child watch or touch with your support. Empty the tray immediately afterward.'],observe:'Notice curiosity, tracking the object, and responses to splashing.',minAge:0},

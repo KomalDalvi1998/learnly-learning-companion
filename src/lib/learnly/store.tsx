@@ -2,7 +2,7 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { initialChildren, resources as starterResources, type Child, type PlanItem, type HistoryItem, type Resource, type Recommendation, applyRecommendation } from './data';
 function useDemoState() {
- const [children,setChildren] = useState(initialChildren);
+ const [children,setChildren] = useState<Child[]>(initialChildren);
  const [selectedId,setSelectedId] = useState('anvi');
  const child = children.find(c=>c.id===selectedId) ?? initialChildren[0];
  const [saved,setSaved] = useState<Record<string,string[]>>({anvi:[],aarav:[]});
@@ -11,7 +11,7 @@ function useDemoState() {
  const [resources,setResources] = useState<Resource[]>(starterResources);
  const [notifications,setNotifications] = useState(['Your weekly learning summary is ready.','A little language activity for tomorrow.','A new sensory-play collection to explore.']);
  const [recommendations,setRecommendations] = useState<Recommendation[]>([]);
- const toggleSave=(id:string)=>{ setSaved(s=>({...s,[child.id]:s[child.id]?.includes(id)?s[child.id].filter(x=>x!==id):[...(s[child.id]??[]),id]})); };
+ const toggleSave=(id:string)=>{ setSaved(s=>({...s,[child.id]:s[child.id]?.includes(id)?(s[child.id]??[]).filter(x=>x!==id):[...(s[child.id]??[]),id]})); };
  const addPlan=(activityId:string,day=1,note='')=>{setPlan(p=>[...p,{id:crypto.randomUUID(),childId:child.id,activityId,day,status:'Planned',note}]);toast.success('Added to your plan');};
  const updatePlan=(id:string,values:Partial<PlanItem>)=>setPlan(p=>p.map(x=>x.id===id&&x.childId===child.id?{...x,...values}:x));
  const removePlan=(id:string)=>setPlan(p=>p.filter(x=>!(x.id===id&&x.childId===child.id)));

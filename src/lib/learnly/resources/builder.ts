@@ -66,7 +66,9 @@ export function buildResource(o: BuildOptions): PrintableResource {
             ? ["अ", "आ", "इ"]
             : /number|count/i.test(o.topic)
               ? ["1", "2", "3"]
-              : ["A", "B", "C"],
+              : /letter\s+([A-Za-z])/i.test(o.topic)
+                  ? Array(3).fill((o.topic.match(/letter\s+([A-Za-z])/i)?.[1] ?? "A").toUpperCase())
+                  : ["A", "B", "C"],
     };
   if (o.type === "Matching activity")
     page = {

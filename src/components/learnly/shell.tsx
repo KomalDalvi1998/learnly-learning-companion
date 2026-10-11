@@ -202,7 +202,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             /^\/ai(?!\/create)/,
             /^\/plan/,
             /^\/progress/,
-          ].some((p) => p.test(pathname)) && <ResourceShelf />}
+          ].some((p) => p.test(pathname)) && <ResourceShelf subject={pathname.includes("/subject/") || pathname.includes("/skill/") ? ({language:"Language",math:"Math",science:"Science",creativity:"Creativity",movement:"Movement","life-skills":"Life Skills"}[pathname.split("/").at(-1) ?? ""] ?? undefined) : undefined} />}
           <Footer />
         </main>
       </div>

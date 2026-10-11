@@ -1,4 +1,4 @@
-import { ageMonths, calculatedAge } from './ages';
+import { ageMonths, calculatedAge } from "./ages";
 export type Child = {
   id: string;
   name: string;
@@ -390,7 +390,7 @@ export const assessments = [
 export function childActivities(child: Child) {
   const months = ageMonths(child.dob);
   if (months < 12) return [];
-  return activities.filter((a) => months < 60 ? a.minAge === 12 : a.minAge >= 60);
+  return activities.filter((a) => (months < 60 ? a.minAge === 12 : a.minAge >= 60));
 }
 export function applyRecommendation(
   rec: Recommendation,

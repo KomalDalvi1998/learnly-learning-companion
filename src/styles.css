@@ -1863,3 +1863,124 @@
     display: none;
   }
 }
+
+.age-explorer {
+  margin-bottom: 30px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+.age-options {
+  display: flex;
+  overflow-x: auto;
+  min-width: 0;
+  flex: 1;
+  gap: 2px;
+  scrollbar-width: thin;
+}
+.age-options > button {
+  flex-shrink: 0;
+}
+.age-preview-note {
+  font-size: 12px;
+  color: var(--primary);
+  background: var(--secondary);
+  padding: 12px 14px;
+  margin-top: 12px;
+  border-radius: 6px;
+  line-height: 1.6;
+}
+.printable-preview {
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  margin-top: 30px;
+}
+.worksheet-sheet {
+  width: min(100%, 740px);
+  margin: 0;
+}
+.worksheet-sheet > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 210/297;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+.worksheet-sheet figcaption {
+  padding: 10px;
+}
+.parent-guidance {
+  border-block: 1px solid var(--border);
+  margin-top: 20px;
+  padding: 18px 0;
+}
+.parent-guidance summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.resource-thumbnail {
+  height: 230px;
+  overflow: hidden;
+  margin: -24px -24px 18px;
+  background: var(--secondary);
+  display: grid;
+  justify-items: center;
+  padding: 12px 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+.resource-thumbnail img {
+  width: 100%;
+  max-width: 235px;
+  height: auto;
+  background: var(--card);
+  object-fit: contain;
+  object-position: top;
+}
+.resource-actions {
+  margin-bottom: 20px;
+}
+@media (max-width: 640px) {
+  .age-options > button {
+    font-size: 11px;
+  }
+  .resource-thumbnail {
+    height: 250px;
+  }
+  .resource-actions .action-row {
+    align-items: start;
+  }
+}
+@media print {
+  .age-explorer,
+  .resource-actions,
+  .parent-guidance,
+  .page-heading,
+  .app-sidebar,
+  .topbar,
+  .mobile-bottom,
+  .worksheet-sheet figcaption {
+    display: none !important;
+  }
+  .app-main {
+    margin: 0 !important;
+  }
+  .page-content {
+    padding: 0 !important;
+  }
+  .printable-preview {
+    display: block;
+    margin: 0;
+  }
+  .worksheet-sheet {
+    width: 210mm;
+    break-after: page;
+  }
+  .worksheet-sheet img {
+    width: 210mm;
+    height: 297mm;
+    border: none;
+    box-shadow: none;
+  }
+}

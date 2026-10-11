@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Search, ArrowRight, Sprout, Check, BookOpen, Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useDemo } from "@/lib/learnly/store";
+import { bandById } from "@/lib/learnly/ages";
 import { stages } from "@/lib/learnly/config";
 import { subjects, activities, childActivities } from "@/lib/learnly/data";
 import {
@@ -16,7 +17,7 @@ import {
   Back,
 } from "./shared";
 export function Learn() {
-  const { child } = useDemo();
+  const { child, exploreAgeBand } = useDemo();
   const [tab, setTab] = useState("All Subjects");
   const [query, setQuery] = useState("");
   return (
@@ -99,10 +100,10 @@ export function Learn() {
   );
 }
 export function LearningPath() {
-  const { child } = useDemo();
+  const { child, exploreAgeBand } = useDemo();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const segment = path.split("/").at(-1);
-  const stage = stages.find((s) => s.toLowerCase() === segment) ?? child.stage;
+  const stage = stages.find((s) => s.toLowerCase() === segment) ?? bandById(exploreAgeBand).stage;
   return (
     <>
       <PageHeading
@@ -164,12 +165,15 @@ export function LearningPath() {
         </div>
         <aside>
           <div className="side-panel">
-            <h3>Stage Progress</h3>
+            <h3>{stage !== child.stage ? "Future stage preview" : "Stage Progress"}</h3>
             <div className="score-large">
               36<span className="text-xl">%</span>
             </div>
             <ProgressBar value={36} />
-            <p className="small mt-4">31 skills explored. Every discovery adds up.</p>
+            <p className="small mt-4">
+              Illustrative stage overview. Previewing never completes skills or changes your
+              learning path.
+            </p>
           </div>
           <div className="side-panel">
             <h3>Key Milestones</h3>

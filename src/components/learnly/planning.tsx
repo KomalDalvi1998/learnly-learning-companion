@@ -8,7 +8,12 @@ import { activities, childActivities, type PlanItem } from "@/lib/learnly/data";
 import { PageHeading, Tabs, SectionHeading, ActivityRow } from "./shared";
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 export function Plan() {
-  const { child, plan, addPlan, updatePlan, removePlan } = useDemo();
+  const { child, plan, addPlan, updatePlan, removePlan, printables, exploreAgeBand } = useDemo();
+  const availableResources = printables.filter((r) => r.ageBandId === exploreAgeBand);
+  const titleFor = (id: string) =>
+    activities.find((a) => a.id === id)?.title ??
+    printables.find((r) => r.id === id)?.title ??
+    "Learning material";
   const path = useRouterState({ select: (s) => s.location.pathname });
   const [tab, setTab] = useState(
     path.includes("month") || path === "/calendar" ? "Monthly Plan" : "Weekly Plan",
@@ -60,7 +65,7 @@ export function Plan() {
           <div className="info-band">
             <CalendarDays />
             <div className="grow">
-              <h3>{activities.find((a) => a.id === item.activityId)?.title}</h3>
+              <h3>{titleFor(item.activityId)}</h3>
               <p>
                 {days[item.day]} · {item.status} · {item.note || "Keep it flexible."}
               </p>
@@ -68,7 +73,14 @@ export function Plan() {
             <Button onClick={() => edit(item)}>Edit activity</Button>
           </div>
           <Button variant="outline" asChild>
-            <Link to="/activity/$id" params={{ id: item.activityId }}>
+            <Link
+              to={
+                printables.some((r) => r.id === item.activityId)
+                  ? "/library/resource/$id"
+                  : "/activity/$id"
+              }
+              params={{ id: item.activityId }}
+            >
               View activity <ArrowRight />
             </Link>
           </Button>
@@ -122,7 +134,7 @@ export function Plan() {
                             className="plan-item"
                             onClick={() => edit(p)}
                           >
-                            <strong>{activities.find((a) => a.id === p.activityId)?.title}</strong>
+                            <strong>{titleFor(p.activityId)}</strong>
                           </Button>
                         ))}
                       <Button
@@ -149,7 +161,7 @@ export function Plan() {
                     <div className="record-row" key={p.id}>
                       <CalendarDays size={20} />
                       <div className="grow">
-                        <h3>{activities.find((a) => a.id === p.activityId)?.title}</h3>
+                        <h3>{titleFor(p.activityId)}</h3>
                         <p>
                           {days[p.day]} · {p.status}
                         </p>
@@ -178,9 +190,7 @@ export function Plan() {
                               key={p.id}
                               onClick={() => edit(p)}
                             >
-                              <strong>
-                                {activities.find((a) => a.id === p.activityId)?.title}
-                              </strong>
+                              <strong>{titleFor(p.activityId)}</strong>
                               <p>{activities.find((a) => a.id === p.activityId)?.minutes} min</p>
                               <p>{p.status}</p>
                             </Button>
@@ -264,6 +274,11 @@ export function Plan() {
               value={picked}
               onChange={(e) => setPicked(e.target.value)}
             >
+              {availableResources.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.title} · Ages {r.ageBandId}
+                </option>
+              ))}
               {childActivities(child).map((a) => (
                 <option key={a.id} value={a.id}>
                   {a.title} · {a.minutes} min
@@ -287,7 +302,14 @@ export function Plan() {
           </label>
           <Button
             onClick={() => {
-              addPlan(picked, adding ?? 1);
+              addPlan(
+                availableResources.some((r) => r.id === picked) ||
+                  childActivities(child).some((a) => a.id === picked)
+                  ? picked
+                  : (availableResources[0]?.id ?? picked),
+                adding ?? 1,
+                `Parent selected ages ${exploreAgeBand}`,
+              );
               setAdding(null);
             }}
           >
@@ -302,9 +324,7 @@ export function Plan() {
         }}
       >
         <DialogContent>
-          <DialogTitle>
-            {activities.find((a) => a.id === editing?.activityId)?.title ?? "Edit learning moment"}
-          </DialogTitle>
+          <DialogTitle>{titleFor(editing?.activityId ?? "") ?? "Edit learning moment"}</DialogTitle>
           <DialogDescription>Adjust your plan to fit today.</DialogDescription>
           <label className="field-label">
             Move to

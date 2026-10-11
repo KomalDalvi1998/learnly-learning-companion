@@ -26,7 +26,8 @@ import { brand } from "@/lib/learnly/config";
 import { useDemo } from "@/lib/learnly/store";
 import portrait from "@/assets/child-portrait.jpg";
 import { Footer } from "./shared";
-import { AgeExplorer } from './age-explorer';
+import { AgeExplorer } from "./age-explorer";
+import { ResourceShelf } from "./resource-shelf";
 const nav = [
   { label: "Today", to: "/today", Icon: Sun },
   { label: "Learn", to: "/learn", Icon: BookOpen },
@@ -184,8 +185,24 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header>
         <main className="page-content">
-          {!['/today', '/', '/welcome', '/family-setup', '/add-child', '/complete', '/notifications'].includes(pathname) && <AgeExplorer />}
+          {![
+            "/today",
+            "/",
+            "/welcome",
+            "/family-setup",
+            "/add-child",
+            "/complete",
+            "/notifications",
+          ].includes(pathname) && <AgeExplorer />}
           {children}
+          {[
+            /^\/learn(?:\/|$)/,
+            /^\/learning-path/,
+            /^\/assessments/,
+            /^\/ai(?!\/create)/,
+            /^\/plan/,
+            /^\/progress/,
+          ].some((p) => p.test(pathname)) && <ResourceShelf />}
           <Footer />
         </main>
       </div>

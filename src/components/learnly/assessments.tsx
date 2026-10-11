@@ -7,7 +7,7 @@ import { useDemo } from "@/lib/learnly/store";
 import { assessments, subjects } from "@/lib/learnly/data";
 import { PageHeading, Tabs, SubjectIcon, ProgressBar, Back } from "./shared";
 export function AssessmentsScreen() {
-  const { child, addHistory } = useDemo();
+  const { child, addHistory, exploreAgeBand } = useDemo();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const nav = useNavigate();
   const pieces = path.split("/");
@@ -32,7 +32,7 @@ export function AssessmentsScreen() {
     date: "Today",
     score: null,
   };
-  const early = child.stage === "Explore";
+  const early = ["1-2", "2-3", "3-5"].includes(exploreAgeBand);
   if (id === "create")
     return (
       <>

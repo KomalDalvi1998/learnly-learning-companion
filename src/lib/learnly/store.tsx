@@ -1,8 +1,8 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { toast } from "sonner";
-import { ageMonths, bandForMonths, calculatedAge, type AgeBandId } from './ages';
-import { printableResources } from './resources/catalog';
-import type { PrintableResource } from './resources/types';
+import { ageMonths, bandForMonths, calculatedAge, type AgeBandId } from "./ages";
+import { printableResources } from "./resources/catalog";
+import type { PrintableResource } from "./resources/types";
 import {
   initialChildren,
   resources as starterResources,
@@ -136,9 +136,12 @@ function useDemoState() {
   return {
     childAge,
     exploreAgeBand,
-    setExploreAgeBand: (band: AgeBandId) => setExplored(e => ({ ...e, [child.id]: band })),
-    printables: printables.filter(r => !r.childId || r.childId === child.id),
-    addPrintable: (r: PrintableResource) => setPrintables(rs => rs.some(x => x.id === r.id) ? rs.map(x => x.id === r.id ? r : x) : [r, ...rs]),
+    setExploreAgeBand: (band: AgeBandId) => setExplored((e) => ({ ...e, [child.id]: band })),
+    printables: printables.filter((r) => !r.childId || r.childId === child.id),
+    addPrintable: (r: PrintableResource) =>
+      setPrintables((rs) =>
+        rs.some((x) => x.id === r.id) ? rs.map((x) => (x.id === r.id ? r : x)) : [r, ...rs],
+      ),
     children,
     child,
     setSelectedId,

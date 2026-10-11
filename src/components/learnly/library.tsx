@@ -73,7 +73,7 @@ export function LibraryScreen() {
             label="Child/profile"
             value={child.id}
             onChange={setSelectedId}
-            options={children.map((c) => ({ value: c.id, label: `${c.name} · ${c.age}` }))}
+            options={children.map((c) => ({ value: c.id, label: c.name }))}
           />
           <SelectField
             label="Subject/domain"
@@ -102,6 +102,7 @@ export function LibraryScreen() {
               className="filter-input mt-2"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
+              aria-label="Topic"
             />
           </label>
           <label className="field-label">

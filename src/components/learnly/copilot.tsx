@@ -236,6 +236,15 @@ export function CoPilot() {
               <div className="recommendation-card" key={r.id}>
                 <span className="eyebrow">RECOMMENDED CHANGE · DEMO</span>
                 <h3>{r.title}</h3>
+                {printables.some((p) => p.id === r.activityId) && (
+                  <Link
+                    className="text-link mt-3"
+                    to="/library/resource/$id"
+                    params={{ id: r.activityId }}
+                  >
+                    Preview the recommended material <ArrowRight size={14} />
+                  </Link>
+                )}
                 <p>
                   <strong>Why:</strong> {r.why}
                 </p>

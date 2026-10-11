@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useDemo } from "@/lib/learnly/store";
 import { pageSvg, svgData } from "@/lib/learnly/resources/templates";
-export function ResourceShelf({ subject }: { subject?: string }) {
+export function ResourceShelf({ subject }: { subject?: string | undefined }) {
   const { printables, exploreAgeBand } = useDemo();
   const materials = printables
     .filter((r) => r.ageBandId === exploreAgeBand && (!subject || r.subject === subject))

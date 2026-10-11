@@ -17,7 +17,7 @@ import {
   Back,
 } from "./shared";
 export function Learn() {
-  const { child, exploreAgeBand } = useDemo();
+  const { child, exploreAgeBand, printables } = useDemo();
   const [tab, setTab] = useState("All Subjects");
   const [query, setQuery] = useState("");
   return (
@@ -67,7 +67,7 @@ export function Learn() {
         </div>
       </div>
       <div className="wide-section">
-        <SectionHeading title={`Recommended for ${child.name}`} />
+        <SectionHeading title={`Ideas for ${bandById(exploreAgeBand).label}`} />
         <div className="activity-list mt-5">
           {childActivities(child)
             .slice(0, 2)
@@ -100,7 +100,7 @@ export function Learn() {
   );
 }
 export function LearningPath() {
-  const { child, exploreAgeBand } = useDemo();
+  const { child, exploreAgeBand, printables } = useDemo();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const segment = path.split("/").at(-1);
   const stage = stages.find((s) => s.toLowerCase() === segment) ?? bandById(exploreAgeBand).stage;
@@ -148,7 +148,11 @@ export function LearningPath() {
                   <Link to="/learn/subject/$subjectId" params={{ subjectId: s.id }}>
                     <h3>{s.name}</h3>
                   </Link>
-                  <p>Next: {s.next}</p>
+                  <p>
+                    Next:{" "}
+                    {printables.find((r) => r.ageBandId === exploreAgeBand && r.subject === s.name)
+                      ?.skill ?? "Explore and apply"}
+                  </p>
                   <ProgressBar value={s.progress} />
                   <span className="progress-meta">
                     {Math.round((s.skills * s.progress) / 100)} of {s.skills} skills explored

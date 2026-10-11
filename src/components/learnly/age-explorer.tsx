@@ -48,7 +48,11 @@ export function AgeExplorer() {
           size="icon"
           aria-label="Next age band"
           disabled={index === ageBands.length - 1}
-          onClick={() => setExploreAgeBand((ageBands[Math.min(ageBands.length - 1, index + 1)] ?? ageBands[0]).id)}
+          onClick={() =>
+            setExploreAgeBand(
+              (ageBands[Math.min(ageBands.length - 1, index + 1)] ?? ageBands[0]).id,
+            )
+          }
         >
           <ChevronRight />
         </Button>

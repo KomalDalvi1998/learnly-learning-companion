@@ -396,6 +396,7 @@ export function SelectField({
       {label}
       <select
         className="filter-input mt-2"
+        aria-label={label}
         value={value}
         onChange={(e) => onChange(e.target.value)}
       >

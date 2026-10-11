@@ -49,7 +49,7 @@ export function pageSvg(
   total = 1,
   includeIllustrations = true,
 ) {
-  if (!page) throw new Error('Missing activity page');
+  if (!page) throw new Error("Missing activity page");
   let body = "";
   const pics = page.pictures ?? ["leaf", "cat", "apple"];
   if (page.kind === "colouring")
@@ -82,7 +82,8 @@ export function pageSvg(
       .slice(0, 4)
       .map((p, i) => box(65, 260 + i * (heights + 20), 870, heights, p))
       .join("");
-    if (includeIllustrations && page.pictures) body += illustration(pics[0] ?? "leaf", 740, 280, 130);
+    if (includeIllustrations && page.pictures)
+      body += illustration(pics[0] ?? "leaf", 740, 280, 130);
   } else if (page.kind === "tracing") {
     body = (page.trace ?? ["A", "B", "C"])
       .slice(0, 4)

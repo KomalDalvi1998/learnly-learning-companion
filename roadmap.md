@@ -9,10 +9,10 @@
 - [x] Safety and isolation tests, route and browser verification
 
 ## Age-adaptive printable library update
-- [ ] Calculate actual ages; separate browsing age and minimum supported learning age
-- [ ] Integrate eight-band AgeExplorer across learning, planning, assessment and search pages
-- [ ] Populate distinct child-facing resources and a starter workbook for every age band
-- [ ] Structured printable templates, editing, builder, filters and parent guidance
-- [ ] Actual A4 PDF and Word exports with embedded illustrations
-- [ ] Connect subject, skill, assessment, co-pilot and plan resource journeys
-- [ ] Verify age isolation, resource variety, previews, exports and existing navigation
+- [x] Calculate actual ages; separate browsing age and minimum supported learning age
+- [x] Integrate eight-band AgeExplorer across learning, planning, assessment and search pages
+- [x] Populate distinct child-facing resources and a starter workbook for every age band
+- [x] Structured printable templates, editing, builder, filters and parent guidance
+- [x] Actual A4 PDF and Word exports with embedded illustrations
+- [x] Connect subject, skill, assessment, co-pilot and plan resource journeys
+- [x] Verify age isolation, resource variety, previews, exports and existing navigation

@@ -154,7 +154,7 @@ export const activities: Activity[] = [
       "Pause for a sound, a look, or a gesture. Follow their lead.",
     ],
     observe: "Notice eye contact, reaching for pictures, or responding to familiar words.",
-    minAge: 0,
+    minAge: 12,
   },
   {
     id: "sink-float",
@@ -171,7 +171,7 @@ export const activities: Activity[] = [
       "Let your child watch or touch with your support. Empty the tray immediately afterward.",
     ],
     observe: "Notice curiosity, tracking the object, and responses to splashing.",
-    minAge: 0,
+    minAge: 12,
   },
   {
     id: "movement-play",
@@ -188,7 +188,7 @@ export const activities: Activity[] = [
       "Celebrate each attempt and take a break when needed.",
     ],
     observe: "Look for purposeful reaching and enjoyment, not a particular milestone.",
-    minAge: 0,
+    minAge: 12,
   },
   {
     id: "free-drawing",
@@ -205,7 +205,7 @@ export const activities: Activity[] = [
       "Let your child explore. Stop if the bag shows any damage.",
     ],
     observe: "Notice interest in textures and following moving marks.",
-    minAge: 0,
+    minAge: 12,
   },
   {
     id: "sorting-objects",
@@ -222,7 +222,7 @@ export const activities: Activity[] = [
       "Name similarities without expecting correct sorting.",
     ],
     observe: "Notice grasping, looking between objects, and interest in containers.",
-    minAge: 0,
+    minAge: 12,
   },
   {
     id: "hindi-song",
@@ -239,7 +239,7 @@ export const activities: Activity[] = [
       "Repeat while your child is engaged.",
     ],
     observe: "Notice smiles, sounds, and recognition of a repeated rhythm.",
-    minAge: 0,
+    minAge: 12,
   },
   {
     id: "number-detective",

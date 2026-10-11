@@ -31,6 +31,7 @@ export function buildResource(o: BuildOptions): PrintableResource {
     candidates[0] ??
     sameLanguage[0] ??
     pool[0];
+  if (!base || !base.activityPages[0]) throw new Error("No suitable curated resource available");
   const task = structuredClone(base.activityPages[0]);
   const young = band.min < 36;
   let page: ActivityPage = task;
@@ -109,7 +110,7 @@ export function buildResource(o: BuildOptions): PrintableResource {
       instruction:
         "Use supplied data or a safe adult-approved observation. Do not mix unknown chemicals.",
       kind: "science",
-      passage: task.passage,
+      passage: task.passage ?? "",
       prompts: [
         "Question and prediction",
         "Variables and method",
@@ -158,7 +159,7 @@ export function buildResource(o: BuildOptions): PrintableResource {
           },
     );
   }
-  if (o.difficulty === "More challenging" && !young)
+  if (o.difficulty === "More challenging" && !young && pages[0])
     pages[0] = {
       ...pages[0],
       instruction: pages[0].instruction + " Explain your reasoning and check using another method.",

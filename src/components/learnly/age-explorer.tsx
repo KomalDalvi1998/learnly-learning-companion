@@ -26,7 +26,7 @@ export function AgeExplorer() {
           size="icon"
           aria-label="Previous age band"
           disabled={index === 0}
-          onClick={() => setExploreAgeBand(ageBands[Math.max(0, index - 1)].id)}
+          onClick={() => setExploreAgeBand((ageBands[Math.max(0, index - 1)] ?? ageBands[0]).id)}
         >
           <ChevronLeft />
         </Button>
@@ -48,7 +48,7 @@ export function AgeExplorer() {
           size="icon"
           aria-label="Next age band"
           disabled={index === ageBands.length - 1}
-          onClick={() => setExploreAgeBand(ageBands[Math.min(ageBands.length - 1, index + 1)].id)}
+          onClick={() => setExploreAgeBand((ageBands[Math.min(ageBands.length - 1, index + 1)] ?? ageBands[0]).id)}
         >
           <ChevronRight />
         </Button>

@@ -45,7 +45,7 @@ export async function exportResource(
   parent = false,
   answers = false,
 ) {
-  await document.fonts.ready;
+  
   const pages = outputPages(r, parent, answers);
   const images = await Promise.all(pages.map((p, i) => raster(pageSvg(p, r, i + 1, pages.length))));
   const filename = r.title.replace(/[^\p{L}\p{N} -]/gu, "").trim() || "Learnly material";
@@ -67,13 +67,13 @@ export async function exportResource(
         },
       },
       children: [
-        new Paragraph({ children: [new TextRun({ text: pages[i].title, bold: true, size: 20 })] }),
-        new Paragraph({ children: [new TextRun({ text: pages[i].instruction, size: 18 })] }),
+        new Paragraph({ children: [new TextRun({ text: pages[i]?.title ?? r.title, bold: true, size: 20 })] }),
+        new Paragraph({ children: [new TextRun({ text: pages[i]?.instruction ?? "", size: 18 })] }),
         new Paragraph({
           children: [
             new ImageRun({
               type: "png",
-              data: Uint8Array.from(atob(img.split(",")[1]), (c) => c.charCodeAt(0)),
+              data: Uint8Array.from(atob(img.split(",")[1] ?? ""), (c) => c.charCodeAt(0)),
               transformation: { width: 620, height: 877 },
             }),
           ],

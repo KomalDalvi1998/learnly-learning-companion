@@ -43,12 +43,13 @@ function box(x: number, y: number, w: number, h: number, label = "") {
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="none" stroke="${printPalette.ink}" stroke-width="2"/>${label ? text(label, x + 16, y + 30, 20) : ""}`;
 }
 export function pageSvg(
-  page: ActivityPage,
+  page: ActivityPage | undefined,
   resource: Pick<PrintableResource, "title" | "language" | "ageBandId">,
   number = 1,
   total = 1,
   includeIllustrations = true,
 ) {
+  if (!page) throw new Error('Missing activity page');
   let body = "";
   const pics = page.pictures ?? ["leaf", "cat", "apple"];
   if (page.kind === "colouring")
@@ -61,7 +62,7 @@ export function pageSvg(
       .map(
         (p, i) =>
           illustration(p, 95, 260 + i * 220, 150) +
-          illustration(pics[(i + 1) % pics.length], 665, 260 + i * 220, 150) +
+          illustration(pics[(i + 1) % pics.length] ?? "leaf", 665, 260 + i * 220, 150) +
           `<circle cx="310" cy="${335 + i * 220}" r="7" fill="none" stroke="${printPalette.ink}"/><circle cx="620" cy="${335 + i * 220}" r="7" fill="none" stroke="${printPalette.ink}"/>`,
       )
       .join("");
@@ -81,7 +82,7 @@ export function pageSvg(
       .slice(0, 4)
       .map((p, i) => box(65, 260 + i * (heights + 20), 870, heights, p))
       .join("");
-    if (includeIllustrations && page.pictures) body += illustration(pics[0], 740, 280, 130);
+    if (includeIllustrations && page.pictures) body += illustration(pics[0] ?? "leaf", 740, 280, 130);
   } else if (page.kind === "tracing") {
     body = (page.trace ?? ["A", "B", "C"])
       .slice(0, 4)
@@ -113,7 +114,7 @@ export function pageSvg(
         const count = Math.min(8, Math.max(1, parseInt(v) || i + 1));
         return (
           Array.from({ length: count }, (_, j) =>
-            illustration(pics[0], 70 + j * 105, 280 + i * 210, 85),
+            illustration(pics[0] ?? "leaf", 70 + j * 105, 280 + i * 210, 85),
           ).join("") +
           text(
             String(

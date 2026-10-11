@@ -27,11 +27,13 @@ export const printableResources: PrintableResource[] = ageBands.flatMap((band) =
     formats: ["pdf", "docx"],
     template: "a4",
   }));
+  const first = items[0];
+  if (!first) return [];
   const starter = items.filter((r) => r.language === "English").slice(0, 5);
   return [
     ...items,
     {
-      ...items[0],
+      ...first,
       id: `${band.id}-starter`,
       title: `${band.label} Starter Workbook`,
       description:

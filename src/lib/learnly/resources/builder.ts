@@ -167,7 +167,13 @@ export function buildResource(o: BuildOptions): PrintableResource {
       instruction: pages[0].instruction + " Explain your reasoning and check using another method.",
     };
   if (!o.answerKey) pages.forEach((p) => delete p.answers);
-  const id = `built-${JSON.stringify(o)}`;
+  const fingerprint = JSON.stringify(o);
+  const hash =
+    Array.from(fingerprint).reduce(
+      (h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619),
+      2166136261,
+    ) >>> 0;
+  const id = `built-${o.ageBandId}-${hash.toString(36)}`;
   return {
     ...base,
     id,

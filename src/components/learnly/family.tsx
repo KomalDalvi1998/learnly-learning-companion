@@ -842,7 +842,11 @@ export function SearchScreen({ query }: { query: string }) {
               </Link>
             ))}
           {resources
-            .filter((r) => (r.title + " " + r.subject).toLowerCase().includes(q.toLowerCase()))
+            .filter((r) =>
+              (r.title + " " + r.subject + " " + r.skill + " " + r.language)
+                .toLowerCase()
+                .includes(q.toLowerCase()),
+            )
             .map((r) => (
               <Link
                 key={r.id}

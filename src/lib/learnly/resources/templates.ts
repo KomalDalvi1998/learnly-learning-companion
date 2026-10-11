@@ -136,14 +136,14 @@ export function pageSvg(
       body += lines(page.passage, 65, y, 70, 24);
       y += Math.ceil(page.passage.length / 65) * 34 + 40;
     }
-    body += (page.prompts ?? [])
-      .slice(0, 4)
-      .map((p, i) => {
-        const h = page.kind === "math" ? 185 : 175;
-        const row = lines(`${i + 1}. ${p}`, 80, y + i * (h + 25), 70, 23);
-        return row + box(65, y + i * (h + 25) + 55, 870, h - 65);
-      })
-      .join("");
+    for (const [i, p] of (page.prompts ?? []).slice(0, 4).entries()) {
+      const rowCount = Math.max(1, Math.ceil((p.length + 3) / 70));
+      const promptHeight = rowCount * 33;
+      const answerHeight = page.kind === "math" ? 110 : 95;
+      body += lines(`${i + 1}. ${p}`, 80, y, 70, 23);
+      body += box(65, y + promptHeight + 15, 870, answerHeight);
+      y += promptHeight + answerHeight + 45;
+    }
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1414" viewBox="0 0 1000 1414"><rect width="1000" height="1414" fill="${printPalette.paper}"/>${text(page.title, 65, 85, 32, 'font-weight="bold"')}${text(`${resource.language} · Ages ${resource.ageBandId} · Name: __________________`, 65, 130, 19)}${lines(page.instruction, 65, 185, 75, 24)}${body}${text(`${number} / ${total}`, 880, 1370, 18)}</svg>`;
 }

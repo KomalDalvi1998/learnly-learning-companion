@@ -173,10 +173,10 @@ export function LibraryScreen() {
               </Button>
               <Button
                 onClick={() => {
-                  const existing = printables.find((r) => r.id === draft.id);
+                  const existing = printables.find((r) => r.id === `${draft.id}-${child.id}`);
                   const r = {
                     ...draft,
-                    id: existing?.id ?? crypto.randomUUID(),
+                    id: existing?.id ?? `${draft.id}-${child.id}`,
                     childId: child.id,
                   };
                   addPrintable(r);

@@ -1,5 +1,8 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { toast } from "sonner";
+import { ageMonths, bandForMonths, calculatedAge, type AgeBandId } from './ages';
+import { printableResources } from './resources/catalog';
+import type { PrintableResource } from './resources/types';
 import {
   initialChildren,
   resources as starterResources,
@@ -13,7 +16,12 @@ import {
 function useDemoState() {
   const [children, setChildren] = useState<Child[]>(initialChildren);
   const [selectedId, setSelectedId] = useState("anvi");
-  const child = children.find((c) => c.id === selectedId) ?? initialChildren[0];
+  const profile = children.find((c) => c.id === selectedId) ?? initialChildren[0];
+  const childAge = ageMonths(profile.dob);
+  const child = { ...profile, age: calculatedAge(profile.dob) };
+  const [explored, setExplored] = useState<Record<string, AgeBandId>>({});
+  const exploreAgeBand = explored[child.id] ?? bandForMonths(childAge).id;
+  const [printables, setPrintables] = useState<PrintableResource[]>(printableResources);
   const [saved, setSaved] = useState<Record<string, string[]>>({ anvi: [], aarav: [] });
   const [plan, setPlan] = useState<PlanItem[]>([
     { id: "p1", childId: "anvi", activityId: "story-time", day: 0, status: "Completed", note: "" },
@@ -126,6 +134,11 @@ function useDemoState() {
     toast.success("Approved and added to your plan");
   };
   return {
+    childAge,
+    exploreAgeBand,
+    setExploreAgeBand: (band: AgeBandId) => setExplored(e => ({ ...e, [child.id]: band })),
+    printables: printables.filter(r => !r.childId || r.childId === child.id),
+    addPrintable: (r: PrintableResource) => setPrintables(rs => rs.some(x => x.id === r.id) ? rs.map(x => x.id === r.id ? r : x) : [r, ...rs]),
     children,
     child,
     setSelectedId,

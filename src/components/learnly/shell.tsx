@@ -26,6 +26,7 @@ import { brand } from "@/lib/learnly/config";
 import { useDemo } from "@/lib/learnly/store";
 import portrait from "@/assets/child-portrait.jpg";
 import { Footer } from "./shared";
+import { AgeExplorer } from './age-explorer';
 const nav = [
   { label: "Today", to: "/today", Icon: Sun },
   { label: "Learn", to: "/learn", Icon: BookOpen },
@@ -183,6 +184,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header>
         <main className="page-content">
+          {!['/today', '/', '/welcome', '/family-setup', '/add-child', '/complete', '/notifications'].includes(pathname) && <AgeExplorer />}
           {children}
           <Footer />
         </main>

@@ -1,246 +1,252 @@
 import { useState } from "react";
 import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
-import {
-  Search,
-  Plus,
-  FileText,
-  Bookmark,
-  Download,
-  Printer,
-  ArrowRight,
-  Pencil,
-  BookOpen,
-} from "lucide-react";
+import { Plus, ArrowRight, Pencil, Bookmark, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
 import { useDemo } from "@/lib/learnly/store";
-import { subjects, type Resource } from "@/lib/learnly/data";
-import { languages, brand } from "@/lib/learnly/config";
-import { PageHeading, Tabs, Back, EmptyState } from "./shared";
-const types = [
-  "Worksheet",
-  "Workbook",
-  "Test",
-  "Quiz",
-  "Flashcards",
-  "Story",
-  "Activity sheet",
-  "Experiment sheet",
-  "Revision pack",
-];
+import { subjects } from "@/lib/learnly/data";
+import { languages } from "@/lib/learnly/config";
+import { materialTypes, type PrintableResource } from "@/lib/learnly/resources/types";
+import { buildResource } from "@/lib/learnly/resources/builder";
+import { svgData, pageSvg } from "@/lib/learnly/resources/templates";
+import { PageHeading, Back, EmptyState } from "./shared";
+import { ResourcePreview, ResourceActions, ParentGuidance } from "./printable";
 export function LibraryScreen() {
-  const { child, resources, saved, toggleSave, addResource, downloaded, markDownloaded } =
-    useDemo();
+  const {
+    child,
+    children,
+    setSelectedId,
+    exploreAgeBand,
+    printables,
+    saved,
+    downloaded,
+    addPrintable,
+  } = useDemo();
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const nav = useNavigate();
-  const [tab, setTab] = useState("All");
+  const navigate = useNavigate();
   const [query, setQuery] = useState("");
+  const [type, setType] = useState("All types");
+  const [subject, setSubject] = useState("All subjects");
+  const [language, setLanguage] = useState("All languages");
   const [material, setMaterial] = useState("Worksheet");
-  const [subject, setSubject] = useState("Language");
-  const [topic, setTopic] = useState("Familiar sounds and first words");
-  const [pages, setPages] = useState(3);
-  const [language, setLanguage] = useState("English");
-  const [level, setLevel] = useState("Exploring");
+  const [buildSubject, setBuildSubject] = useState("Language");
+  const [buildLanguage, setBuildLanguage] = useState("English");
+  const [topic, setTopic] = useState("Picture discoveries");
+  const [skill, setSkill] = useState("Picture recognition");
   const [difficulty, setDifficulty] = useState("Gentle");
-  const [answerKey, setAnswerKey] = useState(true);
-  const [illustrations, setIllustrations] = useState(false);
-  const [revision, setRevision] = useState(false);
-  const [content, setContent] = useState("");
-  const [preview, setPreview] = useState(path.includes("/preview") || path.includes("/edit"));
-  const [editing, setEditing] = useState(path.includes("/edit"));
-  const creation = path.includes("/create") || path === "/ai/create";
-  const id = path.split("/").at(-1);
-  const resource = resources.find((r) => r.id === id);
-  const filterSaved = path.endsWith("/saved");
-  const filterDownloads = path.endsWith("/downloads");
-  function makeContent() {
-    return `${topic}\n\nA parent-led ${material.toLowerCase()} for ${child.name}.\nLanguage: ${language} · Level: ${level} · ${difficulty}\n\n1. Explore together\nChoose a familiar object, picture, or everyday example. Describe it slowly and invite your child to notice.\n\n2. Try a little activity\n${child.stage === "Explore" ? "Point, name, and pause. Look for a glance, a sound, or a gesture." : "Ask your child to explain what they notice. Draw or write one idea, then try a new example."}\n\n3. Reflect\nWhat caught your child’s attention? What would you like to try again?\n\n${answerKey ? "Parent guidance: responses may vary. Notice curiosity, engagement, and emerging understanding." : ""}\n${revision ? "Revision: revisit a familiar example before trying something new." : ""}\n${illustrations ? "Illustration space: add a familiar picture or drawing." : ""}`;
-  }
-  function download(r: Resource, word = false) {
-    const text =
-      r.content ??
-      `${r.title}\n\n${r.description}\n\nExplore a familiar example together.\nNotice what catches your child’s interest.\nRecord one observation and a next step.`;
-    const body = word
-      ? `<html><meta charset="utf-8"><body><h1>${escapeHtml(r.title)}</h1><p>${escapeHtml(text).replaceAll("\n", "<br/>")}</p></body></html>`
-      : text;
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(
-      new Blob([body], { type: word ? "application/msword" : "text/plain" }),
+  const [pages, setPages] = useState(1);
+  const [illustrations, setIllustrations] = useState(true);
+  const [answerKey, setAnswerKey] = useState(false);
+  const [guidance, setGuidance] = useState(true);
+  const [draft, setDraft] = useState<PrintableResource | null>(null);
+  const [editing, setEditing] = useState(false);
+  const creation = path.includes("/create");
+  const resource = printables.find((r) => r.id === path.split("/").at(-1));
+  const pool = printables.filter((r) => r.ageBandId === exploreAgeBand);
+  function generate() {
+    setDraft(
+      buildResource({
+        ageBandId: exploreAgeBand,
+        subject: buildSubject,
+        topic,
+        skill,
+        type: material,
+        language: buildLanguage,
+        difficulty,
+        pages,
+        illustrations,
+        answerKey,
+        parentGuidance: guidance,
+      }),
     );
-    link.download = `${r.title}.${word ? "doc" : "txt"}`;
-    link.click();
-    URL.revokeObjectURL(link.href);
-    markDownloaded(r.id);
-    toast.success("Demo material downloaded");
+    setEditing(false);
   }
-  const draft: Resource = {
-    id: "draft",
-    title: topic,
-    type: material,
-    subject,
-    description: "Parent-created demo learning material",
-    pages,
-    language,
-    content: content || makeContent(),
-  };
   if (creation)
     return (
       <>
         <Back to="/library" />
         <PageHeading
-          title={preview ? "Your Material Preview" : "Create Learning Materials"}
-          subtitle="A thoughtful little resource, shaped around your child."
-        >
-          <span className="status">Demo material builder</span>
-        </PageHeading>
-        <div className="demo-disclaimer mb-6">
-          This builder creates an editable example template, not AI-generated content. Downloads are
-          Word-compatible documents or text; PDF uses your browser’s Print → Save as PDF.
+          title={draft ? "Your Material Preview" : "Create Learning Materials"}
+          subtitle="Real tasks, shaped around the learner’s age and skills."
+        />
+        <div className="form-grid mb-6">
+          <SelectField
+            label="Child/profile"
+            value={child.id}
+            onChange={setSelectedId}
+            options={children.map((c) => ({ value: c.id, label: c.name }))}
+          />
+          <SelectField
+            label="Subject/domain"
+            value={buildSubject}
+            onChange={setBuildSubject}
+            options={subjects.map((s) => s.name)}
+          />
+          <SelectField
+            label="Material type"
+            value={material}
+            onChange={(v) => {
+              setMaterial(v);
+              if (v === "Multi-page workbook") setPages(5);
+            }}
+            options={materialTypes}
+          />
+          <SelectField
+            label="Language"
+            value={buildLanguage}
+            onChange={setBuildLanguage}
+            options={languages}
+          />
+          <label className="field-label">
+            Topic
+            <input
+              className="filter-input mt-2"
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+              aria-label="Topic"
+            />
+          </label>
+          <label className="field-label">
+            Specific skill
+            <input
+              className="filter-input mt-2"
+              value={skill}
+              onChange={(e) => setSkill(e.target.value)}
+            />
+          </label>
+          <SelectField
+            label="Difficulty"
+            value={difficulty}
+            onChange={setDifficulty}
+            options={["Gentle", "A little stretch", "More challenging"]}
+          />
+          <label className="field-label">
+            Number of pages
+            <input
+              type="number"
+              min={1}
+              max={8}
+              value={pages}
+              className="filter-input mt-2"
+              onChange={(e) => setPages(Math.max(1, Math.min(8, Number(e.target.value) || 1)))}
+            />
+          </label>
         </div>
-        {preview ? (
+        <div className="action-row mb-5">
+          <label className="check-label">
+            <input
+              type="checkbox"
+              checked={illustrations}
+              onChange={(e) => setIllustrations(e.target.checked)}
+            />
+            Include illustrations
+          </label>
+          <label className="check-label">
+            <input
+              type="checkbox"
+              checked={answerKey}
+              onChange={(e) => setAnswerKey(e.target.checked)}
+            />
+            Include answer key, where appropriate
+          </label>
+          <label className="check-label">
+            <input
+              type="checkbox"
+              checked={guidance}
+              onChange={(e) => setGuidance(e.target.checked)}
+            />
+            Include separate parent guidance
+          </label>
+        </div>
+        <p className="small mb-4">
+          Materials use the curated age-appropriate task bank. Topic labels and skills can be
+          edited; no live AI is used.
+        </p>
+        <Button disabled={!topic.trim()} onClick={generate}>
+          Generate <ArrowRight />
+        </Button>
+        {draft && (
           <>
-            <div className="action-row">
-              <Button variant="outline" onClick={() => setEditing((e) => !e)}>
+            <div className="action-row mt-6 mb-5">
+              <Button variant="outline" onClick={() => setEditing(!editing)}>
                 <Pencil />
                 {editing ? "Done editing" : "Edit"}
               </Button>
               <Button
                 onClick={() => {
-                  const r = { ...draft, id: crypto.randomUUID(), childId: child.id };
-                  addResource(r);
-                  toast.success("Saved to Library");
-                  nav({ to: "/library/resource/$id", params: { id: r.id } });
+                  const existing = printables.find((r) => r.id === `${draft.id}-${child.id}`);
+                  const r = {
+                    ...draft,
+                    id: existing?.id ?? `${draft.id}-${child.id}`,
+                    childId: child.id,
+                  };
+                  addPrintable(r);
+                  navigate({ to: "/library/resource/$id", params: { id: r.id } });
                 }}
               >
                 Save to Library
               </Button>
-              <Button variant="outline" onClick={() => download(draft, true)}>
-                <Download />
-                Download Word
-              </Button>
-              <Button variant="outline" onClick={() => window.print()}>
-                <Printer />
-                Print / Save PDF
-              </Button>
-              <Button variant="ghost" onClick={() => setPreview(false)}>
-                Back to options
-              </Button>
             </div>
-            <div className="document-page">
-              <span className="eyebrow">
-                {brand.name} · {material} · {language}
-              </span>
-              <h2>{topic}</h2>
-              {editing ? (
-                <textarea
-                  className="filter-input h-96!"
-                  aria-label="Edit material content"
-                  value={content || makeContent()}
-                  onChange={(e) => setContent(e.target.value)}
-                />
-              ) : (
-                <p>{content || makeContent()}</p>
-              )}
-              {Array.from({ length: 3 }, (_, i) => (
-                <div key={i} className="document-line" />
-              ))}
-            </div>
+            {editing && (
+              <div className="form-grid mb-6">
+                {draft.activityPages.map((p, i) => (
+                  <div key={i}>
+                    <label className="field-label">
+                      Page {i + 1} title
+                      <input
+                        className="filter-input"
+                        value={p.title}
+                        onChange={(e) =>
+                          setDraft({
+                            ...draft,
+                            activityPages: draft.activityPages.map((x, j) =>
+                              j === i ? { ...x, title: e.target.value } : x,
+                            ),
+                          })
+                        }
+                      />
+                    </label>
+                    <label className="field-label mt-3">
+                      Learner instruction
+                      <textarea
+                        className="filter-input"
+                        value={p.instruction}
+                        onChange={(e) =>
+                          setDraft({
+                            ...draft,
+                            activityPages: draft.activityPages.map((x, j) =>
+                              j === i ? { ...x, instruction: e.target.value } : x,
+                            ),
+                          })
+                        }
+                      />
+                    </label>
+                    {p.prompts && (
+                      <label className="field-label mt-3">
+                        Tasks (one per line)
+                        <textarea
+                          className="filter-input h-32!"
+                          value={p.prompts.join("\n")}
+                          onChange={(e) =>
+                            setDraft({
+                              ...draft,
+                              activityPages: draft.activityPages.map((x, j) =>
+                                j === i
+                                  ? { ...x, prompts: e.target.value.split("\n").filter(Boolean) }
+                                  : x,
+                              ),
+                            })
+                          }
+                        />
+                      </label>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+            <ResourceActions resource={draft} />
+            <ParentGuidance resource={draft} />
+            <ResourcePreview resource={draft} illustrations={illustrations} />
           </>
-        ) : (
-          <div className="detail-body">
-            <div className="form-grid">
-              <SelectField
-                label="Material type"
-                value={material}
-                onChange={setMaterial}
-                options={types}
-              />
-              <div>
-                <label className="field-label">Child</label>
-                <input className="filter-input" readOnly value={`${child.name} · ${child.age}`} />
-              </div>
-              <SelectField
-                label="Subject"
-                value={subject}
-                onChange={setSubject}
-                options={subjects.map((s) => s.name)}
-              />
-              <div>
-                <label className="field-label">Topic or skill</label>
-                <input
-                  className="filter-input"
-                  value={topic}
-                  onChange={(e) => setTopic(e.target.value)}
-                />
-              </div>
-              <SelectField
-                label="Current level"
-                value={level}
-                onChange={setLevel}
-                options={["Exploring", "Practicing", "Growing", "Confident"]}
-              />
-              <SelectField
-                label="Difficulty"
-                value={difficulty}
-                onChange={setDifficulty}
-                options={["Gentle", "A little stretch", "More challenging"]}
-              />
-              <div>
-                <label className="field-label">Number of pages</label>
-                <input
-                  className="filter-input"
-                  type="number"
-                  min="1"
-                  max="30"
-                  value={pages}
-                  onChange={(e) => setPages(Math.max(1, Math.min(30, Number(e.target.value))))}
-                />
-              </div>
-              <SelectField
-                label="Language"
-                value={language}
-                onChange={setLanguage}
-                options={languages}
-              />
-              <div className="form-field full action-row">
-                <label className="check-label">
-                  <input
-                    type="checkbox"
-                    checked={answerKey}
-                    onChange={(e) => setAnswerKey(e.target.checked)}
-                  />
-                  Parent guidance / answer key
-                </label>
-                <label className="check-label">
-                  <input
-                    type="checkbox"
-                    checked={illustrations}
-                    onChange={(e) => setIllustrations(e.target.checked)}
-                  />
-                  Illustration spaces
-                </label>
-                <label className="check-label">
-                  <input
-                    type="checkbox"
-                    checked={revision}
-                    onChange={(e) => setRevision(e.target.checked)}
-                  />
-                  Revision mode
-                </label>
-              </div>
-            </div>
-            <div className="form-actions">
-              <Button
-                disabled={!topic.trim()}
-                onClick={() => {
-                  setContent(makeContent());
-                  setPreview(true);
-                }}
-              >
-                Create demo template <ArrowRight />
-              </Button>
-            </div>
-          </div>
         )}
       </>
     );
@@ -248,57 +254,45 @@ export function LibraryScreen() {
     return (
       <>
         <Back to="/library" />
-        {!resource ? (
-          <EmptyState text="This resource is not available in this demo visit." />
-        ) : (
+        {resource ? (
           <>
             <PageHeading
               title={resource.title}
-              subtitle={`${resource.type} · ${resource.subject} · ${resource.pages} pages · ${resource.language}`}
+              subtitle={`${resource.type} · Ages ${resource.ageBandId} · ${resource.language} · ${resource.pages} ${resource.pages === 1 ? "page" : "pages"}`}
             />
-            <div className="action-row">
-              <Button onClick={() => toggleSave(resource.id)}>
-                <Bookmark />
-                {saved.includes(resource.id) ? "Saved" : "Save"}
-              </Button>
-              <Button variant="outline" onClick={() => download(resource, true)}>
-                <Download />
-                Download Word
-              </Button>
-              <Button variant="outline" onClick={() => window.print()}>
-                <Printer />
-                Print / Save PDF
-              </Button>
-            </div>
-            <div className="document-page">
-              <span className="eyebrow">{brand.name} · PARENT-LED LEARNING</span>
-              <h2>{resource.title}</h2>
-              <p>
-                {resource.content ??
-                  `${resource.description}\n\nExplore together\nChoose a familiar example and follow your child’s interest.\n\nNotice & connect\nWhat can you see? What happens next?\n\nParent observation\nRecord a little moment of curiosity, connection, or discovery.`}
-              </p>
-              {Array.from({ length: 4 }, (_, i) => (
-                <div className="document-line" key={i} />
-              ))}
-            </div>
+            <ResourceActions resource={resource} />
+            <ParentGuidance resource={resource} />
+            <ResourcePreview resource={resource} />
           </>
+        ) : (
+          <EmptyState text="This material is not available in this visit." />
         )}
       </>
     );
-  const filtered = resources.filter(
+  const filtered = pool.filter(
     (r) =>
-      (!filterSaved || saved.includes(r.id)) &&
-      (!filterDownloads || downloaded.includes(r.id)) &&
-      (tab === "All" || r.type.toLowerCase().includes(tab.toLowerCase().replace(/s$/, ""))) &&
-      (r.title + " " + r.subject + " " + r.language).toLowerCase().includes(query.toLowerCase()),
+      (!path.endsWith("/saved") || saved.includes(r.id)) &&
+      (!path.endsWith("/downloads") || downloaded.includes(r.id)) &&
+      (type === "All types" || r.type === type) &&
+      (subject === "All subjects" || r.subject === subject) &&
+      (language === "All languages" || r.language === language) &&
+      (r.title + " " + r.subject + " " + r.skill + " " + r.tags.join(" "))
+        .toLowerCase()
+        .includes(query.toLowerCase()),
   );
   return (
     <>
       <PageHeading
         title={
-          filterSaved ? "Saved Resources" : filterDownloads ? "Downloaded Resources" : "Library"
+          path.endsWith("/saved")
+            ? "Saved Resources"
+            : path.endsWith("/downloads")
+              ? "Downloaded Resources"
+              : path.includes("/collection/")
+                ? "Learning Collection"
+                : "Library"
         }
-        subtitle="Good things to read, make, try, and return to."
+        subtitle="Illustrated activity sheets, meaningful practice and complete workbooks."
       >
         <Button asChild>
           <Link to="/library/create">
@@ -307,95 +301,83 @@ export function LibraryScreen() {
           </Link>
         </Button>
       </PageHeading>
-      <Tabs
-        items={[
-          "All",
-          "Workbooks",
-          "Worksheets",
-          "Stories",
-          "Activities",
-          "Flashcards",
-          "Printables",
-        ]}
-        value={tab}
-        onChange={setTab}
-      />
-      <div className="search-field">
-        <Search />
-        <input
-          className="filter-input"
-          placeholder="Search by resource, subject, or language..."
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
+      <div className="form-grid mb-5">
+        <label className="field-label">
+          Search resources
+          <input
+            className="filter-input mt-2"
+            aria-label="Search resources"
+            placeholder="Title, subject or skill…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </label>
+        <SelectField
+          label="Resource type"
+          value={type}
+          onChange={setType}
+          options={["All types", ...materialTypes]}
+        />
+        <SelectField
+          label="Subject"
+          value={subject}
+          onChange={setSubject}
+          options={["All subjects", ...subjects.map((s) => s.name)]}
+        />
+        <SelectField
+          label="Content language"
+          value={language}
+          onChange={setLanguage}
+          options={["All languages", ...languages]}
         />
       </div>
-      <div className="content-grid">
-        <div className="item-grid">
-          {filtered.map((r) => (
-            <Link
-              key={r.id}
-              to="/library/resource/$id"
-              params={{ id: r.id }}
-              className="resource-card"
-            >
-              <div className="resource-cover">
-                <FileText />
-                <span>{r.type}</span>
-              </div>
-              <h3>{r.title}</h3>
-              <p>{r.description}</p>
-              <div className="resource-meta">
-                <span>
-                  {r.subject} · {r.pages} pages
-                </span>
-                <ArrowRight size={13} />
-              </div>
-            </Link>
-          ))}
-        </div>
-        <aside>
-          <div className="side-panel">
-            <h3>Quick Access</h3>
-            <div className="flex flex-col gap-2 mt-4">
-              <Button variant="ghost" className="justify-start" asChild>
-                <Link to="/library/saved">
-                  <Bookmark />
-                  Saved resources
-                </Link>
-              </Button>
-              <Button variant="ghost" className="justify-start" asChild>
-                <Link to="/library/downloads">
-                  <Download />
-                  Downloaded
-                </Link>
-              </Button>
-              <Button variant="ghost" className="justify-start" asChild>
-                <Link to="/library/collection/$id" params={{ id: "discovery" }}>
-                  <BookOpen />
-                  Collections
-                </Link>
-              </Button>
-            </div>
-          </div>
-          <div className="side-panel">
-            <h3>Subjects</h3>
-            {subjects.map((s) => (
-              <Button
-                variant="ghost"
-                className="w-full justify-start text-xs mt-1"
-                key={s.id}
-                onClick={() => {
-                  setQuery(s.name);
-                  setTab("All");
-                }}
-              >
-                {s.name}
-              </Button>
-            ))}
-          </div>
-        </aside>
+      <div className="action-row mb-6">
+        <Link to="/library/saved" className="text-link">
+          <Bookmark size={14} />
+          Saved resources
+        </Link>
+        <Link to="/library/downloads" className="text-link">
+          <Download size={14} />
+          Downloaded
+        </Link>
+        <span className="small">
+          {filtered.length} materials · Ages {exploreAgeBand}
+        </span>
       </div>
-      {!filtered.length && <EmptyState />}
+      <div className="item-grid">
+        {filtered.map((r) => (
+          <Link
+            className="resource-card printable-card"
+            key={r.id}
+            to="/library/resource/$id"
+            params={{ id: r.id }}
+          >
+            <div className="resource-thumbnail">
+              <img
+                src={svgData(pageSvg(r.activityPages[0], r))}
+                alt={`${r.title} activity preview`}
+                loading="lazy"
+                width={1000}
+                height={1414}
+              />
+            </div>
+            <span className="eyebrow">
+              {r.type} · {r.language}
+            </span>
+            <h3 className="mt-2">{r.title}</h3>
+            <p className="small mt-2">{r.skill}</p>
+            <div className="resource-meta">
+              <span>
+                {r.pages} {r.pages === 1 ? "page" : "pages"} · {r.subject}
+              </span>
+              <ArrowRight size={14} />
+            </div>
+          </Link>
+        ))}
+      </div>
+      {!filtered.length && (
+        <EmptyState text="No matching materials. Try another age or change a filter." />
+      )}
     </>
   );
 }
@@ -408,23 +390,26 @@ export function SelectField({
   label: string;
   value: string;
   onChange: (v: string) => void;
-  options: readonly string[];
+  options: readonly (string | { value: string; label: string })[];
 }) {
   return (
-    <div>
-      <label className="field-label">{label}</label>
-      <select className="filter-input" value={value} onChange={(e) => onChange(e.target.value)}>
+    <label className="field-label">
+      {label}
+      <select
+        className="filter-input mt-2"
+        aria-label={label}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      >
         {options.map((o) => (
-          <option key={o}>{o}</option>
+          <option
+            key={typeof o === "string" ? o : o.value}
+            value={typeof o === "string" ? o : o.value}
+          >
+            {typeof o === "string" ? o : o.label}
+          </option>
         ))}
       </select>
-    </div>
+    </label>
   );
-}
-function escapeHtml(value: string) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
 }

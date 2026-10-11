@@ -6,6 +6,8 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { toast } from "sonner";
 import { useDemo } from "@/lib/learnly/store";
 import { languages, frameworks, stages } from "@/lib/learnly/config";
+import { ageMonths, bandForMonths, bandById } from "@/lib/learnly/ages";
+import { materialTypes } from "@/lib/learnly/resources/types";
 import { formatAge, activities, subjects } from "@/lib/learnly/data";
 import { ChildAvatar } from "./shell";
 import { PageHeading, Tabs, Back, EmptyState } from "./shared";
@@ -247,7 +249,7 @@ export function ChildProfile() {
               updateChild({
                 name,
                 dob,
-                age: dob === child.dob ? child.age : formatAge(dob),
+                age: formatAge(dob),
                 stage,
                 interests: interests
                   .split(",")
@@ -567,21 +569,12 @@ export function Onboarding() {
     if (path === "/add-child") {
       if (!name.trim() || !dob) return;
       const age = formatAge(dob);
-      const years = Number(age.split(" ")[0]);
       addChild({
         id: crypto.randomUUID(),
         name: name.trim(),
         dob,
         age,
-        stage: age.includes("months")
-          ? "Explore"
-          : years < 5
-            ? "Build"
-            : years < 8
-              ? "Expand"
-              : years < 11
-                ? "Grow"
-                : "Advance",
+        stage: bandForMonths(ageMonths(dob)).stage,
         interests: [],
         languages: ["English"],
         goals: "Make room for curiosity and connection.",
@@ -779,7 +772,12 @@ export function Onboarding() {
   );
 }
 export function SearchScreen({ query }: { query: string }) {
-  const { resources } = useDemo();
+  const { printables, exploreAgeBand } = useDemo();
+  const [resourceType, setResourceType] = useState("All types");
+  const resources = printables.filter(
+    (r) =>
+      r.ageBandId === exploreAgeBand && (resourceType === "All types" || r.type === resourceType),
+  );
   const [q, setQ] = useState(query);
   return (
     <>
@@ -797,9 +795,22 @@ export function SearchScreen({ query }: { query: string }) {
           placeholder="Search activities, subjects, skills & resources..."
         />
       </div>
+      <div className="mb-5">
+        <SelectField
+          label="Search resource type"
+          value={resourceType}
+          onChange={setResourceType}
+          options={["All types", ...materialTypes]}
+        />
+      </div>
       {q.trim() ? (
         <>
           {activities
+            .filter(
+              (a) =>
+                a.minAge >= bandById(exploreAgeBand).min &&
+                a.minAge < (bandById(exploreAgeBand).max ?? Infinity),
+            )
             .filter((a) =>
               (a.title + " " + a.subject + " " + a.skill).toLowerCase().includes(q.toLowerCase()),
             )
@@ -831,7 +842,11 @@ export function SearchScreen({ query }: { query: string }) {
               </Link>
             ))}
           {resources
-            .filter((r) => (r.title + " " + r.subject).toLowerCase().includes(q.toLowerCase()))
+            .filter((r) =>
+              (r.title + " " + r.subject + " " + r.skill + " " + r.language)
+                .toLowerCase()
+                .includes(q.toLowerCase()),
+            )
             .map((r) => (
               <Link
                 key={r.id}

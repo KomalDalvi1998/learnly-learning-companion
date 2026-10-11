@@ -1,3 +1,4 @@
+import { ageMonths, calculatedAge } from "./ages";
 export type Child = {
   id: string;
   name: string;
@@ -62,7 +63,7 @@ export const initialChildren: [Child, Child] = [
     id: "anvi",
     name: "Anvi",
     dob: "2025-11-11",
-    age: "10 months",
+    age: calculatedAge("2025-11-11"),
     stage: "Explore",
     interests: ["Stories", "Music", "Exploring"],
     languages: ["English", "Hindi"],
@@ -73,7 +74,7 @@ export const initialChildren: [Child, Child] = [
     id: "aarav",
     name: "Aarav",
     dob: "2018-05-18",
-    age: "8 years",
+    age: calculatedAge("2018-05-18"),
     stage: "Grow",
     interests: ["Space", "Building", "Stories"],
     languages: ["English", "Hindi", "Sanskrit"],
@@ -153,7 +154,7 @@ export const activities: Activity[] = [
       "Pause for a sound, a look, or a gesture. Follow their lead.",
     ],
     observe: "Notice eye contact, reaching for pictures, or responding to familiar words.",
-    minAge: 0,
+    minAge: 12,
   },
   {
     id: "sink-float",
@@ -170,7 +171,7 @@ export const activities: Activity[] = [
       "Let your child watch or touch with your support. Empty the tray immediately afterward.",
     ],
     observe: "Notice curiosity, tracking the object, and responses to splashing.",
-    minAge: 0,
+    minAge: 12,
   },
   {
     id: "movement-play",
@@ -187,7 +188,7 @@ export const activities: Activity[] = [
       "Celebrate each attempt and take a break when needed.",
     ],
     observe: "Look for purposeful reaching and enjoyment, not a particular milestone.",
-    minAge: 0,
+    minAge: 12,
   },
   {
     id: "free-drawing",
@@ -204,7 +205,7 @@ export const activities: Activity[] = [
       "Let your child explore. Stop if the bag shows any damage.",
     ],
     observe: "Notice interest in textures and following moving marks.",
-    minAge: 0,
+    minAge: 12,
   },
   {
     id: "sorting-objects",
@@ -221,7 +222,7 @@ export const activities: Activity[] = [
       "Name similarities without expecting correct sorting.",
     ],
     observe: "Notice grasping, looking between objects, and interest in containers.",
-    minAge: 0,
+    minAge: 12,
   },
   {
     id: "hindi-song",
@@ -238,7 +239,7 @@ export const activities: Activity[] = [
       "Repeat while your child is engaged.",
     ],
     observe: "Notice smiles, sounds, and recognition of a repeated rhythm.",
-    minAge: 0,
+    minAge: 12,
   },
   {
     id: "number-detective",
@@ -387,7 +388,9 @@ export const assessments = [
   },
 ];
 export function childActivities(child: Child) {
-  return activities.filter((a) => (child.stage === "Explore" ? a.minAge < 12 : a.minAge >= 60));
+  const months = ageMonths(child.dob);
+  if (months < 12) return [];
+  return activities.filter((a) => (months < 60 ? a.minAge === 12 : a.minAge >= 60));
 }
 export function applyRecommendation(
   rec: Recommendation,
@@ -405,11 +408,5 @@ export function applyRecommendation(
   };
 }
 export function formatAge(dob: string, now = new Date()) {
-  const date = new Date(dob);
-  const months =
-    (now.getFullYear() - date.getFullYear()) * 12 +
-    now.getMonth() -
-    date.getMonth() -
-    (now.getDate() < date.getDate() ? 1 : 0);
-  return months < 12 ? `${Math.max(0, months)} months` : `${Math.floor(months / 12)} years`;
+  return calculatedAge(dob, now);
 }

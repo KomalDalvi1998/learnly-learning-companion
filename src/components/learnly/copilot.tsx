@@ -19,8 +19,19 @@ import { useDemo } from "@/lib/learnly/store";
 import { childActivities, type Recommendation } from "@/lib/learnly/data";
 import { PageHeading, Back } from "./shared";
 export function CoPilot() {
-  const { child, history, plan, recommendations, addRecommendation, apply, messages, setMessages } =
-    useDemo();
+  const {
+    child,
+    history,
+    plan,
+    recommendations,
+    addRecommendation,
+    apply,
+    messages,
+    setMessages,
+    printables,
+    exploreAgeBand,
+    childAge,
+  } = useDemo();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const [input, setInput] = useState("");
   const [approval, setApproval] = useState<Recommendation | null>(null);
@@ -37,14 +48,24 @@ export function CoPilot() {
   function send(text: string) {
     if (!text.trim()) return;
     const activity = childActivities(child)[0];
+    const material = printables.find(
+      (r) => r.ageBandId === exploreAgeBand && r.language === child.languages[0],
+    );
     let answer = `Here’s an example idea for ${child.name}: try ${activity?.title ?? "a shared story"} for a few unhurried minutes. Follow their interest and take a break whenever you need.\n\nWhy: it connects to ${child.interests.join(", ").toLowerCase()} and creates a gentle opportunity to explore together.\n\nThis is a scripted demo suggestion, not a live AI response. Nothing in your plan has changed.`;
     if (/diagnos|disorder|medical|disabilit/i.test(text))
       answer =
         "This workspace is for educational support, not medical or developmental diagnosis. For health or developmental concerns, please speak with an appropriate qualified professional. No plan changes have been made.";
-    else if (/worksheet|material/i.test(text))
-      answer =
-        "You can create an editable example material in the Library builder. Choose a subject, topic, language, and level, then preview it before saving. This demo does not call a live AI service.";
-    else if (/progress/i.test(text))
+    else if (/worksheet|material|resource|workbook/i.test(text) && material) {
+      answer = `Start with the existing material “${material.title}” for ages ${material.ageBandId}. It supports ${material.skill}. Preview it in the practice materials below before creating something new. ${childAge < 12 ? "Learning starts at 1 year; this is a future-stage preview, not an activity for today." : "Review suitability for your child before approving."} Nothing has been assigned. This is a curated demo suggestion, not live AI.`;
+      addRecommendation({
+        id: crypto.randomUUID(),
+        childId: child.id,
+        activityId: material.id,
+        title: `Review ${material.title}`,
+        why: `Existing ${material.type} for ages ${material.ageBandId}; parent suitability review required.`,
+        status: "pending",
+      });
+    } else if (/progress/i.test(text))
       answer = `Your learning record for ${child.name} includes ${history.length} learning moments and observations. Look for curiosity, connection, and growing confidence. The Progress page brings these together without comparing your child to others. This is a demo summary.`;
     else if (activity) {
       addRecommendation({
@@ -215,6 +236,15 @@ export function CoPilot() {
               <div className="recommendation-card" key={r.id}>
                 <span className="eyebrow">RECOMMENDED CHANGE · DEMO</span>
                 <h3>{r.title}</h3>
+                {printables.some((p) => p.id === r.activityId) && (
+                  <Link
+                    className="text-link mt-3"
+                    to="/library/resource/$id"
+                    params={{ id: r.activityId }}
+                  >
+                    Preview the recommended material <ArrowRight size={14} />
+                  </Link>
+                )}
                 <p>
                   <strong>Why:</strong> {r.why}
                 </p>

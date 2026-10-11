@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Search, ArrowRight, Sprout, Check, BookOpen, Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useDemo } from "@/lib/learnly/store";
+import { ageBands, bandById } from "@/lib/learnly/ages";
 import { stages } from "@/lib/learnly/config";
 import { subjects, activities, childActivities } from "@/lib/learnly/data";
 import {
@@ -16,7 +17,7 @@ import {
   Back,
 } from "./shared";
 export function Learn() {
-  const { child } = useDemo();
+  const { child, exploreAgeBand, printables } = useDemo();
   const [tab, setTab] = useState("All Subjects");
   const [query, setQuery] = useState("");
   return (
@@ -66,7 +67,7 @@ export function Learn() {
         </div>
       </div>
       <div className="wide-section">
-        <SectionHeading title={`Recommended for ${child.name}`} />
+        <SectionHeading title={`Ideas for ${bandById(exploreAgeBand).label}`} />
         <div className="activity-list mt-5">
           {childActivities(child)
             .slice(0, 2)
@@ -99,10 +100,10 @@ export function Learn() {
   );
 }
 export function LearningPath() {
-  const { child } = useDemo();
+  const { child, exploreAgeBand, setExploreAgeBand, printables } = useDemo();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const segment = path.split("/").at(-1);
-  const stage = stages.find((s) => s.toLowerCase() === segment) ?? child.stage;
+  const stage = stages.find((s) => s.toLowerCase() === segment) ?? bandById(exploreAgeBand).stage;
   return (
     <>
       <PageHeading
@@ -110,15 +111,16 @@ export function LearningPath() {
         subtitle={`A flexible journey of discovery, built around ${child.name}.`}
       />
       <div className="stage-stepper">
-        {stages.map((s, i) => (
+        {ageBands.map((b, i) => (
           <Link
-            key={s}
+            key={b.id}
             to="/learning-path/stage/$stageId"
-            params={{ stageId: s.toLowerCase() }}
-            className={`stage-step ${s === stage ? "current" : ""}`}
+            params={{ stageId: b.stage.toLowerCase() }}
+            onClick={() => setExploreAgeBand(b.id)}
+            className={`stage-step ${b.id === exploreAgeBand ? "current" : ""}`}
           >
             <span className="stage-number">{i + 1}</span>
-            {s}
+            {b.label}
             <span className="stage-line" />
           </Link>
         ))}
@@ -147,7 +149,11 @@ export function LearningPath() {
                   <Link to="/learn/subject/$subjectId" params={{ subjectId: s.id }}>
                     <h3>{s.name}</h3>
                   </Link>
-                  <p>Next: {s.next}</p>
+                  <p>
+                    Next:{" "}
+                    {printables.find((r) => r.ageBandId === exploreAgeBand && r.subject === s.name)
+                      ?.skill ?? "Explore and apply"}
+                  </p>
                   <ProgressBar value={s.progress} />
                   <span className="progress-meta">
                     {Math.round((s.skills * s.progress) / 100)} of {s.skills} skills explored
@@ -164,21 +170,27 @@ export function LearningPath() {
         </div>
         <aside>
           <div className="side-panel">
-            <h3>Stage Progress</h3>
+            <h3>{stage !== child.stage ? "Future stage preview" : "Stage Progress"}</h3>
             <div className="score-large">
               36<span className="text-xl">%</span>
             </div>
             <ProgressBar value={36} />
-            <p className="small mt-4">31 skills explored. Every discovery adds up.</p>
+            <p className="small mt-4">
+              Illustrative stage overview. Previewing never completes skills or changes your
+              learning path.
+            </p>
           </div>
           <div className="side-panel">
             <h3>Key Milestones</h3>
             <p className="small mt-4">
-              Responds to familiar sounds
-              <br />
-              Reaches for interesting objects
-              <br />
-              Explores cause and effect
+              {printables
+                .filter((r) => r.ageBandId === exploreAgeBand)
+                .slice(0, 3)
+                .map((r) => (
+                  <span className="block" key={r.id}>
+                    {r.skill}
+                  </span>
+                ))}
             </p>
             <Link to="/progress/milestones" className="text-link mt-4">
               View milestones <ArrowRight />

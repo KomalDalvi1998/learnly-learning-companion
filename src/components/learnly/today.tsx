@@ -17,7 +17,7 @@ import { childActivities, milestones } from "@/lib/learnly/data";
 import { ChildAvatar } from "./shell";
 import { PageHeading, SectionHeading, ActivityRow } from "./shared";
 export function Today() {
-  const { child, history } = useDemo();
+  const { child, history, childAge } = useDemo();
   const completed = Math.min(4, history.filter((h) => h.type === "Activity").length + 1);
   return (
     <>
@@ -77,6 +77,20 @@ export function Today() {
             Choose what fits today. These are gentle suggestions based on {child.name}'s age and
             interests.
           </p>
+          {childAge < 12 && (
+            <div className="info-band mt-5">
+              <div>
+                <h3>Learning starts at 1 year</h3>
+                <p>
+                  {child.name} is {child.age}. You can preview caregiver-supported materials for 1–2
+                  years without assigning them.
+                </p>
+                <Link className="text-link mt-3" to="/library">
+                  Preview the first age collection <ArrowRight size={14} />
+                </Link>
+              </div>
+            </div>
+          )}
           <div className="activity-list">
             {childActivities(child).map((a) => (
               <ActivityRow key={a.id} activity={a} />

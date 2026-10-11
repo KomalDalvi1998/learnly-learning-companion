@@ -15,3 +15,5 @@
 - Keep the initial experience in an in-memory React demo provider with per-child records; no persistence or real AI is implied before Cloud is connected.
 - Model learning as stages, subjects, skills and goals with related activities, assessments and resources; keep child records separate and relationally shaped.
 - Evaluate recommendation application through a pure approval guard and scope every mutation to the selected child to protect parent control and child isolation.
+- Calculate actual age centrally from DOB; keep per-child exploration bands separate so browsing never mutates learner records.
+- Keep printable catalog seeds, task types, SVG A4 templates and client-only export code separate; reuse the same layouts for preview, PDF and Word to prevent export drift.

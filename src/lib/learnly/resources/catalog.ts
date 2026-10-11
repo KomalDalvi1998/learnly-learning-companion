@@ -1,0 +1,17 @@
+import { ageBands } from '../ages';
+import { earlySeeds } from './early';
+import { academicSeeds } from './academic';
+import type { PrintableResource } from './types';
+export const printableResources: PrintableResource[] = ageBands.flatMap(band => {
+ const seeds = earlySeeds[band.id] ?? academicSeeds[band.id] ?? [];
+ const items = seeds.map((seed,i):PrintableResource => ({
+  id: band.id==='1-2' && i===2 ? 'everyday-discoveries' : `${band.id}-${i+1}`,
+  title:seed.title,description:`${seed.skill} · ${band.label}`,type:seed.type,subject:seed.subject,
+  ageBandId:band.id,minAgeMonths:band.min,maxAgeMonths:band.max,skill:seed.skill,
+  difficulty:'Gentle',language:seed.language??'English',pages:1,activityPages:[seed.page],
+  parentGuidance:seed.guidance??(band.min<36?'Stay alongside your child. Use large, non-toxic materials; avoid small pieces and supervise closely. Point, name and respond without expecting independent reading or precise writing.':'Let the learner attempt the task first. Offer hints, discuss reasoning and adapt the challenge to their abilities.'),
+  tags:[seed.skill,seed.subject,band.label],formats:['pdf','docx'],template:'a4'
+ }));
+ const starter=items.filter(r=>r.language==='English').slice(0,5);
+ return [...items,{...items[0],id:`${band.id}-starter`,title:`${band.label} Starter Workbook`,description:'Five connected activities: explore, practise, apply and reflect on your learning.',type:'Multi-page workbook',pages:starter.length,activityPages:starter.flatMap(r=>r.activityPages),skill:'Connected foundations',tags:['starter','workbook',band.label]}];
+});

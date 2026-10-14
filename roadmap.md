@@ -26,6 +26,6 @@
 - [x] Non-repeating demo suggestions and regression verification
 
 ## Topic and skill catalogue only
-- [ ] Structured age-specific catalogue across subjects and English, Hindi and Sanskrit
-- [ ] Material-type filtering with existing searchable/custom controls preserved
-- [ ] Verify representative age/subject choices, dependent skills and regressions
+- [x] Structured age-specific catalogue across subjects and English, Hindi and Sanskrit
+- [x] Material-type filtering with existing searchable/custom controls preserved
+- [x] Verify representative age/subject choices, dependent skills and regressions

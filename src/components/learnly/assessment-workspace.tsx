@@ -380,6 +380,9 @@ export function AssessmentWorkspace() {
                   feedback: "",
                 };
                 addAttempt(a);
+                setSelectedAttempt(a.id);
+                setManualDraft({});
+                setFeedback(null);
                 setResponses({});
                 toast.success("New attempt recorded for this session");
                 nav({ to: "/assessments/$id/results", params: { id: item.id } });

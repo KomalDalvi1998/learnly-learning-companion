@@ -32,7 +32,7 @@ export function LibraryScreen() {
               subtitle={`${resource.type} · Ages ${resource.ageBandId} · ${resource.language} · ${resource.pages} ${resource.pages === 1 ? "page" : "pages"}`}
             />
             <ResourceActions resource={resource} />
-            <ResourceEditor resource={resource} />
+            <ResourceEditor key={`${child.id}-${resource.id}`} resource={resource} />
             <ParentGuidance resource={resource} />
             <ResourcePreview resource={resource} />
           </>
@@ -159,7 +159,14 @@ function ResourceEditor({ resource }: { resource: PrintableResource }) {
   const [edit, setEdit] = useState(false);
   return (
     <>
-      <Button variant="outline" className="my-4" onClick={() => setEdit(!edit)}>
+      <Button
+        variant="outline"
+        className="my-4"
+        onClick={() => {
+          if (!edit || window.confirm("Close the editor? Discard any unsaved changes."))
+            setEdit(!edit);
+        }}
+      >
         {edit ? "Close editor" : "Edit material"}
       </Button>
       {edit && <MaterialBuilder initial={resource} />}

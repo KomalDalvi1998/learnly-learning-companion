@@ -1,3 +1,4 @@
+import { nextSuggestion } from "@/lib/learnly/assessment-model";
 import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Compass, BookOpen, CalendarDays, FileText, Search, ArrowRight } from "lucide-react";
@@ -47,15 +48,17 @@ export function CoPilot() {
   ];
   function send(text: string) {
     if (!text.trim()) return;
-    const activity = childActivities(child)[0];
-    const material = printables.find(
-      (r) => r.ageBandId === exploreAgeBand && r.language === child.languages[0],
+    const seen = recommendations.map((r) => r.activityId);
+    const activity = nextSuggestion(childActivities(child), seen);
+    const material = nextSuggestion(
+      printables.filter((r) => r.ageBandId === exploreAgeBand && r.language === child.languages[0]),
+      seen,
     );
     let answer = `Here’s an example idea for ${child.name}: try ${activity?.title ?? "a shared story"} for a few unhurried minutes. Follow their interest and take a break whenever you need.\n\nWhy: it connects to ${child.interests.join(", ").toLowerCase()} and creates a gentle opportunity to explore together.\n\nThis is a scripted demo suggestion, not a live AI response. Nothing in your plan has changed.`;
     if (/diagnos|disorder|medical|disabilit/i.test(text))
       answer =
         "This workspace is for educational support, not medical or developmental diagnosis. For health or developmental concerns, please speak with an appropriate qualified professional. No plan changes have been made.";
-    else if (/worksheet|material|resource|workbook/i.test(text) && material) {
+    else if ((/worksheet|material|resource|workbook/i.test(text) || !activity) && material) {
       answer = `Start with the existing material “${material.title}” for ages ${material.ageBandId}. It supports ${material.skill}. Preview it in the practice materials below before creating something new. ${childAge < 12 ? "Learning starts at 1 year; this is a future-stage preview, not an activity for today." : "Review suitability for your child before approving."} Nothing has been assigned. This is a curated demo suggestion, not live AI.`;
       addRecommendation({
         id: crypto.randomUUID(),
@@ -77,6 +80,9 @@ export function CoPilot() {
         status: "pending",
       });
     }
+    if (!activity && !material)
+      answer =
+        "All available demo suggestions have been shown for this context. Explore another age or subject for more materials. Your plan is unchanged.";
     setMessages((ms) => ({
       ...ms,
       [child.id]: [
@@ -230,7 +236,7 @@ export function CoPilot() {
               <ConversationScrollButton />
             </Conversation>
           )}
-          {(focused ? (chosen ? [chosen] : []) : recommendations.slice(0, 1))
+          {(focused ? (chosen ? [chosen] : []) : recommendations.slice(-1))
             .filter((r) => !rejected.includes(r.id))
             .map((r) => (
               <div className="recommendation-card" key={r.id}>
@@ -274,6 +280,13 @@ export function CoPilot() {
           )}
           {!focused && (
             <div className="mt-6">
+              <Button
+                variant="outline"
+                className="mb-4"
+                onClick={() => send("Show another suggestion")}
+              >
+                Show another suggestion
+              </Button>
               <PromptInput onSubmit={({ text }) => send(text)}>
                 <PromptInputTextarea
                   placeholder={`Ask about ${child.name}'s learning...`}

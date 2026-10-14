@@ -43,6 +43,8 @@ export type PrintableResource = {
   formats: readonly ["pdf", "docx"];
   template: "a4";
   childId?: string;
+  topic?: string;
+  includeIllustrations?: boolean;
 };
 export const materialTypes = [
   "Worksheet",

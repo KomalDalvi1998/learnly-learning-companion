@@ -309,7 +309,49 @@ export const academicSeeds: Record<string, Seed[]> = {
       "How will you choose a fair sample?",
       "Design a results table and explain one limitation.",
     ]),
-    ...language(true),
+    ...language(true).map((seed) =>
+      seed.language === "Hindi"
+        ? {
+            ...seed,
+            title: "हिन्दी: जल संरक्षण और तर्क",
+            page: {
+              ...seed.page,
+              title: "जल संरक्षण और तर्क",
+              passage:
+                "एक विद्यालय ने वर्षा का पानी एकत्र करने के लिए टंकी लगाई। पहले बगीचे में हर दिन लगभग सौ लीटर नल का पानी लगता था। टंकी लगने के बाद यह मात्रा साठ लीटर रह गई। प्रधानाचार्य ने कहा कि इससे पानी की बचत हुई है, लेकिन कुछ विद्यार्थियों ने पूछा कि क्या उस महीने वर्षा अधिक हुई थी। सही तुलना के लिए कई महीनों के आँकड़े आवश्यक हैं।",
+              prompts: [
+                "नल के पानी की दैनिक खपत कितने प्रतिशत कम हुई?",
+                "विद्यार्थियों ने तुलना पर प्रश्न क्यों उठाया?",
+                "जल संरक्षण पर दो सुझाव कारण सहित लिखो।",
+              ],
+              answers: [
+                "चालीस प्रतिशत।",
+                "वर्षा की मात्रा बदलने से तुलना प्रभावित हो सकती है।",
+                "तर्कयुक्त उत्तर स्वीकार करें।",
+              ],
+            },
+          }
+        : {
+            ...seed,
+            title: "संस्कृत: कर्ता और क्रिया",
+            page: {
+              ...seed.page,
+              title: "कर्ता और क्रिया",
+              passage:
+                "बालकः पठति। बालकौ पठतः। बालकाः पठन्ति। बालिका लिखति। बालिके लिखतः। बालिकाः लिखन्ति।",
+              prompts: [
+                "पठति, पठतः और पठन्ति का वचन पहचानो।",
+                "बालिका लिखति को बहुवचन में लिखो।",
+                "एकवचन और द्विवचन के दो उदाहरण बनाओ।",
+              ],
+              answers: [
+                "एकवचन, द्विवचन, बहुवचन।",
+                "बालिकाः लिखन्ति।",
+                "सही कर्ता-क्रिया सामंजस्य जाँचें।",
+              ],
+            },
+          },
+    ),
   ],
   "12-15": [
     math(
@@ -358,9 +400,12 @@ export const academicSeeds: Record<string, Seed[]> = {
       skill: "Cell biology",
       page: {
         title: "CELL STRUCTURE",
-        instruction: "Draw an animal cell. Label membrane, cytoplasm, nucleus and mitochondria.",
+        instruction: "Model an animal cell and explain how specialised organelles cooperate.",
         kind: "diagram",
-        prompts: ["Cell diagram with labels", "Describe two organelle functions"],
+        prompts: [
+          "Draw membrane, nucleus, mitochondria and ribosomes; annotate their functions",
+          "Explain how a protein-producing cell uses these organelles and predict the effect of reduced mitochondrial activity",
+        ],
       },
     },
     project("Two Historical Sources", [
@@ -373,7 +418,49 @@ export const academicSeeds: Record<string, Seed[]> = {
       "Describe ethical data collection and reliable sources.",
       "Create a timeline, limitations and evaluation criteria.",
     ]),
-    ...language(true),
+    ...language(true).map((seed) =>
+      seed.language === "Hindi"
+        ? {
+            ...seed,
+            title: "हिन्दी: सम्पादकीय का विश्लेषण",
+            page: {
+              ...seed.page,
+              title: "सम्पादकीय का विश्लेषण",
+              passage:
+                "सार्वजनिक पुस्तकालय केवल पुस्तकों के भंडार नहीं हैं। वे ऐसे साझा स्थान हैं जहाँ सभी नागरिक सीख सकते हैं। डिजिटल साधनों की बढ़ती उपलब्धता के बावजूद हर परिवार के पास विश्वसनीय इंटरनेट नहीं है। इसलिए पुस्तकालयों में डिजिटल सुविधाएँ जोड़ना आवश्यक है, परन्तु पुस्तकों का बजट घटाना उचित नहीं। नीति बनाते समय उपयोगकर्ताओं की विविध आवश्यकताओं और उपलब्ध धन दोनों पर विचार होना चाहिए।",
+              prompts: [
+                "लेखक का मुख्य तर्क और उसके समर्थन में दो कारण पहचानो।",
+                "तथ्य और मत में अंतर स्पष्ट करते हुए पाठ से उदाहरण दो।",
+                "एक वैकल्पिक दृष्टिकोण पर तर्कपूर्ण अनुच्छेद लिखो।",
+              ],
+              answers: [
+                "पुस्तक और डिजिटल सुविधाओं में संतुलन; समान पहुँच और विविध आवश्यकताएँ।",
+                "पाठ-आधारित उदाहरण और उचित स्पष्टीकरण।",
+                "तर्क तथा प्रमाण देखें।",
+              ],
+            },
+          }
+        : {
+            ...seed,
+            title: "संस्कृत: विभक्ति और वाक्य विश्लेषण",
+            page: {
+              ...seed.page,
+              title: "विभक्ति और वाक्य विश्लेषण",
+              passage:
+                "रामः पुस्तकं पठति। सीता विद्यालयं गच्छति। बालकः मित्रेण सह क्रीडति। शिक्षकः छात्राय पुस्तकं ददाति।",
+              prompts: [
+                "रामः, पुस्तकं और मित्रेण की विभक्ति पहचानो।",
+                "छात्राय शब्द का वाक्य में क्या कार्य है?",
+                "द्वितीया और तृतीया विभक्ति का प्रयोग करते हुए दो वाक्य लिखो।",
+              ],
+              answers: [
+                "प्रथमा, द्वितीया, तृतीया।",
+                "सम्प्रदान; पुस्तक प्राप्त करने वाला।",
+                "विभक्ति और कर्ता-क्रिया सामंजस्य जाँचें।",
+              ],
+            },
+          },
+    ),
   ],
   "15+": [
     math(

@@ -16,4 +16,5 @@
 - Model learning as stages, subjects, skills and goals with related activities, assessments and resources; keep child records separate and relationally shaped.
 - Evaluate recommendation application through a pure approval guard and scope every mutation to the selected child to protect parent control and child isolation.
 - Calculate actual age centrally from DOB; keep per-child exploration bands separate so browsing never mutates learner records.
-- Keep printable catalog seeds, task types, SVG A4 templates and client-only export code separate; reuse the same layouts for preview, PDF and Word to prevent export drift.
+- Keep printable content and preferences structured and shared by SVG preview/PDF/print and native editable Word elements; specialized tracing and illustrations remain separate graphics to avoid flattening documents.
+- Keep material drafts, explicit copy/update decisions and immutable assessment attempts child-scoped in the demo provider; this prevents silent overwrites and supports future persistence.

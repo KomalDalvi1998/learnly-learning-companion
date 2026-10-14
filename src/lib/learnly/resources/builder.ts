@@ -24,10 +24,11 @@ export function buildResource(o: BuildOptions): PrintableResource {
     (r) => r.subject === o.subject,
   );
   const base =
-    candidates.find((r) => r.type === o.type) ??
+    candidates.find((r) => r.title.toLowerCase() === o.topic.toLowerCase()) ??
     candidates.find((r) =>
       (r.title + " " + r.skill).toLowerCase().includes(o.topic.toLowerCase()),
     ) ??
+    candidates.find((r) => r.type === o.type) ??
     candidates[0] ??
     sameLanguage[0] ??
     pool[0];
@@ -61,11 +62,15 @@ export function buildResource(o: BuildOptions): PrintableResource {
       trace: young
         ? ["line", "curve", "zigzag"]
         : o.language === "Hindi"
-          ? ["अ", "आ", "इ"]
+          ? o.topic.match(/(?:अक्षर\s+)([अआइईउकम])/u)?.[1]
+            ? Array(3).fill(o.topic.match(/(?:अक्षर\s+)([अआइईउकम])/u)?.[1])
+            : ["अ", "आ", "इ"]
           : o.language === "Sanskrit"
-            ? ["अ", "आ", "इ"]
+            ? o.topic.match(/(?:अक्षर\s+)([अआइईउकम])/u)?.[1]
+              ? Array(3).fill(o.topic.match(/(?:अक्षर\s+)([अआइईउकम])/u)?.[1])
+              : ["अ", "आ", "इ"]
             : /number|count/i.test(o.topic)
-              ? ["1", "2", "3"]
+              ? Array(3).fill(o.topic.match(/\d/)?.[0] ?? "1")
               : /letter\s+([A-Za-z])/i.test(o.topic)
                 ? Array(3).fill((o.topic.match(/letter\s+([A-Za-z])/i)?.[1] ?? "A").toUpperCase())
                 : ["A", "B", "C"],
@@ -179,6 +184,9 @@ export function buildResource(o: BuildOptions): PrintableResource {
     id,
     title: o.topic || base.title,
     skill: o.skill || base.skill,
+    topic: o.topic,
+    subject: o.subject,
+    includeIllustrations: o.illustrations,
     type: o.type,
     language: o.language,
     difficulty: o.difficulty,

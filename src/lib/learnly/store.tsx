@@ -1,3 +1,4 @@
+import type { LearningTest, TestAttempt } from "./assessment-model";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { ageMonths, bandForMonths, calculatedAge, type AgeBandId } from "./ages";
@@ -14,6 +15,8 @@ import {
   applyRecommendation,
 } from "./data";
 function useDemoState() {
+  const [tests, setTests] = useState<LearningTest[]>([]);
+  const [attempts, setAttempts] = useState<TestAttempt[]>([]);
   const [children, setChildren] = useState<Child[]>(initialChildren);
   const [selectedId, setSelectedId] = useState("anvi");
   const profile = children.find((c) => c.id === selectedId) ?? initialChildren[0];
@@ -134,6 +137,14 @@ function useDemoState() {
     toast.success("Approved and added to your plan");
   };
   return {
+    tests: tests.filter((t) => t.childId === child.id),
+    attempts: attempts.filter((a) => a.childId === child.id),
+    addTest: (t: LearningTest) => setTests((ts) => [t, ...ts]),
+    addAttempt: (a: TestAttempt) => setAttempts((as) => [a, ...as]),
+    updateAttempt: (id: string, patch: Pick<TestAttempt, "manual" | "feedback">) =>
+      setAttempts((as) =>
+        as.map((a) => (a.id === id && a.childId === child.id ? { ...a, ...patch } : a)),
+      ),
     childAge,
     exploreAgeBand,
     setExploreAgeBand: (band: AgeBandId) => setExplored((e) => ({ ...e, [child.id]: band })),

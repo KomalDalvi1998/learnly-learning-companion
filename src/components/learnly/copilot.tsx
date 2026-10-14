@@ -58,7 +58,7 @@ export function CoPilot() {
     if (/diagnos|disorder|medical|disabilit/i.test(text))
       answer =
         "This workspace is for educational support, not medical or developmental diagnosis. For health or developmental concerns, please speak with an appropriate qualified professional. No plan changes have been made.";
-    else if (/worksheet|material|resource|workbook/i.test(text) && material) {
+    else if ((/worksheet|material|resource|workbook/i.test(text) || !activity) && material) {
       answer = `Start with the existing material “${material.title}” for ages ${material.ageBandId}. It supports ${material.skill}. Preview it in the practice materials below before creating something new. ${childAge < 12 ? "Learning starts at 1 year; this is a future-stage preview, not an activity for today." : "Review suitability for your child before approving."} Nothing has been assigned. This is a curated demo suggestion, not live AI.`;
       addRecommendation({
         id: crypto.randomUUID(),

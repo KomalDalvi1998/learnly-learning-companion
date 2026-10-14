@@ -8,7 +8,15 @@ import { useDemo } from "@/lib/learnly/store";
 import { assessments, subjects } from "@/lib/learnly/data";
 import { PageHeading, Tabs, SubjectIcon, ProgressBar, Back } from "./shared";
 export function AssessmentsScreen() {
-  return <AssessmentWorkspace />;
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const { tests } = useDemo();
+  const id = path.split("/")[2];
+  const legacy =
+    id &&
+    id !== "create" &&
+    !tests.some((t) => t.id === id) &&
+    assessments.some((a) => a.id === id);
+  return legacy ? <LegacyAssessmentScreen /> : <AssessmentWorkspace />;
 }
 export function LegacyAssessmentScreen() {
   const { child, addHistory, exploreAgeBand } = useDemo();

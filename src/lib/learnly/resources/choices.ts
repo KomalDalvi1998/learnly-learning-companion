@@ -19,7 +19,15 @@ export function materialChoices(
       ? resources.filter((r) => r.activityPages.some((p) => p.kind === "tracing"))
       : type === "Colouring sheet"
         ? resources.filter((r) => r.activityPages.some((p) => p.pictures?.length))
-        : resources;
+        : type === "Matching activity" || type === "Flashcards"
+          ? resources.filter((r) => r.activityPages.some((p) => p.pictures?.length))
+          : type === "Science activity" || type === "Experiment sheet"
+            ? resources.filter((r) =>
+                ["science", "paste", "drawing", "diagram"].includes(r.activityPages[0]?.kind ?? ""),
+              )
+            : type === "Story activity"
+              ? resources.filter((r) => r.activityPages.some((p) => p.passage))
+              : resources;
   const result = filtered.map((r) => ({
     value: r.title,
     skills: [
@@ -27,6 +35,11 @@ export function materialChoices(
       ...(type === "Tracing sheet" ? ["Guided formation", "Independent practice"] : []),
     ],
   }));
+  if (type === "Tracing sheet" && ["1-2", "2-3"].includes(age))
+    result.push({
+      value: language === "English" ? "Wide pre-writing paths" : "बड़ी रेखाएँ",
+      skills: ["Supervised finger movement", "Pre-writing coordination"],
+    });
   if (subject === "Language" && type === "Tracing sheet" && !["1-2", "2-3"].includes(age)) {
     if (language === "English")
       for (const letter of ["A", "B", "C", "D", "E"])

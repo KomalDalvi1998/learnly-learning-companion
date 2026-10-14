@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useDemo } from "@/lib/learnly/store";
 import { ageBands } from "@/lib/learnly/ages";
-import { subjects } from "@/lib/learnly/data";
+import { subjects, assessments } from "@/lib/learnly/data";
 import {
   scoreAttempt,
   type LearningTest,
@@ -79,10 +79,11 @@ export function AssessmentWorkspace() {
     [responses, setResponses] = useState<Record<string, string>>({});
   const [selectedAttempt, setSelectedAttempt] = useState(""),
     [manualDraft, setManualDraft] = useState<Record<string, number>>({}),
-    [feedback, setFeedback] = useState("");
+    [feedback, setFeedback] = useState<string | null>(null);
   const item = tests.find((t) => t.id === id),
     related = attempts.filter((a) => a.testId === id),
     attempt = related.find((a) => a.id === selectedAttempt) ?? related[0];
+  useEffect(() => setAge(exploreAgeBand), [exploreAgeBand]);
   function patch(i: number, p: Partial<TestQuestion>) {
     setQuestions((qs) => qs.map((q, j) => (j === i ? { ...q, ...p } : q)));
   }
@@ -395,7 +396,7 @@ export function AssessmentWorkspace() {
               onChange={(v) => {
                 setSelectedAttempt(v);
                 setManualDraft({});
-                setFeedback("");
+                setFeedback(null);
               }}
               options={related.map((a, i) => ({
                 value: a.id,
@@ -445,7 +446,7 @@ export function AssessmentWorkspace() {
               Parent feedback
               <textarea
                 className="filter-input mt-2"
-                value={feedback || attempt.feedback}
+                value={feedback ?? attempt.feedback}
                 onChange={(e) => setFeedback(e.target.value)}
               />
             </label>
@@ -454,13 +455,34 @@ export function AssessmentWorkspace() {
                 onClick={() => {
                   updateAttempt(attempt.id, {
                     manual: { ...attempt.manual, ...manualDraft },
-                    feedback,
+                    feedback: feedback ?? attempt.feedback,
                   });
                   setManualDraft({});
                   toast.success("Marking saved to this attempt for the session");
                 }}
               >
                 Save marking & feedback
+              </Button>
+              <Button
+                variant="outline"
+                onClick={async () => {
+                  try {
+                    const result = paper(attempt.test);
+                    result.title += " — Results";
+                    result.activityPages = score.results.map((r) => ({
+                      title: "Question result",
+                      instruction: `${r.awarded ?? "Pending"} / ${r.q.marks} marks`,
+                      kind: "reading",
+                      passage: r.q.prompt,
+                      prompts: [`Response: ${r.response}`, `Feedback: ${attempt.feedback}`],
+                    }));
+                    await exportResource(result, "pdf");
+                  } catch {
+                    toast.error("Unable to download results");
+                  }
+                }}
+              >
+                Download results
               </Button>
               <Button
                 variant="outline"
@@ -544,6 +566,25 @@ export function AssessmentWorkspace() {
         </div>
       ))}
       {!tests.length && <EmptyState text="No tests created in this session yet." />}
+      <h2 className="mt-8 mb-4">Sample observations and check-ins</h2>
+      <p className="small mb-4">
+        Original illustrative demo examples, separate from your recorded tests.
+      </p>
+      {assessments.map((a) => (
+        <div className="record-row" key={a.id}>
+          <div className="grow">
+            <h3>{a.title}</h3>
+            <p className="small">
+              Sample · {a.subject} · {a.type}
+            </p>
+          </div>
+          <Button variant="outline" asChild>
+            <Link to="/assessments/$id" params={{ id: a.id }}>
+              View sample
+            </Link>
+          </Button>
+        </div>
+      ))}
       <h2 className="mt-8 mb-4">Assessment history</h2>
       {attempts.map((a) => {
         const s = scoreAttempt(a);

@@ -24,10 +24,11 @@ export function buildResource(o: BuildOptions): PrintableResource {
     (r) => r.subject === o.subject,
   );
   const base =
-    candidates.find((r) => r.type === o.type) ??
+    candidates.find((r) => r.title.toLowerCase() === o.topic.toLowerCase()) ??
     candidates.find((r) =>
       (r.title + " " + r.skill).toLowerCase().includes(o.topic.toLowerCase()),
     ) ??
+    candidates.find((r) => r.type === o.type) ??
     candidates[0] ??
     sameLanguage[0] ??
     pool[0];

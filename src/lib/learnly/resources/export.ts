@@ -124,7 +124,14 @@ export async function editableWord(r: PrintableResource, pages = outputPages(r))
           area("Independent practice", 600),
         );
       }
-    else if (["colouring", "matching", "vocabulary", "counting"].includes(p.kind)) {
+    else if (p.kind === "counting") {
+      for (const [i, v] of (p.prompts ?? ["1", "2", "3"]).entries()) {
+        const count = Math.min(8, Math.max(1, parseInt(v) || i + 1));
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="110">${Array.from({ length: count }, (_, j) => illustration(p.pictures?.[0] ?? "leaf", j * 105, 0, 95)).join("")}</svg>`;
+        children.push(await image(svg, 540, 66), area("Count and match the correct number", 500));
+      }
+      children.push(paragraph("Number targets: " + (p.prompts ?? ["1", "2", "3"]).join(" · ")));
+    } else if (["colouring", "matching", "vocabulary"].includes(p.kind)) {
       const pics = p.pictures ?? ["leaf", "cat", "apple"];
       for (const [i, pic] of pics.entries()) {
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">${illustration(pic)}</svg>`;
@@ -134,7 +141,16 @@ export async function editableWord(r: PrintableResource, pages = outputPages(r))
           ),
           await image(svg, 105, 105),
         );
-        if (p.kind === "matching") children.push(paragraph("Matching target: " + pic));
+        if (p.kind === "matching") {
+          const target = pics[(i + 1) % pics.length] ?? pic;
+          children.push(
+            await image(
+              `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">${illustration(target)}</svg>`,
+              105,
+              105,
+            ),
+          );
+        }
       }
     } else {
       if (r.includeIllustrations !== false && p.pictures?.[0])

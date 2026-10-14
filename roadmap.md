@@ -18,9 +18,9 @@
 - [x] Verify age isolation, resource variety, previews, exports and existing navigation
 
 ## Targeted improvements after testing
-- [ ] Dependent searchable topics and skills, custom entries and validation
-- [ ] Centreline tracing, saved illustration preferences and editable Word exports
-- [ ] Material editing, session-save feedback, cancellation and duplicate review
-- [ ] Distinct science resources and rigorous older-learner practice
-- [ ] Separate assessment creation, attempts, scoring, history and papers
-- [ ] Non-repeating demo suggestions and regression verification
+- [x] Dependent searchable topics and skills, custom entries and validation
+- [x] Centreline tracing, saved illustration preferences and editable Word exports
+- [x] Material editing, session-save feedback, cancellation and duplicate review
+- [x] Distinct science resources and rigorous older-learner practice
+- [x] Separate assessment creation, attempts, scoring, history and papers
+- [x] Non-repeating demo suggestions and regression verification

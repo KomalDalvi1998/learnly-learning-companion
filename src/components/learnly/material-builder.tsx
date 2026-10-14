@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useDemo } from "@/lib/learnly/store";
-import { subjects } from "@/lib/learnly/data";
+import { materialSubjects } from "@/lib/learnly/resources/topic-catalogue";
 import { languages } from "@/lib/learnly/config";
 import {
   materialTypes,
@@ -137,7 +137,7 @@ export function MaterialBuilder({ initial }: { initial?: PrintableResource }) {
           label="Subject/domain"
           value={subject}
           onChange={setSubject}
-          options={subjects.map((s) => s.name)}
+          options={materialSubjects}
         />
         <SelectField
           label="Material type"

@@ -1,3 +1,4 @@
+import { MaterialBuilder } from "./material-builder";
 import { useState } from "react";
 import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
 import { Plus, ArrowRight, Pencil, Bookmark, Download } from "lucide-react";
@@ -60,196 +61,7 @@ export function LibraryScreen() {
     );
     setEditing(false);
   }
-  if (creation)
-    return (
-      <>
-        <Back to="/library" />
-        <PageHeading
-          title={draft ? "Your Material Preview" : "Create Learning Materials"}
-          subtitle="Real tasks, shaped around the learner’s age and skills."
-        />
-        <div className="form-grid mb-6">
-          <SelectField
-            label="Child/profile"
-            value={child.id}
-            onChange={setSelectedId}
-            options={children.map((c) => ({ value: c.id, label: c.name }))}
-          />
-          <SelectField
-            label="Subject/domain"
-            value={buildSubject}
-            onChange={setBuildSubject}
-            options={subjects.map((s) => s.name)}
-          />
-          <SelectField
-            label="Material type"
-            value={material}
-            onChange={(v) => {
-              setMaterial(v);
-              if (v === "Multi-page workbook") setPages(5);
-            }}
-            options={materialTypes}
-          />
-          <SelectField
-            label="Language"
-            value={buildLanguage}
-            onChange={setBuildLanguage}
-            options={languages}
-          />
-          <label className="field-label">
-            Topic
-            <input
-              className="filter-input mt-2"
-              value={topic}
-              onChange={(e) => setTopic(e.target.value)}
-              aria-label="Topic"
-            />
-          </label>
-          <label className="field-label">
-            Specific skill
-            <input
-              className="filter-input mt-2"
-              value={skill}
-              onChange={(e) => setSkill(e.target.value)}
-            />
-          </label>
-          <SelectField
-            label="Difficulty"
-            value={difficulty}
-            onChange={setDifficulty}
-            options={["Gentle", "A little stretch", "More challenging"]}
-          />
-          <label className="field-label">
-            Number of pages
-            <input
-              type="number"
-              min={1}
-              max={8}
-              value={pages}
-              className="filter-input mt-2"
-              onChange={(e) => setPages(Math.max(1, Math.min(8, Number(e.target.value) || 1)))}
-            />
-          </label>
-        </div>
-        <div className="action-row mb-5">
-          <label className="check-label">
-            <input
-              type="checkbox"
-              checked={illustrations}
-              onChange={(e) => setIllustrations(e.target.checked)}
-            />
-            Include illustrations
-          </label>
-          <label className="check-label">
-            <input
-              type="checkbox"
-              checked={answerKey}
-              onChange={(e) => setAnswerKey(e.target.checked)}
-            />
-            Include answer key, where appropriate
-          </label>
-          <label className="check-label">
-            <input
-              type="checkbox"
-              checked={guidance}
-              onChange={(e) => setGuidance(e.target.checked)}
-            />
-            Include separate parent guidance
-          </label>
-        </div>
-        <p className="small mb-4">
-          Materials use the curated age-appropriate task bank. Topic labels and skills can be
-          edited; no live AI is used.
-        </p>
-        <Button disabled={!topic.trim()} onClick={generate}>
-          Generate <ArrowRight />
-        </Button>
-        {draft && (
-          <>
-            <div className="action-row mt-6 mb-5">
-              <Button variant="outline" onClick={() => setEditing(!editing)}>
-                <Pencil />
-                {editing ? "Done editing" : "Edit"}
-              </Button>
-              <Button
-                onClick={() => {
-                  const existing = printables.find((r) => r.id === `${draft.id}-${child.id}`);
-                  const r = {
-                    ...draft,
-                    id: existing?.id ?? `${draft.id}-${child.id}`,
-                    childId: child.id,
-                  };
-                  addPrintable(r);
-                  navigate({ to: "/library/resource/$id", params: { id: r.id } });
-                }}
-              >
-                Save to Library
-              </Button>
-            </div>
-            {editing && (
-              <div className="form-grid mb-6">
-                {draft.activityPages.map((p, i) => (
-                  <div key={i}>
-                    <label className="field-label">
-                      Page {i + 1} title
-                      <input
-                        className="filter-input"
-                        value={p.title}
-                        onChange={(e) =>
-                          setDraft({
-                            ...draft,
-                            activityPages: draft.activityPages.map((x, j) =>
-                              j === i ? { ...x, title: e.target.value } : x,
-                            ),
-                          })
-                        }
-                      />
-                    </label>
-                    <label className="field-label mt-3">
-                      Learner instruction
-                      <textarea
-                        className="filter-input"
-                        value={p.instruction}
-                        onChange={(e) =>
-                          setDraft({
-                            ...draft,
-                            activityPages: draft.activityPages.map((x, j) =>
-                              j === i ? { ...x, instruction: e.target.value } : x,
-                            ),
-                          })
-                        }
-                      />
-                    </label>
-                    {p.prompts && (
-                      <label className="field-label mt-3">
-                        Tasks (one per line)
-                        <textarea
-                          className="filter-input h-32!"
-                          value={p.prompts.join("\n")}
-                          onChange={(e) =>
-                            setDraft({
-                              ...draft,
-                              activityPages: draft.activityPages.map((x, j) =>
-                                j === i
-                                  ? { ...x, prompts: e.target.value.split("\n").filter(Boolean) }
-                                  : x,
-                              ),
-                            })
-                          }
-                        />
-                      </label>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-            <ResourceActions resource={draft} />
-            <ParentGuidance resource={draft} />
-            <ResourcePreview resource={draft} illustrations={illustrations} />
-          </>
-        )}
-      </>
-    );
+  if (creation) return <MaterialBuilder key={child.id} />;
   if (path.includes("/resource/"))
     return (
       <>
@@ -261,6 +73,7 @@ export function LibraryScreen() {
               subtitle={`${resource.type} · Ages ${resource.ageBandId} · ${resource.language} · ${resource.pages} ${resource.pages === 1 ? "page" : "pages"}`}
             />
             <ResourceActions resource={resource} />
+            <ResourceEditor resource={resource}/>
             <ParentGuidance resource={resource} />
             <ResourcePreview resource={resource} />
           </>
@@ -270,7 +83,7 @@ export function LibraryScreen() {
       </>
     );
   const filtered = pool.filter(
-    (r) =>
+    (r) => r.type !== "Test" && r.type !== "Quiz" &&
       (!path.endsWith("/saved") || saved.includes(r.id)) &&
       (!path.endsWith("/downloads") || downloaded.includes(r.id)) &&
       (type === "All types" || r.type === type) &&
@@ -380,6 +193,10 @@ export function LibraryScreen() {
       )}
     </>
   );
+}
+function ResourceEditor({resource}:{resource:PrintableResource}) {
+ const [edit,setEdit]=useState(false);
+ return <><Button variant="outline" className="my-4" onClick={()=>setEdit(!edit)}>{edit?"Close editor":"Edit material"}</Button>{edit&&<MaterialBuilder initial={resource}/>}</>;
 }
 export function SelectField({
   label,

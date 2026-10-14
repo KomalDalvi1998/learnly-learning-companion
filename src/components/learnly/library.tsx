@@ -1,66 +1,25 @@
 import { MaterialBuilder } from "./material-builder";
 import { useState } from "react";
-import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
-import { Plus, ArrowRight, Pencil, Bookmark, Download } from "lucide-react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { Plus, ArrowRight, Bookmark, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useDemo } from "@/lib/learnly/store";
 import { subjects } from "@/lib/learnly/data";
 import { languages } from "@/lib/learnly/config";
 import { materialTypes, type PrintableResource } from "@/lib/learnly/resources/types";
-import { buildResource } from "@/lib/learnly/resources/builder";
 import { svgData, pageSvg } from "@/lib/learnly/resources/templates";
 import { PageHeading, Back, EmptyState } from "./shared";
 import { ResourcePreview, ResourceActions, ParentGuidance } from "./printable";
 export function LibraryScreen() {
-  const {
-    child,
-    children,
-    setSelectedId,
-    exploreAgeBand,
-    printables,
-    saved,
-    downloaded,
-    addPrintable,
-  } = useDemo();
+  const { child, exploreAgeBand, printables, saved, downloaded } = useDemo();
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [type, setType] = useState("All types");
   const [subject, setSubject] = useState("All subjects");
   const [language, setLanguage] = useState("All languages");
-  const [material, setMaterial] = useState("Worksheet");
-  const [buildSubject, setBuildSubject] = useState("Language");
-  const [buildLanguage, setBuildLanguage] = useState("English");
-  const [topic, setTopic] = useState("Picture discoveries");
-  const [skill, setSkill] = useState("Picture recognition");
-  const [difficulty, setDifficulty] = useState("Gentle");
-  const [pages, setPages] = useState(1);
-  const [illustrations, setIllustrations] = useState(true);
-  const [answerKey, setAnswerKey] = useState(false);
-  const [guidance, setGuidance] = useState(true);
-  const [draft, setDraft] = useState<PrintableResource | null>(null);
-  const [editing, setEditing] = useState(false);
   const creation = path.includes("/create");
   const resource = printables.find((r) => r.id === path.split("/").at(-1));
   const pool = printables.filter((r) => r.ageBandId === exploreAgeBand);
-  function generate() {
-    setDraft(
-      buildResource({
-        ageBandId: exploreAgeBand,
-        subject: buildSubject,
-        topic,
-        skill,
-        type: material,
-        language: buildLanguage,
-        difficulty,
-        pages,
-        illustrations,
-        answerKey,
-        parentGuidance: guidance,
-      }),
-    );
-    setEditing(false);
-  }
   if (creation) return <MaterialBuilder key={child.id} />;
   if (path.includes("/resource/"))
     return (

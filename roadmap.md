@@ -24,3 +24,8 @@
 - [x] Distinct science resources and rigorous older-learner practice
 - [x] Separate assessment creation, attempts, scoring, history and papers
 - [x] Non-repeating demo suggestions and regression verification
+
+## Topic and skill catalogue only
+- [ ] Structured age-specific catalogue across subjects and English, Hindi and Sanskrit
+- [ ] Material-type filtering with existing searchable/custom controls preserved
+- [ ] Verify representative age/subject choices, dependent skills and regressions

@@ -18,3 +18,4 @@
 - Calculate actual age centrally from DOB; keep per-child exploration bands separate so browsing never mutates learner records.
 - Keep printable content and preferences structured and shared by SVG preview/PDF/print and native editable Word elements; specialized tracing and illustrations remain separate graphics to avoid flattening documents.
 - Keep material drafts, explicit copy/update decisions and immutable assessment attempts child-scoped in the demo provider; this prevents silent overwrites and supports future persistence.
+- Keep topic/skill options in a shared age-, domain-, language- and material-mode catalogue independent of printable inventory; selection coverage must not depend on how many worksheets are seeded.

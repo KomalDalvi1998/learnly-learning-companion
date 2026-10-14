@@ -10,7 +10,7 @@ import { useDemo } from "@/lib/learnly/store";
 import { subjects } from "@/lib/learnly/data";
 export function ResourcePreview({
   resource,
-  illustrations = true,
+  illustrations = resource.includeIllustrations !== false,
 }: {
   resource: PrintableResource;
   illustrations?: boolean;

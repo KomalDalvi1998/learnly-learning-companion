@@ -1,3 +1,4 @@
+import { tracingRow } from "./tracing";
 import type { ActivityPage, Illustration, PrintableResource } from "./types";
 export const printPalette = { paper: "#ffffff", ink: "#17131f", faint: "#b8b3c2" };
 export const escape = (s: string) =>
@@ -44,10 +45,10 @@ function box(x: number, y: number, w: number, h: number, label = "") {
 }
 export function pageSvg(
   page: ActivityPage | undefined,
-  resource: Pick<PrintableResource, "title" | "language" | "ageBandId">,
+  resource: Pick<PrintableResource, "title" | "language" | "ageBandId" | "includeIllustrations">,
   number = 1,
   total = 1,
-  includeIllustrations = true,
+  includeIllustrations = resource.includeIllustrations !== false,
 ) {
   if (!page) throw new Error("Missing activity page");
   let body = "";
@@ -85,29 +86,10 @@ export function pageSvg(
     if (includeIllustrations && page.pictures)
       body += illustration(pics[0] ?? "leaf", 740, 280, 130);
   } else if (page.kind === "tracing") {
-    body = (page.trace ?? ["A", "B", "C"])
-      .slice(0, 4)
-      .map((v, i) => {
-        const y = 300 + i * 245;
-        if (["line", "curve", "zigzag"].includes(v)) {
-          const d =
-            v === "line"
-              ? `M100 ${y + 60} H860`
-              : v === "curve"
-                ? `M100 ${y + 60} Q280 ${y - 100} 450 ${y + 60} T860 ${y + 60}`
-                : `M100 ${y + 60} L260 ${y - 20} L420 ${y + 60} L580 ${y - 20} L740 ${y + 60} L870 ${y - 20}`;
-          return (
-            `<path d="${d}" fill="none" stroke="${printPalette.ink}" stroke-width="4" stroke-dasharray="5 10"/>` +
-            box(65, y + 95, 870, 95)
-          );
-        }
-        return (
-          text(v, 80, y + 90, 110, 'font-weight="bold"') +
-          `<text x="280" y="${y + 90}" font-family="Arial, sans-serif" font-size="110" fill="none" stroke="${printPalette.ink}" stroke-width="1.4" stroke-dasharray="3 5">${escape(v)}   ${escape(v)}   ${escape(v)}</text>` +
-          box(65, y + 120, 870, 90)
-        );
-      })
-      .join("");
+    body = (page.trace ?? ["A","B","C"]).slice(0,4).map((v,i)=> {
+      const y=255+i*255;
+      return `<g transform="translate(65 ${y})">${tracingRow(v).replace(/<svg[^>]*>/,'<g transform="scale(1.23)">').replace('</svg>','</g>')}</g>` + box(65,y+175,870,65);
+    }).join("");
   } else if (page.kind === "counting") {
     body = (page.prompts ?? ["1", "2", "3"])
       .slice(0, 5)

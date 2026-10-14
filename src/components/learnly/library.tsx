@@ -73,7 +73,7 @@ export function LibraryScreen() {
               subtitle={`${resource.type} · Ages ${resource.ageBandId} · ${resource.language} · ${resource.pages} ${resource.pages === 1 ? "page" : "pages"}`}
             />
             <ResourceActions resource={resource} />
-            <ResourceEditor resource={resource}/>
+            <ResourceEditor resource={resource} />
             <ParentGuidance resource={resource} />
             <ResourcePreview resource={resource} />
           </>
@@ -83,7 +83,9 @@ export function LibraryScreen() {
       </>
     );
   const filtered = pool.filter(
-    (r) => r.type !== "Test" && r.type !== "Quiz" &&
+    (r) =>
+      r.type !== "Test" &&
+      r.type !== "Quiz" &&
       (!path.endsWith("/saved") || saved.includes(r.id)) &&
       (!path.endsWith("/downloads") || downloaded.includes(r.id)) &&
       (type === "All types" || r.type === type) &&
@@ -194,9 +196,16 @@ export function LibraryScreen() {
     </>
   );
 }
-function ResourceEditor({resource}:{resource:PrintableResource}) {
- const [edit,setEdit]=useState(false);
- return <><Button variant="outline" className="my-4" onClick={()=>setEdit(!edit)}>{edit?"Close editor":"Edit material"}</Button>{edit&&<MaterialBuilder initial={resource}/>}</>;
+function ResourceEditor({ resource }: { resource: PrintableResource }) {
+  const [edit, setEdit] = useState(false);
+  return (
+    <>
+      <Button variant="outline" className="my-4" onClick={() => setEdit(!edit)}>
+        {edit ? "Close editor" : "Edit material"}
+      </Button>
+      {edit && <MaterialBuilder initial={resource} />}
+    </>
+  );
 }
 export function SelectField({
   label,

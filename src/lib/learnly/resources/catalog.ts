@@ -1,3 +1,4 @@
+import { scienceActivities } from "./science";
 import { ageBands } from "../ages";
 import { earlySeeds } from "./early";
 import { academicSeeds } from "./academic";
@@ -27,6 +28,30 @@ export const printableResources: PrintableResource[] = ageBands.flatMap((band) =
     formats: ["pdf", "docx"],
     template: "a4",
   }));
+  items.push(
+    ...scienceActivities[band.id].map((page, i): PrintableResource => ({
+      id: `${band.id}-science-${i + 1}`,
+      title: page.title,
+      description: `Scientific observation and reasoning · ${band.label}`,
+      type: page.kind === "drawing" ? "Science activity" : "Experiment sheet",
+      subject: "Science",
+      ageBandId: band.id,
+      minAgeMonths: band.min,
+      maxAgeMonths: band.max,
+      skill: band.min < 60 ? "Observation and recording" : "Evidence, variables and explanation",
+      difficulty: band.min >= 120 ? "More challenging" : "A little stretch",
+      language: "English",
+      pages: 1,
+      activityPages: [page],
+      parentGuidance:
+        band.min < 60
+          ? "Stay alongside your child. Use adult-prepared large materials only; no unknown plants, choking hazards or unsupervised water."
+          : "Use supplied data or adult-approved observations. No unknown chemicals or unsafe heating.",
+      tags: ["science", "nature", "investigation"],
+      formats: ["pdf", "docx"],
+      template: "a4",
+    })),
+  );
   const first = items[0];
   if (!first) return [];
   const starter = items.filter((r) => r.language === "English").slice(0, 5);

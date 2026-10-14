@@ -1,5 +1,6 @@
+import { tracingRow } from "./tracing";
 import type { PrintableResource, ActivityPage } from "./types";
-import { pageSvg, supplementaryPage } from "./templates";
+import { illustration, pageSvg, supplementaryPage } from "./templates";
 export function downloadBlob(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -46,9 +47,12 @@ export async function exportResource(
   answers = false,
 ) {
   const pages = outputPages(r, parent, answers);
-  const images = await Promise.all(pages.map((p, i) => raster(pageSvg(p, r, i + 1, pages.length))));
+
   const filename = r.title.replace(/[^\p{L}\p{N} -]/gu, "").trim() || "Learnly material";
   if (format === "pdf") {
+    const images = await Promise.all(
+      pages.map((p, i) => raster(pageSvg(p, r, i + 1, pages.length))),
+    );
     const { jsPDF } = await import("jspdf");
     const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
     images.forEach((img, i) => {
@@ -57,32 +61,7 @@ export async function exportResource(
     });
     pdf.save(`${filename}.pdf`);
   } else {
-    const { Document, Packer, Paragraph, ImageRun, TextRun } = await import("docx");
-    const sections = images.map((img, i) => ({
-      properties: {
-        page: {
-          size: { width: 11906, height: 16838 },
-          margin: { top: 400, bottom: 400, left: 500, right: 500 },
-        },
-      },
-      children: [
-        new Paragraph({
-          children: [new TextRun({ text: pages[i]?.title ?? r.title, bold: true, size: 20 })],
-        }),
-        new Paragraph({ children: [new TextRun({ text: pages[i]?.instruction ?? "", size: 18 })] }),
-        new Paragraph({
-          children: [
-            new ImageRun({
-              type: "png",
-              data: Uint8Array.from(atob(img.split(",")[1] ?? ""), (c) => c.charCodeAt(0)),
-              transformation: { width: 620, height: 877 },
-            }),
-          ],
-        }),
-      ],
-    }));
-    const doc = new Document({ sections });
-    downloadBlob(await Packer.toBlob(doc), `${filename}.docx`);
+    downloadBlob(await editableWord(r, pages), `${filename}.docx`);
   }
 }
 export function printResource(r: PrintableResource, parent = false, answers = false) {
@@ -97,4 +76,90 @@ export function printResource(r: PrintableResource, parent = false, answers = fa
     win.focus();
     win.print();
   };
+}
+
+export async function editableWord(r: PrintableResource, pages = outputPages(r)): Promise<Blob> {
+  const { Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, WidthType } =
+    await import("docx");
+  const paragraph = (s: string, bold = false) =>
+    new Paragraph({
+      spacing: { after: 160 },
+      children: [new TextRun({ text: s, bold, size: 24, font: "Arial" })],
+    });
+  const area = (label: string, height = 1200) =>
+    new Table({
+      width: { size: 100, type: WidthType.PERCENTAGE },
+      rows: [
+        new TableRow({
+          height: { value: height, rule: "atLeast" },
+          children: [new TableCell({ children: [paragraph(label)] })],
+        }),
+      ],
+    });
+  async function image(svg: string, w: number, h: number) {
+    const img = await raster(svg);
+    return new Paragraph({
+      children: [
+        new ImageRun({
+          type: "png",
+          data: Uint8Array.from(atob(img.split(",")[1] ?? ""), (c) => c.charCodeAt(0)),
+          transformation: { width: w, height: h },
+        }),
+      ],
+    });
+  }
+  const sections = [];
+  for (const p of pages) {
+    const children: (InstanceType<typeof Paragraph> | InstanceType<typeof Table>)[] = [
+      paragraph(p.title, true),
+      paragraph(`${r.language} · Ages ${r.ageBandId} · Name: __________________`),
+      paragraph(p.instruction),
+    ];
+    if (p.passage) children.push(paragraph(p.passage));
+    if (p.kind === "tracing")
+      for (const v of p.trace ?? []) {
+        children.push(
+          paragraph(`Formation practice: ${v}`),
+          await image(tracingRow(v), 570, 114),
+          area("Independent practice", 600),
+        );
+      }
+    else if (["colouring", "matching", "vocabulary", "counting"].includes(p.kind)) {
+      const pics = p.pictures ?? ["leaf", "cat", "apple"];
+      for (const [i, pic] of pics.entries()) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">${illustration(pic)}</svg>`;
+        children.push(
+          paragraph(
+            p.prompts?.[i] ?? (p.kind === "matching" ? `Match ${pic} to the same picture.` : pic),
+          ),
+          await image(svg, 105, 105),
+        );
+        if (p.kind === "matching") children.push(paragraph("Matching target: " + pic));
+      }
+    } else {
+      if (r.includeIllustrations !== false && p.pictures?.[0])
+        children.push(
+          await image(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">${illustration(p.pictures[0])}</svg>`,
+            100,
+            100,
+          ),
+        );
+      for (const [i, q] of (p.prompts ?? []).entries())
+        children.push(
+          paragraph(`${i + 1}. ${q}`),
+          area("Response", p.kind === "drawing" || p.kind === "diagram" ? 1900 : 900),
+        );
+    }
+    sections.push({
+      properties: {
+        page: {
+          size: { width: 11906, height: 16838 },
+          margin: { top: 720, bottom: 720, left: 720, right: 720 },
+        },
+      },
+      children,
+    });
+  }
+  return Packer.toBlob(new Document({ sections }));
 }

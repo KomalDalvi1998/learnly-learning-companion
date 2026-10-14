@@ -86,10 +86,17 @@ export function pageSvg(
     if (includeIllustrations && page.pictures)
       body += illustration(pics[0] ?? "leaf", 740, 280, 130);
   } else if (page.kind === "tracing") {
-    body = (page.trace ?? ["A","B","C"]).slice(0,4).map((v,i)=> {
-      const y=255+i*255;
-      return `<g transform="translate(65 ${y})">${tracingRow(v).replace(/<svg[^>]*>/,'<g transform="scale(1.23)">').replace('</svg>','</g>')}</g>` + box(65,y+175,870,65);
-    }).join("");
+    body = (page.trace ?? ["A", "B", "C"])
+      .slice(0, 4)
+      .map((v, i) => {
+        const y = 255 + i * 255;
+        return (
+          `<g transform="translate(65 ${y})">${tracingRow(v)
+            .replace(/<svg[^>]*>/, '<g transform="scale(1.23)">')
+            .replace("</svg>", "</g>")}</g>` + box(65, y + 175, 870, 65)
+        );
+      })
+      .join("");
   } else if (page.kind === "counting") {
     body = (page.prompts ?? ["1", "2", "3"])
       .slice(0, 5)

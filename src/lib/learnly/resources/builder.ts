@@ -61,9 +61,13 @@ export function buildResource(o: BuildOptions): PrintableResource {
       trace: young
         ? ["line", "curve", "zigzag"]
         : o.language === "Hindi"
-          ? (o.topic.match(/[अआइईउकम]/)?.[0] ? Array(3).fill(o.topic.match(/[अआइईउकम]/)?.[0]) : ["अ", "आ", "इ"])
+          ? o.topic.match(/[अआइईउकम]/)?.[0]
+            ? Array(3).fill(o.topic.match(/[अआइईउकम]/)?.[0])
+            : ["अ", "आ", "इ"]
           : o.language === "Sanskrit"
-            ? (o.topic.match(/[अआइईउकम]/)?.[0] ? Array(3).fill(o.topic.match(/[अआइईउकम]/)?.[0]) : ["अ", "आ", "इ"])
+            ? o.topic.match(/[अआइईउकम]/)?.[0]
+              ? Array(3).fill(o.topic.match(/[अआइईउकम]/)?.[0])
+              : ["अ", "आ", "इ"]
             : /number|count/i.test(o.topic)
               ? Array(3).fill(o.topic.match(/\d/)?.[0] ?? "1")
               : /letter\s+([A-Za-z])/i.test(o.topic)

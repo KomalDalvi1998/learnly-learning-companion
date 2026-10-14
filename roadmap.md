@@ -16,3 +16,11 @@
 - [x] Actual A4 PDF and Word exports with embedded illustrations
 - [x] Connect subject, skill, assessment, co-pilot and plan resource journeys
 - [x] Verify age isolation, resource variety, previews, exports and existing navigation
+
+## Targeted improvements after testing
+- [ ] Dependent searchable topics and skills, custom entries and validation
+- [ ] Centreline tracing, saved illustration preferences and editable Word exports
+- [ ] Material editing, session-save feedback, cancellation and duplicate review
+- [ ] Distinct science resources and rigorous older-learner practice
+- [ ] Separate assessment creation, attempts, scoring, history and papers
+- [ ] Non-repeating demo suggestions and regression verification

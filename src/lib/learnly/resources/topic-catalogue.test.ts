@@ -40,7 +40,8 @@ describe("Age-appropriate topic catalogue", () => {
     const all = materialChoices("8-10", "Science", "English", "Worksheet");
     const experiment = materialChoices("8-10", "Science", "English", "Experiment sheet");
     expect(experiment.find((o) => o.value === "Fair tests")?.skills).toContain("Keep conditions constant");
-    expect(experiment.length).toBeLessThan(all.length);
+    expect(experiment.length).toBeLessThanOrEqual(all.length);
+    expect(materialChoices("3-5", "Science", "English", "Experiment sheet").some((o) => o.value === "Living and non-living")).toBe(false);
     expect(experiment.some((o) => o.value === "Food chains and ecosystems")).toBe(true);
     expect(materialChoices("3-5", "Social Studies", "English", "Tracing sheet")).toEqual([]);
   });

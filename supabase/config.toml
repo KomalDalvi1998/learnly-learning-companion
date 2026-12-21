@@ -1,0 +1,4 @@
+project_id = "learnly"
+
+[functions.learnly-agent]
+verify_jwt = true

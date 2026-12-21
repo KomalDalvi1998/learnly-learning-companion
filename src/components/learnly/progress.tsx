@@ -12,7 +12,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useDemo } from "@/lib/learnly/store";
-import { subjects, milestones } from "@/lib/learnly/data";
+import { activities, subjects, milestones } from "@/lib/learnly/data";
+import { formatShortDate, lastNDates, todayIsoDate } from "@/lib/learnly/dates";
 import {
   PageHeading,
   Tabs,
@@ -23,7 +24,7 @@ import {
   Back,
 } from "./shared";
 export function ProgressScreen() {
-  const { child, history } = useDemo();
+  const { child, history, plan, attempts, demoMode } = useDemo();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const tail = path.split("/")[2];
   const [tab, setTab] = useState(tail ? tail.charAt(0).toUpperCase() + tail.slice(1) : "Overview");
@@ -32,6 +33,77 @@ export function ProgressScreen() {
   const [viewReport, setViewReport] = useState(false);
   const milestoneId = path.split("/")[3];
   const milestone = milestones.find((m) => m.id === milestoneId);
+
+  const completedHistory = history.filter((h) => h.type === "Activity");
+  const completedPlanItems = plan.filter((p) => p.status === "Completed");
+  const skippedPlanItems = plan.filter((p) => p.status === "Skipped");
+  const observations = history.filter((h) => h.type === "Observation");
+
+  const totalCompletedCount = completedHistory.length + completedPlanItems.length;
+  const distinctSubjects = new Set(
+    [
+      ...history.map((h) => h.subject),
+      ...completedPlanItems.map(
+        (p) => p.subject ?? activities.find((a) => a.id === p.activityId)?.subject ?? "",
+      ),
+    ].filter(Boolean),
+  );
+
+  const totalMinutes =
+    history.reduce((sum, h) => {
+      if (typeof h.durationMinutes === "number" && h.durationMinutes > 0) return sum + h.durationMinutes;
+      const matched = activities.find((a) => a.title.toLowerCase() === h.title.toLowerCase());
+      return sum + (matched?.minutes ?? (h.type === "Activity" ? 15 : 0));
+    }, 0) +
+    completedPlanItems.reduce((sum, p) => {
+      const matched = activities.find((a) => a.id === p.activityId);
+      return sum + (p.minutes ?? matched?.minutes ?? 15);
+    }, 0);
+
+  const formattedLearningTime =
+    totalMinutes >= 60
+      ? `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m`
+      : `${totalMinutes}m`;
+
+  const trailing7 = lastNDates(7, todayIsoDate());
+  const trendCounts = trailing7.map((d) => {
+    const count =
+      history.filter((h) => h.date === d.iso).length +
+      completedPlanItems.filter((p) => p.plannedDate === d.iso).length;
+    return { ...d, count };
+  });
+  const maxTrend = Math.max(1, ...trendCounts.map((t) => t.count));
+  const chartPoints = trendCounts.map((t, idx) => {
+    const x = 20 + Math.round((idx / Math.max(1, trendCounts.length - 1)) * 510);
+    const y = Math.round(150 - (t.count / maxTrend) * 110);
+    return { x, y };
+  });
+  const trendLinePath = chartPoints
+    .map((pt, idx) => `${idx === 0 ? "M" : "L"}${pt.x} ${pt.y}`)
+    .join(" ");
+  const trendAreaPath = `${trendLinePath} L530 160 L20 160Z`;
+
+  const subjectMinutes = subjects.map((s) => {
+    const minsFromHistory = history
+      .filter((h) => h.subject === s.name)
+      .reduce((acc, h) => {
+        if (typeof h.durationMinutes === "number") return acc + h.durationMinutes;
+        const act = activities.find((a) => a.title.toLowerCase() === h.title.toLowerCase());
+        return acc + (act?.minutes ?? (h.type === "Activity" ? 15 : 5));
+      }, 0);
+    const minsFromPlan = completedPlanItems
+      .filter(
+        (p) => (p.subject ?? activities.find((a) => a.id === p.activityId)?.subject) === s.name,
+      )
+      .reduce(
+        (acc, p) => acc + (p.minutes ?? activities.find((a) => a.id === p.activityId)?.minutes ?? 15),
+        0,
+      );
+    const minutes = minsFromHistory + minsFromPlan;
+    return { ...s, recordedMinutes: minutes };
+  });
+  const maxSubjectMinutes = Math.max(30, ...subjectMinutes.map((s) => s.recordedMinutes));
+
   const filtered = history.filter((h) =>
     (h.title + " " + h.note + " " + h.subject).toLowerCase().includes(query.toLowerCase()),
   );
@@ -108,26 +180,28 @@ export function ProgressScreen() {
             {[
               {
                 label: "Activities completed",
-                value: history.filter((h) => h.type === "Activity").length + 21,
-                note: "Little moments, growing together",
+                value: totalCompletedCount,
+                note: skippedPlanItems.length
+                  ? `${skippedPlanItems.length} skipped in plans`
+                  : "Recorded from your family's sessions",
                 Icon: CheckCheck,
               },
               {
-                label: "Skills explored",
-                value: 31,
-                note: "Across six learning domains",
+                label: "Domains explored",
+                value: distinctSubjects.size,
+                note: `Out of ${subjects.length} learning domains`,
                 Icon: BookOpen,
               },
               {
-                label: "Milestones",
-                value: 8,
-                note: "Meaningful steps along the way",
+                label: "Observations & check-ins",
+                value: observations.length + attempts.length,
+                note: `${observations.length} notes · ${attempts.length} assessments`,
                 Icon: Sprout,
               },
               {
                 label: "Learning time",
-                value: "4h 20m",
-                note: "Time spent discovering together",
+                value: formattedLearningTime,
+                note: "Based on recorded activities",
                 Icon: Clock,
               },
             ].map((s) => (
@@ -158,31 +232,27 @@ export function ProgressScreen() {
                 className="trend-svg"
                 viewBox="0 0 550 180"
                 role="img"
-                aria-label="Example learning activity trend over seven days"
+                aria-label="Learning activity trend over the last seven days"
               >
                 <path className="chart-grid" d="M20 30H530 M20 80H530 M20 130H530" />
-                <path
-                  className="chart-area"
-                  d="M20 145 L100 105 L180 120 L260 65 L340 85 L420 40 L530 60 L530 160 L20 160Z"
-                />
-                <path
-                  className="chart-line"
-                  d="M20 145 L100 105 L180 120 L260 65 L340 85 L420 40 L530 60"
-                />
+                <path className="chart-area" d={trendAreaPath} />
+                <path className="chart-line" d={trendLinePath} />
               </svg>
               <div className="chart-labels">
-                {days.map((d) => (
-                  <span key={d}>{d}</span>
+                {trendCounts.map((t) => (
+                  <span key={t.iso}>
+                    {t.label} ({t.count})
+                  </span>
                 ))}
               </div>
             </div>
             <div className="chart-section">
               <h3>Time Spent by Subject</h3>
-              {subjects.map((s) => (
+              {subjectMinutes.map((s) => (
                 <div className="bar-row" key={s.id}>
                   <span>{s.name}</span>
-                  <ProgressBar value={s.progress + 10} />
-                  <span>{s.progress}m</span>
+                  <ProgressBar value={Math.round((s.recordedMinutes / maxSubjectMinutes) * 100)} />
+                  <span>{s.recordedMinutes}m</span>
                 </div>
               ))}
             </div>
@@ -211,36 +281,49 @@ export function ProgressScreen() {
       )}
       {["Skills", "Subjects"].includes(tab) && (
         <>
-          {subjects.map((s) => (
-            <div className="record-row" key={s.id}>
-              <SubjectIcon subject={s.name} />
-              <div className="grow">
-                <Link to="/learn/subject/$subjectId" params={{ subjectId: s.id }}>
-                  <h3>{tab === "Skills" ? s.next : s.name}</h3>
-                </Link>
-                <ProgressBar value={s.progress} />
-                <p>
-                  {s.progress}% explored · {s.skills} skills
-                </p>
+          {subjectMinutes.map((s) => {
+            const pct = Math.min(100, Math.round((s.recordedMinutes / maxSubjectMinutes) * 100));
+            return (
+              <div className="record-row" key={s.id}>
+                <SubjectIcon subject={s.name} />
+                <div className="grow">
+                  <Link to="/learn/subject/$subjectId" params={{ subjectId: s.id }}>
+                    <h3>{tab === "Skills" ? s.next : s.name}</h3>
+                  </Link>
+                  <ProgressBar value={pct} />
+                  <p>
+                    {s.recordedMinutes}m recorded · {s.skills} skills in domain
+                  </p>
+                </div>
+                <span className="status">{s.recordedMinutes > 0 ? "Active" : "Not started"}</span>
               </div>
-              <span className="status">{s.progress > 40 ? "Growing" : "Exploring"}</span>
-            </div>
-          ))}
+            );
+          })}
         </>
       )}
       {tab === "Milestones" && (
         <>
-          {milestones.map((m) => (
+          {(demoMode ? milestones : observations).map((m) => (
             <div className="record-row" key={m.id}>
               <SubjectIcon subject={m.subject} />
-              <Link className="grow" to="/progress/milestones/$id" params={{ id: m.id }}>
-                <h3>{m.title}</h3>
-                <p>{m.description}</p>
-              </Link>
-              <span className="status">{m.date}</span>
-              <ArrowRight size={15} />
+              {demoMode ? (
+                <Link className="grow" to="/progress/milestones/$id" params={{ id: m.id }}>
+                  <h3>{m.title}</h3>
+                  <p>{"description" in m ? m.description : m.note}</p>
+                </Link>
+              ) : (
+                <div className="grow">
+                  <h3>{m.title}</h3>
+                  <p>{"description" in m ? m.description : m.note}</p>
+                </div>
+              )}
+              <span className="status">{demoMode ? m.date : formatShortDate(m.date)}</span>
+              {demoMode && <ArrowRight size={15} />}
             </div>
           ))}
+          {!demoMode && !observations.length && (
+            <EmptyState text="Record parent observations during activities or learning check-ins to track milestones." />
+          )}
         </>
       )}
       {["Activities", "History"].includes(tab) && (
@@ -307,7 +390,7 @@ export function ProgressScreen() {
               </select>
             </div>
             <div className="flex items-end">
-              <Button onClick={() => setViewReport(true)}>Generate demo report</Button>
+              <Button onClick={() => setViewReport(true)}>Generate report</Button>
             </div>
           </div>
           {viewReport && (
@@ -350,7 +433,6 @@ export function ProgressScreen() {
     </>
   );
 }
-const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 function HistoryRow({
   item,
 }: {
@@ -363,7 +445,7 @@ function HistoryRow({
         <h3>{item.title}</h3>
         <p>{item.note}</p>
         <p>
-          {item.date} · {item.subject}
+          {formatShortDate(item.date)} · {item.subject}
         </p>
       </div>
       <span className="status">{item.type}</span>

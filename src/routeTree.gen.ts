@@ -24,6 +24,7 @@ import { Route as LearnRouteImport } from './routes/learn'
 import { Route as LearningPathRouteImport } from './routes/learning-path'
 import { Route as LearningPreferencesRouteImport } from './routes/learning-preferences'
 import { Route as LibraryRouteImport } from './routes/library'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as ParentGoalsRouteImport } from './routes/parent-goals'
 import { Route as PlanRouteImport } from './routes/plan'
@@ -157,6 +158,11 @@ const LearningPreferencesRoute = LearningPreferencesRouteImport.update({
 const LibraryRoute = LibraryRouteImport.update({
   id: '/library',
   path: '/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NotificationsRoute = NotificationsRouteImport.update({
@@ -470,6 +476,7 @@ export interface FileRoutesByFullPath {
   '/learning-path': typeof LearningPathRouteWithChildren
   '/learning-preferences': typeof LearningPreferencesRoute
   '/library': typeof LibraryRouteWithChildren
+  '/login': typeof LoginRoute
   '/notifications': typeof NotificationsRoute
   '/parent-goals': typeof ParentGoalsRoute
   '/plan': typeof PlanRouteWithChildren
@@ -540,6 +547,7 @@ export interface FileRoutesByTo {
   '/family-setup': typeof FamilySetupRoute
   '/languages': typeof LanguagesRoute
   '/learning-preferences': typeof LearningPreferencesRoute
+  '/login': typeof LoginRoute
   '/notifications': typeof NotificationsRoute
   '/parent-goals': typeof ParentGoalsRoute
   '/recommended-learning-path': typeof RecommendedLearningPathRoute
@@ -610,6 +618,7 @@ export interface FileRoutesById {
   '/learning-path': typeof LearningPathRouteWithChildren
   '/learning-preferences': typeof LearningPreferencesRoute
   '/library': typeof LibraryRouteWithChildren
+  '/login': typeof LoginRoute
   '/notifications': typeof NotificationsRoute
   '/parent-goals': typeof ParentGoalsRoute
   '/plan': typeof PlanRouteWithChildren
@@ -687,6 +696,7 @@ export interface FileRouteTypes {
     | '/learning-path'
     | '/learning-preferences'
     | '/library'
+    | '/login'
     | '/notifications'
     | '/parent-goals'
     | '/plan'
@@ -757,6 +767,7 @@ export interface FileRouteTypes {
     | '/family-setup'
     | '/languages'
     | '/learning-preferences'
+    | '/login'
     | '/notifications'
     | '/parent-goals'
     | '/recommended-learning-path'
@@ -826,6 +837,7 @@ export interface FileRouteTypes {
     | '/learning-path'
     | '/learning-preferences'
     | '/library'
+    | '/login'
     | '/notifications'
     | '/parent-goals'
     | '/plan'
@@ -902,6 +914,7 @@ export interface RootRouteChildren {
   LearningPathRoute: typeof LearningPathRouteWithChildren
   LearningPreferencesRoute: typeof LearningPreferencesRoute
   LibraryRoute: typeof LibraryRouteWithChildren
+  LoginRoute: typeof LoginRoute
   NotificationsRoute: typeof NotificationsRoute
   ParentGoalsRoute: typeof ParentGoalsRoute
   PlanRoute: typeof PlanRouteWithChildren
@@ -1019,6 +1032,13 @@ declare module '@tanstack/react-router' {
       path: '/library'
       fullPath: '/library'
       preLoaderRoute: typeof LibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/notifications': {
@@ -1644,6 +1664,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearningPathRoute: LearningPathRouteWithChildren,
   LearningPreferencesRoute: LearningPreferencesRoute,
   LibraryRoute: LibraryRouteWithChildren,
+  LoginRoute: LoginRoute,
   NotificationsRoute: NotificationsRoute,
   ParentGoalsRoute: ParentGoalsRoute,
   PlanRoute: PlanRouteWithChildren,

@@ -1,3 +1,5 @@
+import { parseIsoDate, todayIsoDate } from "./dates";
+
 export const ageBands = [
   { id: "1-2", label: "1–2 years", min: 12, max: 24, stage: "Explore" },
   { id: "2-3", label: "2–3 years", min: 24, max: 36, stage: "Build" },
@@ -9,15 +11,16 @@ export const ageBands = [
   { id: "15+", label: "15+ years", min: 180, max: null, stage: "Advance" },
 ] as const;
 export type AgeBandId = (typeof ageBands)[number]["id"];
-export function ageMonths(dob: string, now = new Date()) {
+export function ageMonths(dob: string, now?: Date) {
   const birth = new Date(`${dob}T00:00:00Z`);
   if (!Number.isFinite(birth.getTime())) return 0;
+  const ref = now ?? parseIsoDate(todayIsoDate());
   return Math.max(
     0,
-    (now.getUTCFullYear() - birth.getUTCFullYear()) * 12 +
-      now.getUTCMonth() -
+    (ref.getUTCFullYear() - birth.getUTCFullYear()) * 12 +
+      ref.getUTCMonth() -
       birth.getUTCMonth() -
-      (now.getUTCDate() < birth.getUTCDate() ? 1 : 0),
+      (ref.getUTCDate() < birth.getUTCDate() ? 1 : 0),
   );
 }
 export function bandForMonths(months: number) {
@@ -26,7 +29,7 @@ export function bandForMonths(months: number) {
 export function bandById(id: string) {
   return ageBands.find((b) => b.id === id) ?? ageBands[0];
 }
-export function calculatedAge(dob: string, now = new Date()) {
+export function calculatedAge(dob: string, now?: Date) {
   const months = ageMonths(dob, now);
   return months < 12
     ? `${months} months`

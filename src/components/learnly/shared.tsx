@@ -156,6 +156,7 @@ export function SubjectCards({
   filter?: string;
   query?: string;
 }) {
+  const { history, plan, demoMode } = useDemo();
   return (
     <div className="item-grid">
       {subjects
@@ -166,25 +167,35 @@ export function SubjectCards({
               .toLowerCase()
               .includes(query.toLowerCase()),
         )
-        .map((s) => (
-          <Link
-            key={s.id}
-            to="/learn/subject/$subjectId"
-            params={{ subjectId: s.id }}
-            className="subject-card"
-          >
-            <SubjectIcon subject={s.name} />
-            <h3>{s.name}</h3>
-            <p>{s.description}</p>
-            <ProgressBar value={s.progress} />
-            <div className="progress-meta">
-              <span>
-                {s.progress}% explored · {s.skills} skills
-              </span>
-              <ArrowRight size={13} />
-            </div>
-          </Link>
-        ))}
+        .map((s) => {
+          const recordedCount =
+            history.filter((h) => h.subject === s.name).length +
+            plan.filter(
+              (p) => p.status === "Completed" && p.subject === s.name,
+            ).length;
+          const pct = demoMode ? s.progress : Math.min(100, Math.round((recordedCount / s.skills) * 100));
+          return (
+            <Link
+              key={s.id}
+              to="/learn/subject/$subjectId"
+              params={{ subjectId: s.id }}
+              className="subject-card"
+            >
+              <SubjectIcon subject={s.name} />
+              <h3>{s.name}</h3>
+              <p>{s.description}</p>
+              <ProgressBar value={pct} />
+              <div className="progress-meta">
+                <span>
+                  {demoMode
+                    ? `${pct}% explored · ${s.skills} skills`
+                    : `${recordedCount} recorded · ${s.skills} skills`}
+                </span>
+                <ArrowRight size={13} />
+              </div>
+            </Link>
+          );
+        })}
     </div>
   );
 }

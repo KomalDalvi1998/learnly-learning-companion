@@ -4,14 +4,20 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
+  useNavigate,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { useState } from "react";
+import type { Session } from "@supabase/supabase-js";
+import { supabase } from "@/lib/supabase";
 import appCss from "../styles.css?url";
-import { DemoProvider } from "@/lib/learnly/store";
+import { DemoProvider, useDemo } from "@/lib/learnly/store";
+import { isOnboardingPath } from "@/lib/learnly/onboarding";
 import { AppShell } from "@/components/learnly/shell";
 import { Toaster } from "sonner";
 import { brand } from "@/lib/learnly/config";
@@ -125,18 +131,120 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({
+    select: (s) => s.location.pathname,
+  });
+  const navigate = useNavigate();
+
+  const [session, setSession] = useState<Session | null>(null);
+  const [checkingSession, setCheckingSession] = useState(true);
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (!active) return;
+
+      if (error) {
+        console.error("Could not check session:", error.message);
+      }
+
+      setSession(data.session);
+      setCheckingSession(false);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, newSession) => {
+      if (!active) return;
+      if (event === "PASSWORD_RECOVERY") setIsPasswordRecovery(true);
+      else if (event === "SIGNED_OUT") setIsPasswordRecovery(false);
+      setSession(newSession);
+      setCheckingSession(false);
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (checkingSession) return;
+    const onResetUrl =
+      typeof window !== "undefined" &&
+      (window.location.search.includes("mode=reset") || window.location.hash.includes("type=recovery"));
+
+    if (!session && pathname !== "/login") {
+      navigate({ to: "/login", replace: true });
+    } else if (session && pathname === "/login" && !isPasswordRecovery && !onResetUrl) {
+      navigate({ to: "/", replace: true });
+    }
+  }, [checkingSession, session, pathname, navigate, isPasswordRecovery]);
+
+  if (checkingSession || (!session && pathname !== "/login")) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <p className="text-sm text-muted-foreground">
+          Checking your Learnly session...
+        </p>
+      </div>
+    );
+  }
+
+  if (pathname === "/login") {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <Outlet />
+        <Toaster position="bottom-right" />
+      </QueryClientProvider>
+    );
+  }
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <DemoProvider><AppShell><Outlet /></AppShell><Toaster position="bottom-right" /></DemoProvider> breaks all child routes. */}
       <DemoProvider>
-        <AppShell>
-          <Outlet />
-        </AppShell>
+        <AuthenticatedWorkspace pathname={pathname} />
         <Toaster position="bottom-right" />
       </DemoProvider>
     </QueryClientProvider>
   );
 }
+
+function AuthenticatedWorkspace({ pathname }: { pathname: string }) {
+  const { isAuthenticated, childrenLoading, children } = useDemo();
+  const navigate = useNavigate();
+
+  const needsOnboarding =
+    isAuthenticated &&
+    !childrenLoading &&
+    children.length === 0 &&
+    !isOnboardingPath(pathname) &&
+    pathname !== "/settings";
+
+  useEffect(() => {
+    if (needsOnboarding) {
+      navigate({ to: "/welcome", replace: true });
+    }
+  }, [needsOnboarding, navigate]);
+
+  if (needsOnboarding) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <p className="text-sm text-muted-foreground">Setting up your family workspace...</p>
+      </div>
+    );
+  }
+
+  return (
+    <AppShell>
+      <Outlet />
+    </AppShell>
+  );
+}
+

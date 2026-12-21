@@ -43,7 +43,7 @@ function Harness() {
 }
 it("keeps created assessments and attempts isolated by child", () => {
   render(
-    <DemoProvider>
+    <DemoProvider demoSeed>
       <Harness />
     </DemoProvider>,
   );

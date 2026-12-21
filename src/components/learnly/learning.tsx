@@ -100,10 +100,16 @@ export function Learn() {
   );
 }
 export function LearningPath() {
-  const { child, exploreAgeBand, setExploreAgeBand, printables } = useDemo();
+  const { child, exploreAgeBand, setExploreAgeBand, printables, history, plan, demoMode } = useDemo();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const segment = path.split("/").at(-1);
   const stage = stages.find((s) => s.toLowerCase() === segment) ?? bandById(exploreAgeBand).stage;
+  const completedCount =
+    history.filter((h) => h.type === "Activity").length +
+    plan.filter((p) => p.status === "Completed").length;
+  const totalDomainSkills = subjects.reduce((acc, s) => acc + s.skills, 0);
+  const realStagePct = Math.min(100, Math.round((completedCount / Math.max(1, totalDomainSkills)) * 100));
+  const stagePct = demoMode ? 36 : realStagePct;
   return (
     <>
       <PageHeading
@@ -142,42 +148,53 @@ export function LearningPath() {
           </div>
           <SectionHeading title="Learning domains" />
           <div className="activity-list mt-5">
-            {subjects.map((s) => (
-              <div className="activity-row" key={s.id}>
-                <SubjectIcon subject={s.name} />
-                <div className="activity-copy">
-                  <Link to="/learn/subject/$subjectId" params={{ subjectId: s.id }}>
-                    <h3>{s.name}</h3>
-                  </Link>
-                  <p>
-                    Next:{" "}
-                    {printables.find((r) => r.ageBandId === exploreAgeBand && r.subject === s.name)
-                      ?.skill ?? "Explore and apply"}
-                  </p>
-                  <ProgressBar value={s.progress} />
-                  <span className="progress-meta">
-                    {Math.round((s.skills * s.progress) / 100)} of {s.skills} skills explored
-                  </span>
+            {subjects.map((s) => {
+              const domainRecorded = history.filter((h) => h.subject === s.name).length;
+              const pct = demoMode
+                ? s.progress
+                : Math.min(100, Math.round((domainRecorded / s.skills) * 100));
+              const exploredSkills = demoMode
+                ? Math.round((s.skills * s.progress) / 100)
+                : Math.min(s.skills, domainRecorded);
+              return (
+                <div className="activity-row" key={s.id}>
+                  <SubjectIcon subject={s.name} />
+                  <div className="activity-copy">
+                    <Link to="/learn/subject/$subjectId" params={{ subjectId: s.id }}>
+                      <h3>{s.name}</h3>
+                    </Link>
+                    <p>
+                      Next:{" "}
+                      {printables.find((r) => r.ageBandId === exploreAgeBand && r.subject === s.name)
+                        ?.skill ?? "Explore and apply"}
+                    </p>
+                    <ProgressBar value={pct} />
+                    <span className="progress-meta">
+                      {exploredSkills} of {s.skills} skills explored
+                    </span>
+                  </div>
+                  <Button variant="ghost" size="icon" aria-label={`View ${s.name} skill`} asChild>
+                    <Link to="/learning-path/skill/$skillId" params={{ skillId: s.id }}>
+                      <ArrowRight />
+                    </Link>
+                  </Button>
                 </div>
-                <Button variant="ghost" size="icon" aria-label={`View ${s.name} skill`} asChild>
-                  <Link to="/learning-path/skill/$skillId" params={{ skillId: s.id }}>
-                    <ArrowRight />
-                  </Link>
-                </Button>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
         <aside>
           <div className="side-panel">
             <h3>{stage !== child.stage ? "Future stage preview" : "Stage Progress"}</h3>
             <div className="score-large">
-              36<span className="text-xl">%</span>
+              {stagePct}
+              <span className="text-xl">%</span>
             </div>
-            <ProgressBar value={36} />
+            <ProgressBar value={stagePct} />
             <p className="small mt-4">
-              Illustrative stage overview. Previewing never completes skills or changes your
-              learning path.
+              {demoMode
+                ? "Illustrative stage overview. Previewing never completes skills or changes your learning path."
+                : `${completedCount} completed activities recorded for ${child.name}. Previewing other stages never alters your records.`}
             </p>
           </div>
           <div className="side-panel">

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
+import { supabase } from "@/lib/supabase";
 import {
   Sun,
   BookOpen,
@@ -39,15 +40,29 @@ const nav = [
   { label: "AI Learning Co-Pilot", to: "/ai", Icon: Compass },
 ] as const;
 export function ChildAvatar({ className = "avatar" }: { className?: string }) {
-  const { child } = useDemo();
-  return child.id === "anvi" ? (
+  const { child, demoMode } = useDemo();
+  return demoMode && child.id === "anvi" ? (
     <img className={className} src={portrait} alt="Anvi demo portrait" width={70} height={70} />
   ) : (
-    <span className={`${className} profile-initial`}>{child.name[0]}</span>
+    <span className={`${className} profile-initial`}>{(child.name[0] ?? "L").toUpperCase()}</span>
   );
 }
+function parentInitials(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "P";
+  if (parts.length === 1) return (parts[0]?.[0] ?? "P").toUpperCase();
+  return `${parts[0]?.[0] ?? ""}${parts[parts.length - 1]?.[0] ?? ""}`.toUpperCase();
+}
 export function AppShell({ children }: { children: ReactNode }) {
-  const { child, children: family, setSelectedId, notifications, setNotifications } = useDemo();
+  const {
+    child,
+    children: family,
+    setSelectedId,
+    notifications,
+    setNotifications,
+    parentName,
+    demoMode,
+  } = useDemo();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const navigate = useNavigate();
   const [mobile, setMobile] = useState(false);
@@ -157,7 +172,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <ChildAvatar />
               <select
                 aria-label="Selected child"
-                value={child.id}
+                value={child.id || (family.length === 0 ? "add" : "")}
                 onChange={(e) =>
                   e.target.value === "add"
                     ? navigate({ to: "/add-child" })
@@ -169,7 +184,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     {c.name}
                   </option>
                 ))}
-                <option value="add">+ Add child</option>
+                <option value="add">{family.length ? "+ Add child" : "+ Add your first child"}</option>
               </select>
             </div>
             <span className="header-separator" />
@@ -178,8 +193,8 @@ export function AppShell({ children }: { children: ReactNode }) {
               className="header-person parent"
               onClick={() => setPanel("profile")}
             >
-              <span className="avatar parent-avatar">KD</span>
-              <span className="parent-name">Komal</span>
+              <span className="avatar parent-avatar">{parentInitials(parentName)}</span>
+              <span className="parent-name">{parentName}</span>
               <ChevronDown size={12} />
             </Button>
           </div>
@@ -244,15 +259,21 @@ export function AppShell({ children }: { children: ReactNode }) {
               : panel === "profile"
                 ? "Your account"
                 : panel === "logout"
-                  ? "Leave the demo workspace?"
+                  ? demoMode
+                    ? "Leave the demo workspace?"
+                    : "Sign out of Learnly?"
                   : "A little support, when you need it"}
           </DialogTitle>
           <DialogDescription>
             {panel === "notifications"
               ? "Useful updates for your family’s learning."
               : panel === "logout"
-                ? "This is a demo workspace. Changes last for this visit only."
-                : "You’re exploring a parent-led learning workspace with example family data."}
+                ? demoMode
+                  ? "This is a demo workspace. Changes last for this visit only."
+                  : "Your saved profiles, plans, and learning records stay safely stored in your account."
+                : demoMode
+                  ? "You’re exploring a parent-led learning workspace with example family data."
+                  : "Parent-led early learning and homeschooling planner."}
           </DialogDescription>
           {panel === "notifications" ? (
             <>
@@ -273,14 +294,24 @@ export function AppShell({ children }: { children: ReactNode }) {
               {!notifications.length && <p className="page-subtitle">You’re all caught up.</p>}
             </>
           ) : panel === "logout" ? (
-            <Button
-              onClick={() => {
-                setPanel("");
-                navigate({ to: "/welcome" });
-              }}
-            >
-              Leave workspace
-            </Button>
+            
+<Button
+  onClick={async () => {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      console.error("Sign out failed:", error.message);
+      return;
+    }
+
+    setPanel("");
+    navigate({ to: "/login", replace: true });
+  }}
+>
+  {demoMode ? "Leave workspace" : "Sign out"}
+
+</Button>
+
           ) : (
             <div className="action-row">
               <Button asChild>

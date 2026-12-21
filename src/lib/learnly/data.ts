@@ -1,4 +1,12 @@
 import { ageMonths, calculatedAge } from "./ages";
+export type LearningProfile = {
+  approach: string;
+  startingLevel: string;
+  learningAreas: string[];
+  schedule: string;
+  notes: string;
+  source: "gemini" | "parent";
+};
 export type Child = {
   id: string;
   name: string;
@@ -9,6 +17,28 @@ export type Child = {
   languages: string[];
   goals: string;
   notes: string;
+  experience?: string;
+  learningStyles?: string[];
+  subjects?: string[];
+  expectations?: string;
+  supportAreas?: string[];
+  availableMinutes?: number | null;
+  preferredDays?: string[];
+  materials?: string[];
+  involvement?: string;
+  onboardingComplete?: boolean;
+  learningProfile?: LearningProfile | null;
+};
+export const emptyChild: Child = {
+  id: "",
+  name: "",
+  dob: "",
+  age: "",
+  stage: "Explore",
+  interests: [],
+  languages: [],
+  goals: "",
+  notes: "",
 };
 export type Activity = {
   id: string;
@@ -27,6 +57,18 @@ export type PlanItem = {
   childId: string;
   activityId: string;
   day: number;
+  plannedDate?: string;
+  weekStart?: string;
+  title?: string;
+  subject?: string;
+  description?: string;
+  objective?: string;
+  materials?: string[];
+  instructions?: string[];
+  minutes?: number;
+  difficulty?: string;
+  parentInvolvement?: string;
+  supervisionRequired?: boolean;
   status: "Planned" | "Completed" | "Postponed" | "Skipped";
   note: string;
 };
@@ -38,6 +80,7 @@ export type HistoryItem = {
   note: string;
   date: string;
   type: string;
+  durationMinutes?: number;
 };
 export type Resource = {
   id: string;

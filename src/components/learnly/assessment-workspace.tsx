@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useDemo } from "@/lib/learnly/store";
 import { ageBands } from "@/lib/learnly/ages";
+import { formatTimestampInTz } from "@/lib/learnly/dates";
 import { subjects, assessments } from "@/lib/learnly/data";
 import {
   scoreAttempt,
@@ -61,7 +62,8 @@ function paper(test: LearningTest, key = false): PrintableResource {
   };
 }
 export function AssessmentWorkspace() {
-  const { child, exploreAgeBand, tests, attempts, addTest, addAttempt, updateAttempt } = useDemo();
+  const { child, exploreAgeBand, tests, attempts, addTest, addAttempt, updateAttempt, demoMode } =
+    useDemo();
   const path = useRouterState({ select: (s) => s.location.pathname }),
     nav = useNavigate();
   const pieces = path.split("/"),
@@ -119,8 +121,9 @@ export function AssessmentWorkspace() {
   }
   const heading = (
     <div className="demo-disclaimer mb-5">
-      Demo assessments · tests, attempts and marks remain in this session only. Written responses
-      require parent marking.
+      {demoMode
+        ? "Demo assessments · tests, attempts and marks remain in this session only. Written responses require parent marking."
+        : "Observational check-ins & assessments · written responses are reviewed and marked by the parent. Not a diagnostic evaluation."}
     </div>
   );
   function renderPaper(t: LearningTest) {
@@ -403,7 +406,7 @@ export function AssessmentWorkspace() {
               }}
               options={related.map((a, i) => ({
                 value: a.id,
-                label: `Attempt ${related.length - i} · ${new Date(a.date).toLocaleString()}`,
+                label: `Attempt ${related.length - i} · ${formatTimestampInTz(a.date)}`,
               }))}
             />
             <h2 className="my-5">
@@ -568,26 +571,38 @@ export function AssessmentWorkspace() {
           </Button>
         </div>
       ))}
-      {!tests.length && <EmptyState text="No tests created in this session yet." />}
-      <h2 className="mt-8 mb-4">Sample observations and check-ins</h2>
-      <p className="small mb-4">
-        Original illustrative demo examples, separate from your recorded tests.
-      </p>
-      {assessments.map((a) => (
-        <div className="record-row" key={a.id}>
-          <div className="grow">
-            <h3>{a.title}</h3>
-            <p className="small">
-              Sample · {a.subject} · {a.type}
-            </p>
-          </div>
-          <Button variant="outline" asChild>
-            <Link to="/assessments/$id" params={{ id: a.id }}>
-              View sample
-            </Link>
-          </Button>
-        </div>
-      ))}
+      {!tests.length && (
+        <EmptyState
+          text={
+            demoMode
+              ? "No tests created in this session yet."
+              : `No custom check-ins or quizzes created for ${child.name || "your child"} yet.`
+          }
+        />
+      )}
+      {demoMode && (
+        <>
+          <h2 className="mt-8 mb-4">Sample observations and check-ins</h2>
+          <p className="small mb-4">
+            Original illustrative demo examples, separate from your recorded tests.
+          </p>
+          {assessments.map((a) => (
+            <div className="record-row" key={a.id}>
+              <div className="grow">
+                <h3>{a.title}</h3>
+                <p className="small">
+                  Sample · {a.subject} · {a.type}
+                </p>
+              </div>
+              <Button variant="outline" asChild>
+                <Link to="/assessments/$id" params={{ id: a.id }}>
+                  View sample
+                </Link>
+              </Button>
+            </div>
+          ))}
+        </>
+      )}
       <h2 className="mt-8 mb-4">Assessment history</h2>
       {attempts.map((a) => {
         const s = scoreAttempt(a);
@@ -596,7 +611,7 @@ export function AssessmentWorkspace() {
             <div className="grow">
               <h3>{a.test.title}</h3>
               <p className="small">
-                {new Date(a.date).toLocaleString()} · {a.test.subject} · {s.obtained}/{s.total} ·{" "}
+                {formatTimestampInTz(a.date)} · {a.test.subject} · {s.obtained}/{s.total} ·{" "}
                 {s.percentage}% {s.pending ? "(marking pending)" : ""}
               </p>
             </div>
@@ -613,7 +628,11 @@ export function AssessmentWorkspace() {
         );
       })}
       {!attempts.length && (
-        <p className="small">Recorded attempts will appear here in this session.</p>
+        <p className="small">
+          {demoMode
+            ? "Recorded attempts will appear here in this session."
+            : "Completed assessment attempts will appear here."}
+        </p>
       )}
     </>
   );

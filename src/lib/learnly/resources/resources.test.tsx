@@ -99,7 +99,7 @@ function IsolationHarness() {
 }
 it("exploration never changes DOB or history and stays child-scoped", () => {
   render(
-    <DemoProvider>
+    <DemoProvider demoSeed>
       <IsolationHarness />
     </DemoProvider>,
   );
